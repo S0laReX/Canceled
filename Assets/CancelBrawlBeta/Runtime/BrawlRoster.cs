@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace CancelBrawl.Beta
 {
-    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter }
-    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep }
+    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter, Probation, Card }
+    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep, TwoBursts, DoubleWave }
 
     /// <summary>Data that turns an archetype into a fighting kit (GDD §7–8). New fighters add an entry here.</summary>
     public sealed class BrawlKit
@@ -98,6 +98,36 @@ namespace CancelBrawl.Beta
                 Super = SuperStyle.SafeSweep, SuperDamageOffset = -1, SuperWindup = .9f, SuperActive = .2f, SuperRange = 7, SuperHeight = 2.2f,
                 SuperPush = 12.5f, SuperLift = 9,
                 RecoveryHorizontal = 5, RecoveryVertical = .75f, RecoveryAirControl = 1, RecoveryHover = .55f
+            },
+            // GDD 2.0 §8.2 (D05): the first two future kits, chosen because they reuse traps and straight projectiles.
+            // No production model yet: they play with the provisional primitive figure until their art is approved.
+            new BrawlKit
+            {
+                Name = "Vera Cláusula",
+                Role = "Castigo y control de espacio", Accent = new Color(.72f, .5f, 1f),
+                Strength = "Ocupa pasos estrechos y castiga entradas predecibles.", Weakness = "Reacciona poco en el aire y pierde presión lejos de su marca.",
+                HeavyName = "Reestructuración", SpecialName = "Periodo de prueba", RecoveryName = "Promoción horizontal", SuperName = "Salida por acuerdo",
+                Resistance = 1.02f, BasicRange = 2f,
+                HeavyDamageOffset = 1, HeavyPushScale = 1.05f, HeavyWindup = .36f, HeavyRange = 3.2f,
+                Special = SpecialStyle.Probation, SpecialDamageOffset = -1, SpecialWindup = .28f, SpecialActive = .05f, SpecialRecovery = .32f,
+                SpecialPush = 8, SpecialLift = 6, SpecialPreferredRange = new Vector2(2, 4.5f),
+                Super = SuperStyle.TwoBursts, SuperDamageOffset = 0, SuperWindup = .8f, SuperActive = .7f, SuperRange = 5.5f, SuperHeight = 3.2f,
+                SuperPush = 12.5f, SuperLift = 9.5f,
+                RecoveryHorizontal = 7.5f, RecoveryVertical = .85f, RecoveryAirControl = .5f
+            },
+            new BrawlKit
+            {
+                Name = "Rolo Directo",
+                Role = "Zoning lineal", Accent = new Color(.35f, .55f, 1f),
+                Strength = "Controla pasarelas y castiga aproximaciones rectas.", Weakness = "Muy lateral: el rodeo y la altura lo superan.",
+                HeavyName = "Corte publicitario", SpecialName = "Última hora", RecoveryName = "Conexión en directo", SuperName = "Debate amañado",
+                Resistance = .96f, BasicRange = 1.95f,
+                HeavyDamageOffset = 0, HeavyPushScale = 1.05f, HeavyWindup = .3f, HeavyRange = 2.7f,
+                Special = SpecialStyle.Card, SpecialDamageOffset = -3, SpecialWindup = .22f, SpecialActive = .08f, SpecialRecovery = .26f,
+                SpecialPush = 5.5f, SpecialLift = 4, SpecialPreferredRange = new Vector2(3, 9),
+                Super = SuperStyle.DoubleWave, SuperDamageOffset = 0, SuperWindup = .8f, SuperActive = .75f, SuperRange = 7f, SuperHeight = 2.4f,
+                SuperPush = 12.5f, SuperLift = 9,
+                RecoveryHorizontal = 6, RecoveryVertical = .95f, RecoveryAirControl = .3f
             }
         };
 

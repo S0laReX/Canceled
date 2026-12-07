@@ -141,10 +141,11 @@ namespace CancelBrawl.Beta
                     report.voices.Add(new VoiceRow { kind = kind, text = text, seconds = clip.length, peak = peak, pitch = pitch });
                     WriteWav(Path.Combine(output, "voices", kind.Replace('@', '-') + ".wav"), data, BrawlVoices.Rate);
                 }
-            check(built && report.voices.Count == 15 && BrawlAudio.ClipCount >= BrawlAudio.EffectKinds.Length + 15,
-                $"Quince frases (KO, super y victoria de cada personaje), preparadas al arrancar ({BrawlAudio.ClipCount} sonidos en memoria)");
+            int lines = BrawlVoices.CharacterCount * BrawlVoices.LineCount;
+            check(built && BrawlVoices.CharacterCount == BrawlRoster.Count && report.voices.Count == lines && BrawlAudio.ClipCount >= BrawlAudio.EffectKinds.Length + lines,
+                $"{lines} frases (KO, super y victoria de cada uno de los {BrawlRoster.Count} personajes), preparadas al arrancar ({BrawlAudio.ClipCount} sonidos en memoria)");
             check(sized, "Cada frase dura entre 0,3 y 2,4 s y no recorta (pico 0,8)");
-            check(original, "Las quince frases son distintas; el super dice el nombre del super de su kit");
+            check(original, $"Las {lines} frases son distintas; el super dice el nombre del super de su kit");
             float minRatio = float.MaxValue;
             for (int a = 0; a < pitches.Length; a++)
                 for (int b = a + 1; b < pitches.Length; b++) minRatio = Mathf.Min(minRatio, Mathf.Max(pitches[a], pitches[b]) / Mathf.Max(1, Mathf.Min(pitches[a], pitches[b])));

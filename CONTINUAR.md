@@ -4,6 +4,26 @@
 
 **Empezar por `CHECKLIST_2p5D.md`**, que ahora sigue las 63 tareas del **GDD 2.0** (`Docs/Produccion_2026-11-22/FUNADOS_GDD_2.0.docx`, vigente desde el 22/11/2026). Los apartados 0.5.1/0.5.0/0.4.1 siguientes son historial.
 
+## Relevo 0.7.8 (Vera Cláusula y Rolo Directo, D05)
+
+- Versión 0.7.8. Recuento sin cambios: 53/63. La casilla D05 sigue abierta (faltan seis kits).
+- Dos kits nuevos en `BrawlRoster`, ranuras 5 y 6. Ficha en `Docs/Produccion_2026-12-07/Kits_Vera_Rolo.md`.
+- Estilos nuevos:
+  - `SpecialStyle.Probation`: `BrawlTrap.CreateProbation`, destructible con `BreakInBox`/`BreakNear`.
+  - `SpecialStyle.Card`: `BrawlProjectile.Of`, máximo dos.
+  - `SuperStyle.TwoBursts` y `SuperStyle.DoubleWave`: nuevo `BrawlWaves`, con aviso `BrawlSideTelegraph.Band` y barra de cuenta atrás.
+- Figura provisional propia para los personajes 5 y 6 (`BrawlFighterVisual.BuildExtended`). Voces de 205 y 92 Hz.
+- Selección en dos filas de cuatro.
+- Pruebas:
+  - `BrawlNewKitChecks` (dentro de `-power-smoke`): contrajuego de los dos kits.
+  - `-anim-smoke`: solo exige rig a los kits con arte.
+  - `-read-smoke`: mide también el grupo que empieza en el personaje 5.
+- Evidencia parcial (`Evidence/Production-0.7.8/suites.txt`): 14 suites pasan. Faltan Camera, Coyote, Arena, Side, Perf, SoakShort, ArenaStress, Fx y Sfx; el usuario decide cuándo correrlas.
+- Abierto:
+  - Arte con Meshy: coste por aprobar.
+  - Calibración con personas.
+  - El paso del GDD «aceptar los cinco kits» sigue pendiente.
+
 ## Relevo 0.7.7 (las cuatro arenas restantes del catálogo)
 
 - Versión 0.7.7. Recuento 53/63.

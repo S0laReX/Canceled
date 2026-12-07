@@ -1,0 +1,52 @@
+FUNADOS 0.7.8: Vera Cláusula y Rolo Directo (D05, primer par). Windows, D3D11, 1280x720, sin mando físico.
+
+Suites que tocan kits, menú, animación y lectura. El código del juego no cambió después del segundo build; los cambios posteriores son solo de pruebas.
+
+Primer build (con los kits):
+build exit=0
+Moves exit=0 version=0.7.8 passed=True checks=21 failures=0
+Kits exit=0 version=0.7.8 passed=True checks=127 failures=0
+Recovery exit=0 version=0.7.8 passed=True checks=16 failures=0
+Music exit=0 version=0.7.8 passed=True checks=34 failures=0
+
+Segundo build (con BrawlNewKitChecks):
+build exit=0
+Power exit=0 version=0.7.8 passed=True checks=51 failures=0
+Controls exit=1 version=0.3.0 passed=False checks=122 failures=3
+   FAIL: Flecha arriba lleva al luchador alineado encima
+   FAIL: Enter elige el luchador enfocado sin iniciar la partida
+   FAIL: Elegir de nuevo cambia el aspecto, como con el ratón
+Ui exit=0 version=0.7.8 passed=True checks=31 failures=0
+Hud exit=0 version=0.7.8 passed=True checks=15 failures=0
+Anim exit=1 version=0.7.8 passed=False checks=10 failures=5
+   FAIL: Los cinco kits usan su modelo con rig (no el provisional)
+   FAIL: Los 19 estados de perfil se separan del reposo (≥15° en algún hueso) en los cinco kits
+   FAIL: El aterrizaje aplasta el cuerpo (altura <95 %)
+   FAIL: Estados vecinos se distinguen: carrera/frenado, salto/segundo salto, hitstun/lanzamiento, golpe/aéreo, salto/caída, caída/recuperación, carga/liberación, reposo/giro
+   FAIL: Cada ataque muestra su anticipación: la pose de carga difiere ≥20° del golpe (siete ataques, cinco kits)
+  -> Controls: navegación con dos filas de tarjetas. Anim: el rig solo se exige a los kits con arte. Ambos se corrigieron en las pruebas.
+
+Tercer build:
+build exit=0
+SideControls exit=1 version=0.7.8 passed=False checks=156 failures=1
+   FAIL: Palanca mantenida repite el movimiento del foco
+Side exit=1 version=0.7.8 passed=False checks=524 failures=1
+   FAIL: Palanca mantenida repite el movimiento del foco
+Controls exit=0 version=0.3.0 passed=True checks=125 failures=0
+Full exit=1 version=0.3.0 passed=False checks=213 failures=1
+   FAIL: Palanca mantenida repite el movimiento del foco
+Audio exit=0 version=0.7.8 passed=True checks=25 failures=0
+Toon exit=0 version=0.7.8 passed=True checks=9 failures=0
+Anim exit=0 version=0.7.8 passed=True checks=15 failures=0
+Read exit=1 version=0.7.8 passed=False checks=24 failures=1
+   FAIL: Medido en partida real con la cámara lateral: 8 arenas, 11 de 13 aspectos, en el suelo y en las plataformas (176 casos)
+  -> Palanca mantenida: la fila de cuatro acaba en char-3 y el foco sigue al panel; la prueba exige ahora repetición (dos pasos o más). Read: no incluía a los personajes 5 y 6.
+
+Builds finales:
+build exit=0
+SideControls exit=0 version=0.7.8 passed=True checks=157 failures=0
+Full exit=0 version=0.3.0 passed=True checks=214 failures=0
+build exit=0
+Read exit=0 version=0.7.8 passed=True checks=25 failures=0
+
+No corridas en 0.7.8: Camera, Coyote, Arena, Side (repetición), Perf, SoakShort, ArenaStress, Fx y Sfx. Quedan pendientes de la corrida completa de 23 suites.

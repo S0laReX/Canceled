@@ -6,13 +6,13 @@ namespace CancelBrawl.Beta
 {
     /// <summary>
     /// GDD 2.0 §6/§8.1 acceptance matrix (2.5D, CombatLab): special, recovery and super of every kit when it hits,
-    /// misses, is interrupted, is paused, is used from a platform and from the stage edge. 5 kits × 18 cases.
+    /// misses, is interrupted, is paused, is used from a platform and from the stage edge. 18 cases per kit (seven kits).
     /// </summary>
     public static class BrawlKitMatrixChecks
     {
         private const float PlatformY = 2.65f, Edge = 7.4f;
-        private static readonly float[] SpecialReach = { 3, 3, 3, 3, 1.6f };
-        private static readonly float[] SuperReach = { 3, 3.6f, 3, 3, 3 };
+        private static readonly float[] SpecialReach = { 3, 3, 3, 3, 1.6f, 3, 3 };
+        private static readonly float[] SuperReach = { 3, 3.6f, 3, 3, 3, 3, 3 };
 
         public static IEnumerator Run(BrawlMatch match, Action<bool, string> check, string output)
         {

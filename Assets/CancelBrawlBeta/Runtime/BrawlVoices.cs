@@ -5,7 +5,7 @@ namespace CancelBrawl.Beta
     public enum VoiceLine { Ko = 0, Super = 1, Win = 2 }
 
     /// <summary>
-    /// Character lines (GDD 2.0 §10): each of the five characters says something original on KO, on the super and on
+    /// Character lines (GDD 2.0 §10): each character says something original on KO, on the super and on
     /// winning. The audio is a synthesised babble that follows the vowels and pauses of the line, with a pitch, speed
     /// and formant colour per character; it is not speech, not recorded, cloned or modelled on any real person. The
     /// words reach the player through the subtitles (<see cref="BrawlSubtitles"/>). Kind names: <c>voice-ko@2</c> is
@@ -20,7 +20,7 @@ namespace CancelBrawl.Beta
 
         private struct Profile { public float Pitch, Formant, Syllable, Vibrato; }
 
-        // Don Decreto, Lola Loop, Coach Tóxico, Cripto King, Tío Antena (BrawlRoster order).
+        // Don Decreto, Lola Loop, Coach Tóxico, Cripto King, Tío Antena, Vera Cláusula, Rolo Directo (BrawlRoster order).
         private static readonly Profile[] Profiles =
         {
             new Profile { Pitch = 104, Formant = .9f, Syllable = .115f, Vibrato = .015f },
@@ -28,17 +28,21 @@ namespace CancelBrawl.Beta
             new Profile { Pitch = 128, Formant = .98f, Syllable = .088f, Vibrato = .01f },
             new Profile { Pitch = 146, Formant = 1.03f, Syllable = .07f, Vibrato = .012f },
             new Profile { Pitch = 178, Formant = 1.07f, Syllable = .097f, Vibrato = .06f },
+            new Profile { Pitch = 205, Formant = 1.12f, Syllable = .105f, Vibrato = .008f },
+            new Profile { Pitch = 92, Formant = .93f, Syllable = .066f, Vibrato = .025f },
         };
 
         private static readonly string[] KoLines =
         {
             "¡Esto no estaba en el programa!", "¡Me dejaron en visto!", "¡Eso no cuenta como repetición!",
             "¡Vendo, vendo, vendo!", "¡Me cortaron la señal!",
+            "¡Esto quedará en tu expediente!", "¡Volvemos después de la pausa!",
         };
         private static readonly string[] WinLines =
         {
             "Lo prometido es deuda.", "Esto va directo a mis historias.", "Sin dolor no hay podio.",
             "Compren mientras está barato.", "Yo ya lo sabía.",
+            "Gracias por su colaboración.", "Y eso es todo por hoy.",
         };
 
         public static int CharacterCount => Profiles.Length;

@@ -119,6 +119,7 @@ namespace CancelBrawl.Beta
             match.Fighters[0].Submit(new BrawlCommand {Heavy=true,Aim=Vector2.left}); yield return new WaitForSeconds(.1f);
             check(Planar(match.Fighters[0].GetComponentInChildren<BrawlSideTelegraph>()),"Ataque fuerte orientado a la izquierda anuncia altura en XY");
             match.ReturnToMenu(); yield return null;
+            yield return BrawlNewKitChecks.Run(match,check);
         }
     }
 }

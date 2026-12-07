@@ -1,0 +1,282 @@
+{
+    "musicBuildMs": 277.91778564453127,
+    "prewarmMs": 168.92649841308595,
+    "backgroundMs": 3009.12060546875,
+    "switchMs": 0.4113999903202057,
+    "tracks": [
+        {
+            "name": "Sala de espera",
+            "style": "menú, tranquilo",
+            "bpm": 100.0,
+            "seconds": 19.20290184020996,
+            "rms": 0.17000000178813935,
+            "peak": 0.7706418037414551,
+            "brightness": 0.05384271219372749,
+            "seamJump": 0.02845807373523712,
+            "typicalStep": 0.024772658944129945,
+            "lightSalience": 2.0825753211975099,
+            "dodgeSalience": 1.0678404569625855
+        },
+        {
+            "name": "Neón de madrugada",
+            "style": "synthwave",
+            "bpm": 118.0,
+            "seconds": 16.27138328552246,
+            "rms": 0.16391834616661073,
+            "peak": 0.7085533738136292,
+            "brightness": 0.06693115830421448,
+            "seamJump": 0.005240932106971741,
+            "typicalStep": 0.026217076927423478,
+            "lightSalience": 2.1598422527313234,
+            "dodgeSalience": 1.1074590682983399
+        },
+        {
+            "name": "Rebajas del ego",
+            "style": "funk",
+            "bpm": 104.0,
+            "seconds": 18.459863662719728,
+            "rms": 0.17000000178813935,
+            "peak": 0.7053407430648804,
+            "brightness": 0.05806197226047516,
+            "seamJump": 0.005553416907787323,
+            "typicalStep": 0.020515568554401399,
+            "lightSalience": 2.0825753211975099,
+            "dodgeSalience": 1.0678404569625855
+        },
+        {
+            "name": "Debate en llamas",
+            "style": "punk rápido",
+            "bpm": 150.0,
+            "seconds": 12.800000190734864,
+            "rms": 0.17000000178813935,
+            "peak": 0.847368061542511,
+            "brightness": 0.05456919968128204,
+            "seamJump": 0.003678344190120697,
+            "typicalStep": 0.02074260637164116,
+            "lightSalience": 2.0825753211975099,
+            "dodgeSalience": 1.0678404569625855
+        },
+        {
+            "name": "Bloque génesis",
+            "style": "techno",
+            "bpm": 126.0,
+            "seconds": 15.2380952835083,
+            "rms": 0.16400855779647828,
+            "peak": 0.703877866268158,
+            "brightness": 0.03931377828121185,
+            "seamJump": 0.013994568958878518,
+            "typicalStep": 0.01626046560704708,
+            "lightSalience": 2.15865421295166,
+            "dodgeSalience": 1.1068499088287354
+        },
+        {
+            "name": "Liquidación total",
+            "style": "disco",
+            "bpm": 112.0,
+            "seconds": 17.142131805419923,
+            "rms": 0.1640654057264328,
+            "peak": 0.7063452005386353,
+            "brightness": 0.05447680875658989,
+            "seamJump": 0.01241561770439148,
+            "typicalStep": 0.023101409897208215,
+            "lightSalience": 2.1579062938690187,
+            "dodgeSalience": 1.1064664125442505
+        },
+        {
+            "name": "Mercado alcista",
+            "style": "trance barato",
+            "bpm": 136.0,
+            "seconds": 14.117732048034668,
+            "rms": 0.16416315734386445,
+            "peak": 0.7641893625259399,
+            "brightness": 0.045365627855062488,
+            "seamJump": 0.007091917097568512,
+            "typicalStep": 0.01965690217912197,
+            "lightSalience": 2.1566214561462404,
+            "dodgeSalience": 1.1058075428009034
+        },
+        {
+            "name": "Reloj detenido",
+            "style": "barroco sintético",
+            "bpm": 92.0,
+            "seconds": 20.868934631347658,
+            "rms": 0.17000001668930055,
+            "peak": 0.7941478490829468,
+            "brightness": 0.05979768559336662,
+            "seamJump": 0.009252533316612244,
+            "typicalStep": 0.023474063724279405,
+            "lightSalience": 2.0825750827789308,
+            "dodgeSalience": 1.067840337753296
+        },
+        {
+            "name": "Ventanilla única",
+            "style": "lounge de oficina",
+            "bpm": 86.0,
+            "seconds": 22.325986862182618,
+            "rms": 0.17000000178813935,
+            "peak": 0.8165278434753418,
+            "brightness": 0.0539805069565773,
+            "seamJump": 0.0003479085862636566,
+            "typicalStep": 0.025529099628329278,
+            "lightSalience": 2.0825753211975099,
+            "dodgeSalience": 1.0678404569625855
+        }
+    ],
+    "voices": [
+        {
+            "kind": "voice-ko@0",
+            "text": "¡Esto no estaba en el programa!",
+            "seconds": 1.9049999713897706,
+            "peak": 0.800000011920929,
+            "pitch": 106.00961303710938
+        },
+        {
+            "kind": "voice-super@0",
+            "text": "¡Mayoría absoluta!",
+            "seconds": 1.2829999923706055,
+            "peak": 0.800000011920929,
+            "pitch": 110.25
+        },
+        {
+            "kind": "voice-win@0",
+            "text": "Lo prometido es deuda.",
+            "seconds": 1.4910000562667847,
+            "peak": 0.800000011920929,
+            "pitch": 99.32432556152344
+        },
+        {
+            "kind": "voice-ko@1",
+            "text": "¡Me dejaron en visto!",
+            "seconds": 1.090000033378601,
+            "peak": 0.800000011920929,
+            "pitch": 239.67391967773438
+        },
+        {
+            "kind": "voice-super@1",
+            "text": "¡Viralización masiva!",
+            "seconds": 1.1890000104904175,
+            "peak": 0.800000011920929,
+            "pitch": 242.3076934814453
+        },
+        {
+            "kind": "voice-win@1",
+            "text": "Esto va directo a mis historias.",
+            "seconds": 1.4789999723434449,
+            "peak": 0.800000011920929,
+            "pitch": 225.0
+        },
+        {
+            "kind": "voice-ko@2",
+            "text": "¡Eso no cuenta como repetición!",
+            "seconds": 1.593000054359436,
+            "peak": 0.800000011920929,
+            "pitch": 131.25
+        },
+        {
+            "kind": "voice-super@2",
+            "text": "¡Preentreno nuclear!",
+            "seconds": 0.8849999904632568,
+            "peak": 0.800000011920929,
+            "pitch": 137.8125
+        },
+        {
+            "kind": "voice-win@2",
+            "text": "Sin dolor no hay podio.",
+            "seconds": 1.2109999656677247,
+            "peak": 0.800000011920929,
+            "pitch": 122.5
+        },
+        {
+            "kind": "voice-ko@3",
+            "text": "¡Vendo, vendo, vendo!",
+            "seconds": 1.1820000410079957,
+            "peak": 0.800000011920929,
+            "pitch": 147.0
+        },
+        {
+            "kind": "voice-super@3",
+            "text": "¡Burbuja especulativa!",
+            "seconds": 1.0839999914169312,
+            "peak": 0.800000011920929,
+            "pitch": 157.5
+        },
+        {
+            "kind": "voice-win@3",
+            "text": "Compren mientras está barato.",
+            "seconds": 1.2269999980926514,
+            "peak": 0.800000011920929,
+            "pitch": 141.34616088867188
+        },
+        {
+            "kind": "voice-ko@4",
+            "text": "¡Me cortaron la señal!",
+            "seconds": 1.1690000295639039,
+            "peak": 0.800000011920929,
+            "pitch": 180.73770141601563
+        },
+        {
+            "kind": "voice-super@4",
+            "text": "¡La señal definitiva!",
+            "seconds": 1.343000054359436,
+            "peak": 0.800000011920929,
+            "pitch": 188.46153259277345
+        },
+        {
+            "kind": "voice-win@4",
+            "text": "Yo ya lo sabía.",
+            "seconds": 0.9860000014305115,
+            "peak": 0.800000011920929,
+            "pitch": 176.39999389648438
+        },
+        {
+            "kind": "voice-ko@5",
+            "text": "¡Esto quedará en tu expediente!",
+            "seconds": 1.7769999504089356,
+            "peak": 0.800000011920929,
+            "pitch": 208.0188751220703
+        },
+        {
+            "kind": "voice-super@5",
+            "text": "¡Salida por acuerdo!",
+            "seconds": 1.274999976158142,
+            "peak": 0.800000011920929,
+            "pitch": 216.1764678955078
+        },
+        {
+            "kind": "voice-win@5",
+            "text": "Gracias por su colaboración.",
+            "seconds": 1.534000039100647,
+            "peak": 0.800000011920929,
+            "pitch": 195.1327362060547
+        },
+        {
+            "kind": "voice-ko@6",
+            "text": "¡Volvemos después de la pausa!",
+            "seconds": 1.2480000257492066,
+            "peak": 0.800000011920929,
+            "pitch": 93.03797149658203
+        },
+        {
+            "kind": "voice-super@6",
+            "text": "¡Debate amañado!",
+            "seconds": 0.8529999852180481,
+            "peak": 0.800000011920929,
+            "pitch": 98.87892150878906
+        },
+        {
+            "kind": "voice-win@6",
+            "text": "Y eso es todo por hoy.",
+            "seconds": 1.0540000200271607,
+            "peak": 0.800000011920929,
+            "pitch": 86.81101989746094
+        }
+    ],
+    "subtitles": [
+        "Lola Viral: ¡Me dejaron en visto!",
+        "Don Promesio: Lo prometido es deuda."
+    ],
+    "notes": [
+        "Azotea Influencer → Neón de madrugada · Torre Corporativa → Rebajas del ego · Estudio de Debate → Debate en llamas · Plaza Colonial → Bloque génesis · Mall del Ego → Liquidación total · Cumbre de la Liquidez → Mercado alcista · Palacio del Privilegio → Reloj detenido · Centro de Cumplimiento → Ventanilla única",
+        "CREDITOS.md: D:\\Funados\\.claude\\worktrees\\funados-implementation-continue-db5f40\\Docs\\Licencias\\CREDITOS.md"
+    ]
+}

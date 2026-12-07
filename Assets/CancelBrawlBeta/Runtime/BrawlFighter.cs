@@ -400,10 +400,18 @@ namespace CancelBrawl.Beta
                         BrawlSideTelegraph.Caster(match,this,attack);
                     }
                     else BrawlFeedback.Warning(position, attack.Range, attack.Height, attack.Windup + attack.Active, PlayerColor, Facing, 360, SafeHalfAngle); break;
+                case SuperStyle.TwoBursts:
+                case SuperStyle.DoubleWave:
+                    // Vera Cláusula / Rolo Directo: every band is announced now and fires from where the super was cast.
+                    BrawlWaves.Create(match, attackToken, position, Facing, BrawlWaves.For(Kit, attack.Windup, attack.Active)); break;
             }
         }
 
         private const float SafeHalfAngle = 35;
+        /// <summary>Vera's rectangle lands this far ahead; Rolo keeps at most this many cards.</summary>
+        public const float ProbationDistance = 2.6f;
+        public const int MaxCards = 2;
+        public const string CardLabel = "Tarjeta";
         public const float SideSafeRadius = 1.4f;
 
         /// <summary>Soft aim help: small correction toward a visible rival inside a short cone. Never through walls.</summary>
@@ -474,6 +482,19 @@ namespace CancelBrawl.Beta
                         BrawlFeedback.Sound("trap"); break;
                     case SpecialStyle.Dash:
                         BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 6); BrawlFeedback.Sound("swing"); break;
+                    case SpecialStyle.Probation:
+                        // One active rectangle: a new one replaces the previous.
+                        if (activeTrap) Destroy(activeTrap.gameObject);
+                        activeTrap = BrawlTrap.CreateProbation(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * ProbationDistance + Vector3.up));
+                        BrawlFeedback.Sound("trap"); break;
+                    case SpecialStyle.Card:
+                    {
+                        // At most two cards: a third replaces the oldest.
+                        var cards = BrawlProjectile.Of(this, CardLabel);
+                        for (int i = 0; i <= cards.Count - MaxCards; i++) Destroy(cards[i].gameObject);
+                        BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, CardLabel, new Vector3(.06f, .42f, .62f), 9.5f, 1f);
+                        BrawlFeedback.Sound("swing"); break;
+                    }
                 }
                 return;
             }
@@ -483,7 +504,8 @@ namespace CancelBrawl.Beta
                 if (match.IsSideView) BrawlSideTelegraph.Wave(match,this,attack.Range,attack.Height,attack.Active);
                 else BrawlFeedback.Pulse(transform.position, attack.Range, attack.Active, PlayerColor);
             }
-            if (super && (Kit.Super == SuperStyle.Zone || Kit.Super == SuperStyle.Bubble)) return; // resolved by the zone
+            if (super && (Kit.Super == SuperStyle.Zone || Kit.Super == SuperStyle.Bubble || Kit.Super == SuperStyle.TwoBursts || Kit.Super == SuperStyle.DoubleWave))
+                return; // resolved by the zone or the waves
             if (super && BrawlImpactFx.Instance) BrawlImpactFx.Instance.Super(transform.position + Vector3.up * .9f + Facing * .5f, PlayerColor);
             else BrawlFeedback.Burst(transform.position + Vector3.up * .9f + Facing, PlayerColor, 5);
             if (super) BrawlAudio.Play("super", CharacterIndex, PlayerIndex); else BrawlFeedback.Sound("swing");
@@ -526,6 +548,8 @@ namespace CancelBrawl.Beta
                 Vector3 away = new Vector3(other.x - root.x, 0, 0);
                 attackToken.Hit(target, safeSectors && away.sqrMagnitude > .0001f ? away.normalized : Facing);
             }
+            // Vera's probation rectangle breaks under any rival hit (GDD 2.0 §8.5 counterplay).
+            BrawlTrap.BreakInBox(this, box, root, facing);
         }
 
         /// <summary>Current shockwave ring shared by the hit check and the lab visualizer.</summary>
@@ -606,7 +630,7 @@ namespace CancelBrawl.Beta
             LastHitstunScale = match.IsSideView ? settings.HitstunScale(comboHit) : 1;
             stun = result.Stun * LastHitstunScale; Grounded = false; hoverTimer = 0; coyoteEligible = false;
             // An interrupted super never leaves its announced zone/bubble pending (GDD 2.0 §5: no hitbox survives an interruption).
-            if (attacking && attack.Kind == AttackKind.Super && attackToken != null) BrawlZone.CancelFor(attackToken);
+            if (attacking && attack.Kind == AttackKind.Super && attackToken != null) { BrawlZone.CancelFor(attackToken); BrawlWaves.CancelFor(attackToken); }
             attacking = false; comboWindow = 0; dodgeRemaining = 0;
             float strength = Mathf.Clamp01(result.Push / Mathf.Max(1, settings.maxKnockback));
             flipRemaining = 0; brakeRemaining = 0;
@@ -801,7 +825,7 @@ namespace CancelBrawl.Beta
                 else if (distance < Kit.BasicRange + .4f && level)
                 { result.Heavy = target.Damage > 65 || Random.value < .3f; result.Basic = !result.Heavy; }
                 else if (level && distance >= Kit.SpecialPreferredRange.x && distance <= Kit.SpecialPreferredRange.y &&
-                         (Kit.Special != SpecialStyle.Emitter || activeTrap == null)) result.Special = true;
+                         ((Kit.Special != SpecialStyle.Emitter && Kit.Special != SpecialStyle.Probation) || activeTrap == null)) result.Special = true;
                 if (delta.y > .8f && distance < 5 && jumps < 2) result.Jump = true;
                 if (distance < 3 && target.attacking && target.attack.Kind != AttackKind.Basic && Random.value < .45f) result.Dodge = true;
             }

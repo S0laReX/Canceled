@@ -101,9 +101,14 @@ namespace CancelBrawl.Beta
             bool allModels = true, allPosed = true, allDistinct = true, allAnticipate = true, landSquash = true;
             var pairs = new[] { ("carrera", "frenado"), ("salto", "segundo salto"), ("hitstun", "lanzamiento"), ("golpe neutral", "aéreo neutral"),
                 ("salto", "caída"), ("caída", "recuperación"), ("carga del super", "liberación del super"), ("reposo", "giro") };
+            // Kits without production art (Vera Cláusula, Rolo Directo) still play with the primitive figure, which has
+            // no rig: their poses are measured once their model exists. Every kit with art must use its rigged model.
+            var pendingArt = new List<string>(); int rigged = 0;
             for (int c = 0; c < BrawlRoster.Count; c++)
             {
                 BrawlKit kit = BrawlRoster.Get(c);
+                if (kit.Skins.Length == 0) { pendingArt.Add(kit.Name); continue; }
+                rigged++;
                 var root = new GameObject("Animación perfil"); root.transform.position = new Vector3(0, -600, 0);
                 root.transform.rotation = Quaternion.LookRotation(Vector3.right);
                 var holder = new GameObject("Modelo"); holder.transform.SetParent(root.transform, false);
@@ -164,11 +169,13 @@ namespace CancelBrawl.Beta
             sheet.Apply();
             File.WriteAllBytes(Path.Combine(output, "anim-profile-sheet.png"), sheet.EncodeToPNG());
             UnityEngine.Object.Destroy(sheet); texture.Release(); UnityEngine.Object.Destroy(texture);
-            check(allModels, "Los cinco kits usan su modelo con rig (no el provisional)");
-            check(allPosed, $"Los {columns - 2} estados de perfil se separan del reposo (≥15° en algún hueso) en los cinco kits");
+            check(allModels && rigged + pendingArt.Count == BrawlRoster.Count && rigged >= 5,
+                $"Los {rigged} kits con arte usan su modelo con rig (no el provisional)" +
+                (pendingArt.Count > 0 ? $"; sin arte todavía, con la figura provisional: {string.Join(", ", pendingArt)}" : ""));
+            check(allPosed, $"Los {columns - 2} estados de perfil se separan del reposo (≥15° en algún hueso) en los {rigged} kits con rig");
             check(landSquash, "El aterrizaje aplasta el cuerpo (altura <95 %)");
             check(allDistinct, "Estados vecinos se distinguen: carrera/frenado, salto/segundo salto, hitstun/lanzamiento, golpe/aéreo, salto/caída, caída/recuperación, carga/liberación, reposo/giro");
-            check(allAnticipate, "Cada ataque muestra su anticipación: la pose de carga difiere ≥20° del golpe (siete ataques, cinco kits)");
+            check(allAnticipate, $"Cada ataque muestra su anticipación: la pose de carga difiere ≥20° del golpe (siete ataques, {rigged} kits con rig)");
             yield return null;
             check(GameObject.Find("Animación perfil") == null, "Las poses de prueba no dejan objetos en la escena");
 

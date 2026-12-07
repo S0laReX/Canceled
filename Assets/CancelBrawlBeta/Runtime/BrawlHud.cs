@@ -275,10 +275,13 @@ namespace CancelBrawl.Beta
             // 01 · fighter
             Label(new Rect(104, 212, 852, 28), "01  TU LUCHADOR  (P1)  ·  elegir otra vez para cambiar de aspecto", body, Muted);
             Label(new Rect(560, 118, 440, 24), "Flechas / cruceta: moverse  ·  Enter / A: elegir  ·  ← →: ajustar", small, Muted);
+            // More than five fighters: two rows of four, in the same columns as the arenas (the d-pad moves straight up and down).
+            bool compactCards = BrawlRoster.Count > 5;
             for (int i = 0; i < BrawlRoster.Count; i++)
             {
                 BrawlKit kit = BrawlRoster.Get(i);
-                CharacterCard(new Rect(104 + i * 172, 246, 162, 92), kit, match.SelectedCharacter == i, i);
+                Rect card = compactCards ? new Rect(104 + (i % 4) * 214, 246 + (i / 4) * 50, 206, 44) : new Rect(104 + i * 172, 246, 162, 92);
+                CharacterCard(card, kit, match.SelectedCharacter == i, i);
             }
             BrawlKit chosen = BrawlRoster.Get(match.SelectedCharacter);
             Label(new Rect(104, 348, 852, 22), $"Fortaleza: {chosen.Strength}   ·   Debilidad: {chosen.Weakness}", small, Paper);
@@ -368,14 +371,22 @@ namespace CancelBrawl.Beta
             Action choose = () => { if (match.SelectedCharacter == index) match.CycleSkin(0); else match.SelectedCharacter = index; };
             if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) choose();
             Nav("char-" + index, rect, choose);
-            Label(new Rect(rect.x + 13, rect.y + 12, rect.width - 18, 26), match.CharacterName(index).ToUpperInvariant(), small, selected ? kit.Accent : Paper);
-            // Portrait of the look that would be played (the chosen one on the selected card).
-            Portrait(new Rect(rect.xMax - 52, rect.y + 38, 44, 44), index, selected ? match.SlotSkins[0] : 0, selected ? kit.Accent : Muted * .6f);
-            Label(new Rect(rect.x + 13, rect.y + 38, rect.width - 70, 24), kit.Role, tiny, Muted);
             int skins = BrawlRoster.SkinCount(index);
             string look = selected
                 ? $"{BrawlRoster.SkinName(index, match.SlotSkins[0])}  {match.SlotSkins[0] + 1}/{skins}" + (skins > 1 ? "  ›" : "")
                 : skins > 1 ? $"{skins} aspectos" : "";
+            if (rect.height < 60)
+            {
+                // Compact card: name, then the look when selected (the role otherwise); portrait on the right.
+                Label(new Rect(rect.x + 13, rect.y + 3, rect.width - 60, 22), match.CharacterName(index).ToUpperInvariant(), small, selected ? kit.Accent : Paper);
+                Portrait(new Rect(rect.xMax - 42, rect.y + 4, 36, 36), index, selected ? match.SlotSkins[0] : 0, selected ? kit.Accent : Muted * .6f);
+                Label(new Rect(rect.x + 13, rect.y + 23, rect.width - 60, 20), selected ? look : kit.Role, tiny, selected ? Paper : Muted);
+                return;
+            }
+            Label(new Rect(rect.x + 13, rect.y + 12, rect.width - 18, 26), match.CharacterName(index).ToUpperInvariant(), small, selected ? kit.Accent : Paper);
+            // Portrait of the look that would be played (the chosen one on the selected card).
+            Portrait(new Rect(rect.xMax - 52, rect.y + 38, 44, 44), index, selected ? match.SlotSkins[0] : 0, selected ? kit.Accent : Muted * .6f);
+            Label(new Rect(rect.x + 13, rect.y + 38, rect.width - 70, 24), kit.Role, tiny, Muted);
             Label(new Rect(rect.x + 13, rect.y + 62, rect.width - 70, 24), look, tiny, selected ? Paper : Muted);
         }
 

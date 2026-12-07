@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         private void BuildPrimitive(int characterIndex, Color teamColor)
         {
             ClearModel();
-            character = Mathf.Clamp(characterIndex, 0, 4);
+            character = Mathf.Clamp(characterIndex, 0, BrawlRoster.Count - 1);
             model = Pivot("Model", transform, new Vector3(0f, 0.74f, 0f));
             if (character >= 2) { BuildExtended(teamColor); return; }
 
@@ -114,11 +114,13 @@ namespace CancelBrawl.Beta
             Material gold = MakeMaterial("Gold", new Color(1f, 0.74f, 0.2f));
             Material metal = MakeMaterial("Metal", new Color(.62f, .66f, .72f));
             Material red = MakeMaterial("Signal", new Color(1f, .25f, .22f));
-            Material skin = MakeMaterial("Skin", character == 2 ? new Color(.83f, .56f, .4f) : character == 3 ? new Color(.95f, .76f, .6f) : new Color(.6f, .42f, .32f));
+            Material skin = MakeMaterial("Skin", character == 2 ? new Color(.83f, .56f, .4f) : character == 3 ? new Color(.95f, .76f, .6f)
+                : character == 5 ? new Color(.9f, .72f, .6f) : character == 6 ? new Color(.76f, .54f, .4f) : new Color(.6f, .42f, .32f));
             Material outfit = character == 4 ? MakeMaterial("Trench", new Color(.66f, .58f, .42f)) : team;
 
-            float shoulder = character == 2 ? 0.43f : character == 3 ? 0.31f : 0.3f;
-            Vector3 torso = character == 2 ? new Vector3(0.74f, 0.6f, 0.38f) : character == 3 ? new Vector3(0.5f, 0.52f, 0.32f) : new Vector3(0.46f, 0.6f, 0.32f);
+            float shoulder = character == 2 ? 0.43f : character == 3 ? 0.31f : character == 5 ? 0.27f : 0.3f;
+            Vector3 torso = character == 2 ? new Vector3(0.74f, 0.6f, 0.38f) : character == 3 ? new Vector3(0.5f, 0.52f, 0.32f)
+                : character == 5 ? new Vector3(0.4f, 0.66f, 0.28f) : new Vector3(0.46f, 0.6f, 0.32f);
             Part("Torso", PrimitiveType.Cube, model, new Vector3(0f, 0.24f, 0f), torso, outfit);
             Part("Waist", PrimitiveType.Cube, model, new Vector3(0f, -0.015f, 0f), new Vector3(torso.x * .72f, 0.19f, 0.28f), dark);
 
@@ -168,6 +170,30 @@ namespace CancelBrawl.Beta
                 Part("BriefcaseLock", PrimitiveType.Cube, leftArm, new Vector3(0f, -0.38f, 0.115f), new Vector3(0.08f, 0.04f, 0.02f), gold);
                 Part("Coin", PrimitiveType.Cylinder, rightArm, new Vector3(0f, -0.36f, 0.16f), new Vector3(0.17f, 0.015f, 0.17f), gold)
                     .localRotation = Quaternion.Euler(90f, 0f, 0f);
+            }
+            else if (character == 5)
+            {
+                // Vera Cláusula (provisional): tall geometric suit, square shoulder pads, high bun, glasses and a huge folder.
+                foreach (int side in new[] { -1, 1 })
+                    Part("ShoulderPad", PrimitiveType.Cube, model, new Vector3(side * 0.25f, 0.55f, 0f), new Vector3(0.2f, 0.09f, 0.3f), team);
+                Part("Bun", PrimitiveType.Sphere, head, new Vector3(0f, 0.3f, -0.05f), new Vector3(0.24f, 0.22f, 0.22f), dark);
+                Part("HairCap", PrimitiveType.Sphere, head, new Vector3(0f, 0.13f, -0.03f), new Vector3(0.42f, 0.2f, 0.38f), dark);
+                Part("Glasses", PrimitiveType.Cube, head, new Vector3(0f, 0.035f, 0.18f), new Vector3(0.3f, 0.05f, 0.025f), white);
+                Part("SkirtPanel", PrimitiveType.Cube, model, new Vector3(0f, -0.18f, 0f), new Vector3(0.36f, 0.32f, 0.27f), team);
+                Part("Folder", PrimitiveType.Cube, leftArm, new Vector3(0f, -0.4f, 0.12f), new Vector3(0.08f, 0.5f, 0.42f), gold);
+                Part("FolderTab", PrimitiveType.Cube, leftArm, new Vector3(0f, -0.13f, 0.25f), new Vector3(0.085f, 0.06f, 0.12f), white);
+            }
+            else if (character == 6)
+            {
+                // Rolo Directo (provisional): presenter's suit with shirt and tie, grey-streaked quiff, microphone and cue cards.
+                Part("Shirt", PrimitiveType.Cube, model, new Vector3(0f, 0.3f, 0.165f), new Vector3(0.14f, 0.34f, 0.02f), white);
+                Part("Tie", PrimitiveType.Cube, model, new Vector3(0f, 0.27f, 0.18f), new Vector3(0.05f, 0.28f, 0.02f), red);
+                Part("Quiff", PrimitiveType.Sphere, head, new Vector3(0f, 0.17f, 0.05f), new Vector3(0.38f, 0.17f, 0.34f), dark);
+                Part("GreyStreak", PrimitiveType.Cube, head, new Vector3(0.09f, 0.24f, 0.1f), new Vector3(0.07f, 0.04f, 0.18f), white);
+                Part("Microphone", PrimitiveType.Cylinder, rightArm, new Vector3(0f, -0.42f, 0.16f), new Vector3(0.05f, 0.13f, 0.05f), dark)
+                    .localRotation = Quaternion.Euler(60f, 0f, 0f);
+                Part("MicHead", PrimitiveType.Sphere, rightArm, new Vector3(0f, -0.36f, 0.28f), Vector3.one * 0.11f, metal);
+                Part("CueCards", PrimitiveType.Cube, leftArm, new Vector3(0f, -0.42f, 0.12f), new Vector3(0.04f, 0.2f, 0.28f), white);
             }
             else
             {

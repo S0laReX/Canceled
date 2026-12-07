@@ -95,16 +95,87 @@ namespace CancelBrawl.Beta
         }
     }
 
-    /// <summary>Tío Antena's "Interferencia": one active emitter that launches the first valid rival upward.</summary>
+    /// <summary>
+    /// Tío Antena's "Interferencia": one active emitter that launches the first valid rival upward.
+    /// Vera Cláusula's "Periodo de prueba" (GDD 2.0 §8.2): a small rectangle on the floor that, once armed, fires a
+    /// single sideways burst of papers at the first rival inside it. One per owner; any rival hit or projectile breaks it.
+    /// </summary>
     public sealed class BrawlTrap : BrawlHazard
     {
         public const float Lifetime = 7f, ArmTime = .35f, TriggerRadius = 1.15f;
         /// <summary>Vertical window, relative to the emitter base, in which a fighter's root triggers it.</summary>
         public const float BelowReach = .4f, AboveReach = 1.3f;
+        /// <summary>Probation rectangle: half width, arming time (the warning), lifetime.</summary>
+        public const float ProbationHalfWidth = 1.2f, ProbationArmTime = .45f, ProbationLifetime = 8f;
         private float age;
         private Transform pulse;
-        public override float Radius => TriggerRadius;
-        public bool Armed => age >= ArmTime;
+        private Renderer stack;
+        private Color ownerColor;
+        private bool lit;
+        public bool Probation { get; private set; }
+        public bool Destructible => Probation;
+        public bool Broken { get; private set; }
+        public override float Radius => Probation ? ProbationHalfWidth : TriggerRadius;
+        public bool Armed => age >= (Probation ? ProbationArmTime : ArmTime);
+
+        public static BrawlTrap CreateProbation(BrawlMatch owner, BrawlAttackToken activation, Vector3 floor)
+        {
+            var obj = new GameObject("Periodo de prueba");
+            obj.transform.position = floor;
+            var trap = obj.AddComponent<BrawlTrap>();
+            trap.match = owner; trap.token = activation; trap.Probation = true;
+            trap.ownerColor = activation.Source.PlayerColor;
+            // A low stack of forms marks the whole width; grey while it arms, the owner's colour once armed.
+            var paper = GameObject.CreatePrimitive(PrimitiveType.Cube); paper.name = "Formularios";
+            Object.Destroy(paper.GetComponent<Collider>());
+            paper.transform.SetParent(obj.transform, false); paper.transform.localPosition = Vector3.up * .07f;
+            paper.transform.localScale = new Vector3(ProbationHalfWidth * 2, .14f, .7f);
+            trap.stack = paper.GetComponent<Renderer>(); trap.stack.sharedMaterial = BrawlFeedback.Material(new Color(.55f, .56f, .6f));
+            foreach (int side in new[] { -1, 1 })
+            {
+                var post = GameObject.CreatePrimitive(PrimitiveType.Cube); post.name = "Marca";
+                Object.Destroy(post.GetComponent<Collider>());
+                post.transform.SetParent(obj.transform, false); post.transform.localPosition = new Vector3(side * ProbationHalfWidth, .3f, 0);
+                post.transform.localScale = new Vector3(.08f, .6f, .08f);
+                post.GetComponent<Renderer>().sharedMaterial = BrawlFeedback.Material(trap.ownerColor);
+            }
+            return trap;
+        }
+
+        /// <summary>A rival's hit or projectile destroys it (counterplay: break it from range).</summary>
+        public void Break()
+        {
+            if (Broken || !Destructible) return;
+            Broken = true;
+            BrawlFeedback.Burst(transform.position + Vector3.up * .3f, new Color(.92f, .93f, .95f), 6);
+            BrawlFeedback.Sound("bounce");
+            Destroy(gameObject);
+        }
+
+        /// <summary>Breaks every rival probation trap whose stack is inside a side-view hit box.</summary>
+        public static void BreakInBox(BrawlFighter attacker, MoveBox box, Vector2 root, float facingSign)
+        {
+            for (int i = Active.Count - 1; i >= 0; i--)
+                if (Active[i] is BrawlTrap trap && trap.Destructible && trap.Owner != attacker)
+                {
+                    Vector2 at = new Vector2(trap.transform.position.x, trap.transform.position.y);
+                    // Nearest point of the stack to the attacker, so a swing at its edge counts.
+                    at.x = Mathf.Clamp(root.x, at.x - ProbationHalfWidth, at.x + ProbationHalfWidth);
+                    if (BrawlMoveData.Overlaps(box, root, facingSign, at)) trap.Break();
+                }
+        }
+
+        /// <summary>Breaks a rival probation trap that a projectile reaches.</summary>
+        public static bool BreakNear(BrawlFighter source, Vector3 point, float reach)
+        {
+            for (int i = Active.Count - 1; i >= 0; i--)
+                if (Active[i] is BrawlTrap trap && trap.Destructible && trap.Owner != source)
+                {
+                    Vector3 d = point - trap.transform.position;
+                    if (Mathf.Abs(d.x) <= ProbationHalfWidth + reach * .5f && d.y > -.2f && d.y < 1.2f && Mathf.Abs(d.z) < 1.5f) { trap.Break(); return true; }
+                }
+            return false;
+        }
 
         public static BrawlTrap Create(BrawlMatch owner, BrawlAttackToken activation, Vector3 floor)
         {
@@ -133,8 +204,9 @@ namespace CancelBrawl.Beta
             if (match.Phase != MatchPhase.Playing) return;
             age += Time.fixedDeltaTime;
             if (pulse) pulse.localScale = Vector3.one * (TriggerRadius * Mathf.Repeat(age * 1.4f, 1f));
-            if (age >= Lifetime) { Destroy(gameObject); return; }
+            if (age >= (Probation ? ProbationLifetime : Lifetime)) { Destroy(gameObject); return; }
             if (!Armed) return;
+            if (Probation) { ProbationStep(); return; }
             foreach (var fighter in match.Fighters)
             {
                 if (!Valid(fighter, Owner)) continue;
@@ -143,6 +215,27 @@ namespace CancelBrawl.Beta
                 if (flat.magnitude > TriggerRadius || dy < -BelowReach || dy > AboveReach) continue;
                 if (!token.Hit(fighter, flat.sqrMagnitude > .01f ? flat.normalized : Owner.Facing)) continue;
                 if (BrawlImpactFx.Instance) BrawlImpactFx.Instance.Impact(transform.position + Vector3.up, Owner.PlayerColor, ImpactTier.Strong, Vector3.up);
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void ProbationStep()
+        {
+            if (!lit && stack) { stack.sharedMaterial = BrawlFeedback.Material(ownerColor); lit = true; }
+            foreach (var fighter in match.Fighters)
+            {
+                if (!Valid(fighter, Owner)) continue;
+                Vector3 d = fighter.transform.position - transform.position;
+                bool inside = (match.IsSideView ? Mathf.Abs(d.x) - BrawlMoveData.HurtboxHalfWidth <= ProbationHalfWidth
+                                                : Vector3.ProjectOnPlane(d, Vector3.up).magnitude <= ProbationHalfWidth + .3f)
+                              && d.y > -BelowReach && d.y < AboveReach;
+                if (!inside) continue;
+                // The burst pushes away from the middle of the rectangle: one single burst, then the trap is spent.
+                Vector3 away = Vector3.ProjectOnPlane(d, Vector3.up);
+                if (!token.Hit(fighter, away.sqrMagnitude > .01f ? away.normalized : Owner.Facing)) continue;
+                if (BrawlImpactFx.Instance) BrawlImpactFx.Instance.Impact(transform.position + Vector3.up * .6f, Owner.PlayerColor, ImpactTier.Strong, Vector3.up);
+                else BrawlFeedback.Burst(transform.position + Vector3.up * .6f, new Color(.92f, .93f, .95f), 8);
                 Destroy(gameObject);
                 return;
             }

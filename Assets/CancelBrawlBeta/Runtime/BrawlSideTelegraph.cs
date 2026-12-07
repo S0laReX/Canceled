@@ -12,6 +12,7 @@ namespace CancelBrawl.Beta
         private float duration, elapsed, initialAttackTime;
         private bool grow;
         private float refugeLabelHeight;
+        private Transform countdown;
         private GUIStyle refugeLabel;
         private readonly Color danger = new Color(1, .25f, .2f);
 
@@ -61,6 +62,28 @@ namespace CancelBrawl.Beta
                 }
             }
             else cue.Rectangle(-radius-.3f,radius+.3f,-.6f,height,cue.danger,"Volumen de zona");
+            return cue;
+        }
+
+        /// <summary>
+        /// One band of a multi-wave super (<see cref="BrawlWaves"/>), anchored to the hazard. Both sides: two rectangles
+        /// with a gap round the caster. A white bar above it shrinks to nothing when the band fires.
+        /// </summary>
+        public static BrawlSideTelegraph Band(BrawlMatch match, Transform anchor, float near, float far, float bottom, float top, bool bothSides,
+            float facingSign, float seconds, string name)
+        {
+            var cue = Create(match, anchor, seconds, "Aviso lateral · " + name);
+            float sign = facingSign < 0 ? -1 : 1, edge = BrawlMoveData.HurtboxHalfWidth;
+            if (bothSides)
+            {
+                cue.Rectangle(-far - edge, -near + edge, bottom, top, cue.danger, name + " izquierda");
+                cue.Rectangle(near - edge, far + edge, bottom, top, cue.danger, name + " derecha");
+            }
+            else cue.Rectangle(Mathf.Min(sign * (near - edge), sign * (far + edge)), Mathf.Max(sign * (near - edge), sign * (far + edge)), bottom, top, cue.danger, name);
+            var bar = cue.Line("Cuenta atrás · " + name, Color.white, 2);
+            float from = bothSides ? -far : Mathf.Min(sign * near, sign * far), to = bothSides ? far : Mathf.Max(sign * near, sign * far);
+            bar.SetPositions(new[] { new Vector3(from, top + .2f, 0), new Vector3(to, top + .2f, 0) });
+            cue.countdown = bar.transform;
             return cue;
         }
 
@@ -130,6 +153,7 @@ namespace CancelBrawl.Beta
             elapsed=caster ? caster.AttackProgress*caster.CurrentAttackSpec.Duration-initialAttackTime : elapsed+Time.deltaTime;
             Align();
             if (grow) transform.localScale=new Vector3(Mathf.Clamp01(elapsed/duration),1,1);
+            if (countdown) countdown.localScale=new Vector3(Mathf.Clamp01(1-elapsed/duration),1,1);
             if (elapsed>=duration) Destroy(gameObject);
         }
     }

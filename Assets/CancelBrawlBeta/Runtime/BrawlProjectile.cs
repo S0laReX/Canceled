@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 namespace CancelBrawl.Beta
 {
@@ -14,6 +15,18 @@ namespace CancelBrawl.Beta
         private float remaining, speed;
         public int BouncesLeft { get; private set; }
         public BrawlFighter Source => token?.Source;
+        /// <summary>Live projectiles, oldest first (Rolo Directo keeps at most two cards).</summary>
+        public static readonly List<BrawlProjectile> Active = new List<BrawlProjectile>();
+        private void OnEnable() => Active.Add(this);
+        private void OnDisable() => Active.Remove(this);
+
+        /// <summary>Live projectiles of one fighter with a given label, oldest first.</summary>
+        public static List<BrawlProjectile> Of(BrawlFighter source, string label)
+        {
+            var list = new List<BrawlProjectile>();
+            foreach (var p in Active) if (p && p.Source == source && p.name == label) list.Add(p);
+            return list;
+        }
 
         public static BrawlProjectile Create(BrawlMatch owner, BrawlAttackToken activation, Vector3 position, Vector3 forward, Color color,
             string label, Vector3 scale, float speed = 12, float lifetime = 1.15f, int bounces = 0)
@@ -51,6 +64,7 @@ namespace CancelBrawl.Beta
                 BrawlFeedback.Sound("bounce");
             }
             transform.position = next;
+            if (BrawlTrap.BreakNear(token.Source, transform.position, Radius)) { Destroy(gameObject); return; }
             foreach (var fighter in match.Fighters)
             {
                 if (fighter == token.Source || fighter.Eliminated || fighter.IsRespawning) continue;

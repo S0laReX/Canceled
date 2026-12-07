@@ -48,12 +48,14 @@ namespace CancelBrawl.Beta
                 check(hud.FocusId == "arena-1", "Cruceta mueve el foco a la cancha de la derecha");
                 yield return Press(pad, GamepadButton.South);
                 check(match.ArenaIndex == 1, "A elige la cancha enfocada");
+                // Above the second arena: its column in the lowest row of fighter cards (two rows of four once there are more than five).
+                int above = BrawlRoster.Count > 5 ? 1 + 4 * ((BrawlRoster.Count - 1 - 1) / 4) : 1;
                 yield return Tap(keys, Key.UpArrow);
-                check(hud.FocusId == "char-1", "Flecha arriba lleva al luchador alineado encima");
+                check(hud.FocusId == "char-" + above, $"Flecha arriba lleva al luchador alineado encima (char-{above})");
                 yield return Tap(keys, Key.Enter);
-                check(match.SelectedCharacter == 1 && match.Phase == MatchPhase.Menu, "Enter elige el luchador enfocado sin iniciar la partida");
+                check(match.SelectedCharacter == above && match.Phase == MatchPhase.Menu, "Enter elige el luchador enfocado sin iniciar la partida");
                 yield return Tap(keys, Key.Enter);
-                check(match.SlotSkins[0] == 1 || BrawlRoster.SkinCount(1) == 1, "Elegir de nuevo cambia el aspecto, como con el ratón");
+                check(match.SlotSkins[0] == 1 || BrawlRoster.SkinCount(above) == 1, "Elegir de nuevo cambia el aspecto, como con el ratón");
 
                 match.SetVolumes(.5f, .5f);
                 hud.Focus("opt-sfx");
@@ -77,7 +79,10 @@ namespace CancelBrawl.Beta
                 InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.right });
                 yield return new WaitForSecondsRealtime(.62f);
                 InputSystem.QueueStateEvent(pad, new GamepadState()); yield return null;
-                check(hud.FocusId == "char-3" || hud.FocusId == "char-4" || hud.FocusId == "char-2", "Palanca mantenida repite el movimiento del foco");
+                // Repeating means at least two steps to the right of char-0. With two rows of four the row ends at char-3 and
+                // holding on carries the focus on to the panel at its right, which is correct spatial navigation.
+                check(!string.IsNullOrEmpty(hud.FocusId) && hud.FocusId != "char-0" && hud.FocusId != "char-1",
+                    $"Palanca mantenida repite el movimiento del foco (de char-0 a {hud.FocusId})");
 
                 hud.Focus("kb-Jump");
                 yield return Press(pad, GamepadButton.South);

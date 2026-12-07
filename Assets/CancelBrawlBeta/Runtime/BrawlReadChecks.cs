@@ -95,9 +95,13 @@ namespace CancelBrawl.Beta
                 var sweep = new Calibration();
                 double bgChroma = 0, bgL = 0, bgL2 = 0, fChroma = 0, fL = 0, fL2 = 0; long bgCount = 0, fCount = 0, neon = 0;
                 int neonBehind = 0, neonSeparated = 0;
-                for (int round = 0; round < rounds; round++)
+                // Five slots per match: group 0 starts at character 0 (every look, one round per skin); later groups start
+                // at characters 5, 10… so every fighter is measured (one round: their earlier companions are already covered).
+                int groups = (BrawlRoster.Count + BrawlMatch.MaxPlayers - 1) / BrawlMatch.MaxPlayers;
+                for (int group = 0; group < groups; group++)
+                for (int round = 0; round < (group == 0 ? rounds : 1); round++)
                 {
-                    match.OpponentCount = BrawlMatch.MaxPlayers - 1; match.ArenaIndex = arena; match.SelectedCharacter = 0;
+                    match.OpponentCount = BrawlMatch.MaxPlayers - 1; match.ArenaIndex = arena; match.SelectedCharacter = group * BrawlMatch.MaxPlayers;
                     for (int slot = 0; slot < BrawlMatch.MaxPlayers; slot++) match.SlotSkins[slot] = BrawlRoster.WrapSkin(match.SlotCharacters[slot], round);
                     match.StartMatch();
                     yield return null;
@@ -137,7 +141,7 @@ namespace CancelBrawl.Beta
                             foreach (var renderer in fighter.GetComponentsInChildren<Renderer>())
                                 if (renderer.enabled) { renderer.enabled = false; hidden.Add(renderer); }
                         Color32[] behind = Grab(camera, read, texture, Color.black);
-                        if (graded && round == 0 && placement == 0 && match.Arena.UsesStageArt)
+                        if (graded && group == 0 && round == 0 && placement == 0 && match.Arena.UsesStageArt)
                         {
                             // Calibration sweep: background chroma for every albedo factor, fighters hidden; then back to the table.
                             for (int step = 20; step >= 4; step--)
@@ -153,7 +157,7 @@ namespace CancelBrawl.Beta
                         }
                         foreach (var renderer in hidden) renderer.enabled = true;
 
-                        if (round == 0)
+                        if (group == 0 && round == 0)
                         {
                             for (int p = 0; p < behind.Length; p += 3)
                             {
@@ -172,7 +176,12 @@ namespace CancelBrawl.Beta
                             bool[] mask = Mask(camera, read, texture, fighter, out bool layersBack);
                             restored &= layersBack;
                             if (!seen.Add(key)) continue;
-                            var row = Measure(mask, full, behind, out int fighterNeon, out int fighterNeonSeparated, ref fChroma, ref fL, ref fL2, ref fCount);
+                            // Arena averages (and so the §9 grade calibration) stay on the first group of fighters; later groups,
+                            // still provisional figures, are measured for separation only.
+                            double xC = 0, xL = 0, xL2 = 0; long xN = 0;
+                            int fighterNeon, fighterNeonSeparated;
+                            var row = group == 0 ? Measure(mask, full, behind, out fighterNeon, out fighterNeonSeparated, ref fChroma, ref fL, ref fL2, ref fCount)
+                                                 : Measure(mask, full, behind, out fighterNeon, out fighterNeonSeparated, ref xC, ref xL, ref xL2, ref xN);
                             row.arena = arenaRow.arena; row.character = BrawlRoster.Get(fighter.CharacterIndex).Name; row.skin = fighter.SkinName;
                             row.placement = placement == 0 ? "suelo" : "plataformas";
                             neonBehind += fighterNeon; neonSeparated += fighterNeonSeparated;
