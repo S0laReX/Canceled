@@ -159,10 +159,15 @@ namespace CancelBrawl.Beta.Editor
         private static void ConfigureTexture(string path)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            if (importer == null || importer.maxTextureSize == 2048 && importer.sRGBTexture && importer.mipmapEnabled) return;
+            // Sharper fighters (10/12/2026): high-quality compression (BC7), trilinear and anisotropic filtering.
+            if (importer == null || importer.maxTextureSize == 2048 && importer.sRGBTexture && importer.mipmapEnabled
+                && importer.textureCompression == TextureImporterCompression.CompressedHQ && importer.filterMode == FilterMode.Trilinear
+                && importer.anisoLevel >= 8) return;
             importer.textureType = TextureImporterType.Default;
             importer.sRGBTexture = true; importer.mipmapEnabled = true;
             importer.maxTextureSize = 2048;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            importer.filterMode = FilterMode.Trilinear; importer.anisoLevel = 8;
             importer.SaveAndReimport();
         }
     }

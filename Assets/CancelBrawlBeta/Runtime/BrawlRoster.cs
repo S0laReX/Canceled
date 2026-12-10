@@ -42,7 +42,7 @@ namespace CancelBrawl.Beta
         {
             new BrawlKit
             {
-                Name = "Don Decreto", Skins = new[] { "The_Dapper_Tycoon" }, JabHits = 3, JabDamage = 5.5f, JabWindup = .09f, JabFinisherBonus = 3, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .88f, SpecialIcon = "Decreto",
+                Name = "Don Decreto", Skins = new[] { "Smirking_Tycoon" }, JabHits = 3, JabDamage = 5.5f, JabWindup = .09f, JabFinisherBonus = 3, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .88f, SpecialIcon = "Decreto",
                 Role = "Control frontal", Accent = new Color(.22f, .93f, .93f),
                 Strength = "Interrumpe rutas y disputa pasarelas.", Weakness = "Sus fuertes fallidos dejan exposición.",
                 HeavyName = "Sellazo", SpecialName = "Decreto exprés", RecoveryName = "Subida en las encuestas", SuperName = "Mayoría absoluta",
@@ -82,7 +82,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Cripto King", Skins = new[] { "Smirking_Tycoon" }, JabHits = 2, JabDamage = 5, JabWindup = .08f, JabFinisherBonus = 3, JabFinisherPush = 6.5f, JabFinisherLift = 6, SoundPitch = 1.05f, SpecialIcon = "Token",
+                Name = "Cripto King", Skins = new[] { "Don_Monopolio" }, JabHits = 2, JabDamage = 5, JabWindup = .08f, JabFinisherBonus = 3, JabFinisherPush = 6.5f, JabFinisherLift = 6, SoundPitch = 1.05f, SpecialIcon = "Token",
                 Role = "Proyectiles y zonas", Accent = new Color(1f, .82f, .25f),
                 Strength = "Obliga a cambiar de ruta y controla accesos.", Weakness = "Responde peor a la presión cercana.",
                 HeavyName = "Flecha de mercado", SpecialName = "Token rebote", RecoveryName = "A la luna", SuperName = "Burbuja especulativa",
@@ -209,7 +209,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Don Monopolio", Skins = new[] { "Don_Monopolio" }, JabHits = 2, JabDamage = 6.5f, JabWindup = .12f, JabRecovery = .22f, JabFinisherBonus = 4.5f, JabFinisherPush = 9, JabFinisherLift = 4, JabPush = 4, SoundPitch = .7f, SpecialIcon = "Moneda",
+                Name = "Don Monopolio", Skins = new[] { "The_Dapper_Tycoon" }, JabHits = 2, JabDamage = 6.5f, JabWindup = .12f, JabRecovery = .22f, JabFinisherBonus = 4.5f, JabFinisherPush = 9, JabFinisherLift = 4, JabPush = 4, SoundPitch = .7f, SpecialIcon = "Moneda",
                 Role = "Peso pesado lento", Accent = new Color(.25f, .7f, .35f),
                 Strength = "Resiste mucho y castiga la mala distancia.", Weakness = "Grande, lento en vertical y con recuperación expuesta.",
                 HeavyName = "Adquisición hostil", SpecialName = "Oferta irrechazable", RecoveryName = "Rescate privado", SuperName = "Compra del entorno",

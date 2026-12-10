@@ -10,7 +10,7 @@ namespace CancelBrawl.Beta
     /// </summary>
     public sealed class BrawlPortraits : MonoBehaviour
     {
-        public const int Size = 256;
+        public const int Size = 512;
         /// <summary>Unnamed layer used only by the portrait camera and the temporary model.</summary>
         public const int Layer = 30;
         private static readonly Vector3 StudioOrigin = new Vector3(0, -600, 0);
@@ -22,7 +22,7 @@ namespace CancelBrawl.Beta
         private readonly List<int> queue = new List<int>();
         private BrawlCharacterArt art;
         private Camera studio;
-        private Light keyLight;
+        private Light keyLight, fillLight, rimLight;
 
         /// <summary>Portraits rendered so far (each look once).</summary>
         public int Rendered { get; private set; }
@@ -87,8 +87,10 @@ namespace CancelBrawl.Beta
             studio.transform.position = focus + new Vector3(0, height * .04f, 6f);
             studio.transform.rotation = Quaternion.LookRotation(Vector3.back);
             keyLight.transform.position = focus + new Vector3(2, 3, 4);
+            fillLight.transform.position = focus + new Vector3(-3, .5f, 4);
+            rimLight.transform.position = focus + new Vector3(-1.5f, 2.5f, -3);
 
-            var texture = new RenderTexture(Size, Size, 24, RenderTextureFormat.ARGB32) { name = "Portrait " + BrawlRoster.SkinName(character, skin), antiAliasing = 4 };
+            var texture = new RenderTexture(Size, Size, 24, RenderTextureFormat.ARGB32) { name = "Portrait " + BrawlRoster.SkinName(character, skin), antiAliasing = 8, filterMode = FilterMode.Trilinear, useMipMap = true, autoGenerateMips = true, anisoLevel = 4 };
             texture.Create();
             studio.targetTexture = texture;
             studio.enabled = true;
@@ -120,6 +122,20 @@ namespace CancelBrawl.Beta
             keyLight = lightObject.AddComponent<Light>();
             keyLight.type = LightType.Point; keyLight.range = 30; keyLight.intensity = 6f; keyLight.color = new Color(1f, .96f, .9f);
             keyLight.cullingMask = 1 << Layer;
+            // Three-point lighting: a soft fill so the shadow side keeps its colours, and a rim that separates the
+            // figure from the dark background.
+            fillLight = AddStudioLight(root.transform, "Portrait fill light", 2.2f, new Color(.78f, .85f, 1f));
+            rimLight = AddStudioLight(root.transform, "Portrait rim light", 5f, new Color(1f, .93f, .82f));
+        }
+
+        private static Light AddStudioLight(Transform parent, string name, float intensity, Color color)
+        {
+            var lightObject = new GameObject(name);
+            lightObject.transform.SetParent(parent, false);
+            var light = lightObject.AddComponent<Light>();
+            light.type = LightType.Point; light.range = 30; light.intensity = intensity; light.color = color;
+            light.cullingMask = 1 << Layer;
+            return light;
         }
 
         /// <summary>Reads a portrait back (tests): share of pixels that differ from the background, and the mean colour.</summary>
