@@ -75,3 +75,9 @@ Thumbs.db
 /.idea/
 /.vscode/
 *.blend1
+
+# Photon Fusion 2 SDK and App ID: third-party SDK and credentials stay out of this public repository (0.9.0).
+/[Aa]ssets/Photon/
+/[Aa]ssets/Photon.meta
+/[Aa]ssets/csc.rsp
+/[Aa]ssets/csc.rsp.meta

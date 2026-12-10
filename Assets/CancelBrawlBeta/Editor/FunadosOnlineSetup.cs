@@ -32,19 +32,37 @@ namespace CancelBrawl.Beta.Editor
         /// <summary>Batch entry: define on, prefab in place (run twice: the define recompiles the scripts first).</summary>
         public static void SetupBatch() => Ensure(true);
 
+        /// <summary>
+        /// The define lives in Assets/csc.rsp, which git ignores like the SDK itself (public repository): a checkout
+        /// without Fusion never gets it and builds offline-only. Never in PlayerSettings, which is committed.
+        /// </summary>
+        public const string ResponseFile = "Assets/csc.rsp";
+        private const string ResponseLine = "-define:" + Define;
+
+        private static bool ResponseHasDefine => File.Exists(ResponseFile) && File.ReadAllLines(ResponseFile).Any(l => l.Trim() == ResponseLine);
+
         private static void Ensure(bool verbose)
         {
+            // Older 0.9.0 work kept the define in PlayerSettings; move it out of the committed settings.
             var target = NamedBuildTarget.Standalone;
-            string defines = PlayerSettings.GetScriptingDefineSymbols(target);
-            bool has = defines.Split(';').Contains(Define);
-            if (FusionInstalled && !has)
+            var defines = PlayerSettings.GetScriptingDefineSymbols(target).Split(';').Where(d => d.Length > 0).ToList();
+            if (defines.Remove(Define)) PlayerSettings.SetScriptingDefineSymbols(target, string.Join(";", defines));
+            if (FusionInstalled && !ResponseHasDefine)
             {
-                PlayerSettings.SetScriptingDefineSymbols(target, string.IsNullOrEmpty(defines) ? Define : defines + ";" + Define);
-                Debug.Log("FUNADOS_ONLINE: Photon Fusion encontrado; define " + Define + " activado (recompilando).");
+                File.AppendAllText(ResponseFile, (File.Exists(ResponseFile) && File.ReadAllText(ResponseFile).Length > 0 ? "\n" : "") + ResponseLine + "\n");
+                AssetDatabase.ImportAsset(ResponseFile);
+                UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
+                Debug.Log("FUNADOS_ONLINE: Photon Fusion encontrado; " + Define + " activado en " + ResponseFile + " (recompilando).");
                 return;
             }
             if (!FusionInstalled)
             {
+                if (ResponseHasDefine)
+                {
+                    File.WriteAllLines(ResponseFile, File.ReadAllLines(ResponseFile).Where(l => l.Trim() != ResponseLine));
+                    AssetDatabase.ImportAsset(ResponseFile);
+                    UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
+                }
                 if (verbose) Debug.LogWarning("FUNADOS_ONLINE: no se encuentra Photon Fusion 2 en el proyecto. Importa el SDK primero.");
                 return;
             }
