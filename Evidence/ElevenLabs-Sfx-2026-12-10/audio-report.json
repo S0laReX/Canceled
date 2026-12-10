@@ -1,0 +1,272 @@
+[
+  {
+    "kind": "swing",
+    "seconds": 0.35,
+    "prompt": "Quick light cartoon punch whoosh through the air, short and snappy, no impact. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "vrqG7kaec2eDcXqH0KvL",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.18610076742634063
+  },
+  {
+    "kind": "swing-heavy",
+    "seconds": 0.45,
+    "prompt": "Heavy powerful punch swing whoosh, deep and fast, no impact. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "89zpXX0RqMLxRKYsWY0i",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.23160738557811011
+  },
+  {
+    "kind": "jump",
+    "seconds": 0.4,
+    "prompt": "Light springy cartoon jump, quick bouncy whoosh upward. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "bLaU95GogLO5tCR5SwcH",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.1477250751348279
+  },
+  {
+    "kind": "jump-air",
+    "seconds": 0.5,
+    "prompt": "Mid-air double jump, airy spinning flip whoosh with a soft sparkle. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "WG1BZKLuKRiR1uexj8ZG",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.19247876386392623
+  },
+  {
+    "kind": "special@0",
+    "seconds": 0.9144444444444444,
+    "prompt": "Heavy official rubber stamp slam followed by a stiff cardboard sign whooshing forward. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "Ynfg3ZwCdP1qFko7agqP",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09807929310644928
+  },
+  {
+    "kind": "special@1",
+    "seconds": 1.0000226757369615,
+    "prompt": "Three rapid bright digital notification pops fired in quick succession with a cartoon whoosh. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "KxDXnCnoGNAiD8o5OeLR",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09272778258001753
+  },
+  {
+    "kind": "special@2",
+    "seconds": 1.0000226757369615,
+    "prompt": "Heavy gym dumbbell clank and a fast forward dash whoosh with a sneaker squeak. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "jBwJBJPXBbYgF81WI96C",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09912226794407378
+  },
+  {
+    "kind": "special@3",
+    "seconds": 1.0000226757369615,
+    "prompt": "Shiny metallic coin flick with a digital sparkle chime. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "6nXfYvSxJjESB8mIqlBt",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.07664417037737757
+  },
+  {
+    "kind": "special@4",
+    "seconds": 1.0000226757369615,
+    "prompt": "Radio static burst and buzzing antenna interference warble. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "gZ7mKquFHHOZ6rEoDB3T",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.1466877314803061
+  },
+  {
+    "kind": "special@5",
+    "seconds": 1.0000226757369615,
+    "prompt": "Stack of paper forms slapped on a desk and an office stapler click. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "TuwSlARZODfCHXk4tQ9H",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.06790751309635855
+  },
+  {
+    "kind": "special@6",
+    "seconds": 1.0000226757369615,
+    "prompt": "Short generic breaking-news synth sting swoosh with a card flick. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "UHhuvEszSnRIxqPaQcuH",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09249642193326463
+  },
+  {
+    "kind": "special@7",
+    "seconds": 1.0000226757369615,
+    "prompt": "Bright sustained synth note with a pop sparkle shimmer. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "kp0zRTUceYcqGpcdFbqL",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09493009530635456
+  },
+  {
+    "kind": "special@8",
+    "seconds": 1.0000226757369615,
+    "prompt": "Heavy electronic lock buzzer and a metal barrier clamping down. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "TOpNcJZ10inXWOSzwZtc",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.16854356629767236
+  },
+  {
+    "kind": "special@9",
+    "seconds": 1.0000226757369615,
+    "prompt": "Camera shutter click with a flash charging whine. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "jobRK8wgMot6cnr6oOu1",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.0828101746199589
+  },
+  {
+    "kind": "special@10",
+    "seconds": 1.0000226757369615,
+    "prompt": "Rapier sword swish and a quick fencing lunge footstep on a wooden floor. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "v3eLCSU1jkCu30XZVnco",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.18266675266689675
+  },
+  {
+    "kind": "special@11",
+    "seconds": 1.0000226757369615,
+    "prompt": "Digital rewind glitch, reverse tape whoosh with computer bleeps. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "o9vSidkkNYLftBw539zd",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.1601420182615521
+  },
+  {
+    "kind": "special@12",
+    "seconds": 1.0000226757369615,
+    "prompt": "Heavy gold coin flipped high with a ringing metallic spin. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "vYwQSC5sseVQv8iGUOXT",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.31751408857317065
+  },
+  {
+    "kind": "super@0",
+    "seconds": 1.7600226757369615,
+    "prompt": "Huge official gavel slam with an orchestral brass hit and a deep impact boom. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "yb3uKnItSZpDjwB8kJSt",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09534134524763303
+  },
+  {
+    "kind": "super@1",
+    "seconds": 1.7600226757369615,
+    "prompt": "Explosion of dozens of notification pings and a glittery digital burst. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "XJoDDWaOK5lCMoyDjVWi",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.11550718080181378
+  },
+  {
+    "kind": "super@2",
+    "seconds": 1.7600226757369615,
+    "prompt": "Massive ground pound shockwave rumble with heavy weight plates crashing. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "2NU5pNmqS9Wl02ZdtS4D",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.2646427993686522
+  },
+  {
+    "kind": "super@3",
+    "seconds": 1.7600226757369615,
+    "prompt": "Large bubble inflating and stretching, then popping with a shower of coins. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "sjr29o5QHMNonhYoBbiO",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.12770299753977296
+  },
+  {
+    "kind": "super@4",
+    "seconds": 1.7600226757369615,
+    "prompt": "Rising sci-fi radar sweep and a powerful signal beam zap. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "qqGmQV2qcl8SJr1YJYIQ",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.17899436902519011
+  },
+  {
+    "kind": "super@5",
+    "seconds": 1.7600226757369615,
+    "prompt": "Two powerful paper shredder bursts and a heavy door slam. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "SQd7omqALfutJVU56LFZ",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.08711250916177901
+  },
+  {
+    "kind": "super@6",
+    "seconds": 1.7600226757369615,
+    "prompt": "Two booming studio sound waves with a dramatic broadcast stinger and feedback whoosh. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "LnnD5dN0lAn4zU6kg9El",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.1823622727372763
+  },
+  {
+    "kind": "super@7",
+    "seconds": 1.7600226757369615,
+    "prompt": "Resonant sonic ring boom with a cymbal swell and sparkling chimes. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "zGtW22rUQg5cSeuUhqzE",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.11106202849269671
+  },
+  {
+    "kind": "super@8",
+    "seconds": 1.7600226757369615,
+    "prompt": "Heavy metal filing cabinet drawer slamming shut with a reverb boom and a censor buzz. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "ykGb5ftEgvnimlTtnmtC",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.11624985732506504
+  },
+  {
+    "kind": "super@9",
+    "seconds": 1.7600226757369615,
+    "prompt": "Rapid burst of many camera flashes and shutter clicks. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "SZM8Eizj1qMhlZcnFrWt",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.1378893048727366
+  },
+  {
+    "kind": "super@10",
+    "seconds": 1.7600226757369615,
+    "prompt": "Powerful long rapier thrust with a sharp metallic ring and whoosh. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "oua1m13a13o8LO5udEDh",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.09513671910894854
+  },
+  {
+    "kind": "super@11",
+    "seconds": 1.7600226757369615,
+    "prompt": "Computer shutdown then reboot, glitchy digital implosion and a power-up chime. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "Xxrv2WYBSPe0ETIBDmqQ",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.16692492636126688
+  },
+  {
+    "kind": "super@12",
+    "seconds": 1.7600226757369615,
+    "prompt": "Cash register cha-ching followed by a flurry of contract papers and a heavy coin cascade. Single isolated sound effect for a cartoon arcade fighting game, no voice, no music, no ambience.",
+    "generation_id": "wFsFQnrMQ7QmJyOx23sJ",
+    "model": "eleven_text_to_sound_v2",
+    "peak": 0.89996337890625,
+    "rms": 0.07458465315271294
+  }
+]

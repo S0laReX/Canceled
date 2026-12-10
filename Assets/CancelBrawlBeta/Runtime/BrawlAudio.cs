@@ -23,7 +23,7 @@ namespace CancelBrawl.Beta
         public static readonly float[] BusGain = { 1f, .12f, .2f, .3f, .15f };
         /// <summary>Sounds the game emits today, all on the SFX bus.</summary>
         public static readonly string[] EffectKinds = { "jump", "hit", "ko", "ready", "super", "warning", "bounce", "trap", "swing",
-            "hit-light", "hit-heavy", "hit-spike", "dodge", "launch", "recovery" };
+            "hit-light", "hit-heavy", "hit-spike", "dodge", "launch", "recovery", "swing-heavy", "jump-air" };
         /// <summary>Combo ladder: each consecutive hit on the same rival plays one semitone higher, up to this many steps.</summary>
         public const int ComboSteps = 6;
         public static float ComboPitch(int step) => Mathf.Pow(2, Mathf.Clamp(step, 0, ComboSteps - 1) / 12f);
@@ -251,6 +251,14 @@ namespace CancelBrawl.Beta
 
         public static void Play(string kind) => Play(kind, -1, -1);
 
+        private static readonly Dictionary<string, bool> recorded = new Dictionary<string, bool>();
+        /// <summary>Whether an ElevenLabs recording named <paramref name="name"/> ships in Resources/FunadosAudio.</summary>
+        public static bool HasRecorded(string name)
+        {
+            if (!recorded.TryGetValue(name, out bool has)) recorded[name] = has = Resources.Load<AudioClip>("FunadosAudio/" + name) != null;
+            return has;
+        }
+
         /// <summary>Effect name played at a character's own pitch: <c>swing~122</c> is the swing at 1.22×.</summary>
         public static string Pitched(string kind, float pitch)
         {
@@ -275,7 +283,9 @@ namespace CancelBrawl.Beta
             LastKind = kind; LastBus = bus; plays[(int)bus]++;
             if (bus == BrawlAudioBus.Music) { if (!source.isPlaying) source.Play(); return; }
             if (bus == BrawlAudioBus.Voice) { PlayVoice(kind, source); return; }
-            source.PlayOneShot(Clip(kind));
+            // A character's super has its own recorded effect (super@N); without one, the generic synthesized cue.
+            string effect = kind == "super" && character >= 0 && HasRecorded("super@" + character) ? "super@" + character : kind;
+            source.PlayOneShot(Clip(effect));
             // GDD §10: a character line accompanies the KO and the super warning.
             if (kind == "ko") { if (character >= 0) Say(VoiceLine.Ko, character, player); else Play("voice-ko"); }
             else if (kind == "super") { if (character >= 0) Say(VoiceLine.Super, character, player); else Play("voice-super"); }

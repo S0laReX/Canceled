@@ -14,6 +14,7 @@
 - Música instrumental del menú y de las ocho arenas: generada con ElevenLabs Music v2 mediante MCP el 01/12/2026. Procedencia en `Docs/Audio/ElevenLabs_Music_2026-12-01.json`.
 - Voces de los ocho personajes nuevos (5 a 12; KO, súper y victoria): generadas con ElevenLabs (`eleven_v4`) mediante MCP el 10/12/2026. Voces de catálogo: Luisa, Anselmo - Blustery and Comic, Engracia - Sassy and Theatrical, Jack - Deep Voice, Maite - Bubbly and Impish, Ezequiel - Magical, Wise & Mysterious, Alan y Gaspar - Raspy, Grumpy Spanish Man. Sin clonación. Procedencia en `Docs/Audio/ElevenLabs_2026-12-10.json`.
 - Música instrumental de las versiones alternativas de las ocho arenas y del podio: generada con ElevenLabs Music v2 mediante MCP el 10/12/2026. Procedencia en `Docs/Audio/ElevenLabs_Music_2026-12-10.json`. Generada con un plan gratuito de ElevenLabs, que no incluye licencia comercial: hay que regenerarla o licenciarla antes de publicar.
+- Efectos de golpes, saltos, especiales y súper de cada personaje: generados con ElevenLabs Sound Effects v2 mediante MCP el 10/12/2026. Procedencia en `Docs/Audio/ElevenLabs_Sfx_2026-12-10.json`. Mismo plan gratuito, sin licencia comercial.
 - Interfaz y sonidos de respaldo (`BrawlMusic`, `BrawlVoices`, `BrawlSfxSynth`): sintetizados por código. Los audios de respaldo se usan si falta un archivo generado.
 
 ## Motor y paquetes

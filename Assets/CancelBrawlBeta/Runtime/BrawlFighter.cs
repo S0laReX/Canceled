@@ -206,7 +206,7 @@ namespace CancelBrawl.Beta
                 { jumps = 0; LastJumpWasCoyote = true; }
                 else if (command.Jump) LastJumpWasCoyote = false;
                 if (command.Jump && jumps < 2 && dodgeRemaining <= 0)
-                { velocity.y = settings.jumpSpeed * (jumps == 1 ? .94f : 1); jumps++; jumpBuffer = 0; Grounded = false; hoverTimer = 0; coyoteEligible = false; OwnSound("jump");
+                { velocity.y = settings.jumpSpeed * (jumps == 1 ? .94f : 1); jumps++; jumpBuffer = 0; Grounded = false; hoverTimer = 0; coyoteEligible = false; OwnSound(jumps == 2 ? "jump-air" : "jump");
                   if (jumps == 2) flipRemaining = BrawlFighterVisual.FlipSeconds; }
                 if (command.Recovery && !Grounded && !recoveryUsed) Recover(move);
                 if (command.Dodge && dodgeCooldown <= 0 && (Grounded || !airDodgeUsed))
@@ -612,28 +612,28 @@ namespace CancelBrawl.Beta
                 switch (Kit.Special)
                 {
                     case SpecialStyle.Plate:
-                        BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, "Decreto", new Vector3(.8f, .7f, .18f)); break;
+                        BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, "Decreto", new Vector3(.8f, .7f, .18f)); SpecialSound(null); break;
                     case SpecialStyle.TagBurst:
                         for (int i = 0; i < 3; i++)
                                 BrawlProjectile.Create(match, attackToken, muzzle, (match.IsSideView ? Quaternion.AngleAxis((i - 1) * 12, Vector3.forward) : Quaternion.Euler(0, (i - 1) * 16, 0)) * Facing, PlayerColor,
                                 "Etiqueta", new Vector3(.33f, .33f, .25f), 13, .9f);
-                        break;
+                        SpecialSound(null); break;
                     case SpecialStyle.BounceToken:
-                        BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, "Token", new Vector3(.5f, .05f, .5f), 11, 2.2f, 3); break;
+                        BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, "Token", new Vector3(.5f, .05f, .5f), 11, 2.2f, 3); SpecialSound(null); break;
                     case SpecialStyle.Emitter:
                         if (activeTrap) Destroy(activeTrap.gameObject);
                         activeTrap = BrawlTrap.Create(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * 1.6f + Vector3.up));
-                        BrawlFeedback.Sound("trap"); break;
+                        SpecialSound("trap"); break;
                     case SpecialStyle.Dash:
-                        BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 6); OwnSound("swing");
+                        BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 6); SpecialSound("swing");
                         BrawlPowerSprites.Burst(Kit.SpecialIcon, muzzle, .7f, PlayerColor, 2, 5f, .4f, Facing); break;
                     case SpecialStyle.Probation:
                         // One active rectangle: a new one replaces the previous.
                         if (activeTrap) Destroy(activeTrap.gameObject);
                         activeTrap = BrawlTrap.CreateProbation(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * ProbationDistance + Vector3.up));
-                        BrawlFeedback.Sound("trap"); break;
+                        SpecialSound("trap"); break;
                     case SpecialStyle.Note:
-                        BrawlFeedback.Burst(muzzle, PlayerColor, 7); OwnSound("swing");
+                        BrawlFeedback.Burst(muzzle, PlayerColor, 7); SpecialSound("swing");
                         BrawlPowerSprites.Burst("Nota", muzzle, .5f, PlayerColor, 4, 5.5f, .55f, Facing); break;
                     case SpecialStyle.Restricted:
                     {
@@ -645,20 +645,20 @@ namespace CancelBrawl.Beta
                         zone.gameObject.name = RestrictedLabel;
                         var sign = BrawlPowerSprites.Attach(zone.transform, "Prohibido", .85f, PlayerColor, 0, .06f);
                         if (sign) sign.localPosition = new Vector3(0, 1.3f, -.3f);
-                        BrawlFeedback.Sound("trap"); break;
+                        SpecialSound("trap"); break;
                     }
                     case SpecialStyle.Decoy:
                         if (activeTrap) Destroy(activeTrap.gameObject);
                         activeTrap = BrawlTrap.CreateDecoy(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * 1.4f + Vector3.up));
-                        BrawlFeedback.Sound("trap"); break;
+                        SpecialSound("trap"); break;
                     case SpecialStyle.Restore:
-                        UseRestorePoint(); break;
+                        SpecialSound(null); UseRestorePoint(); break;
                     case SpecialStyle.Coin:
                     {
                         // One heavy coin in a short arc: a new one replaces the previous.
                         foreach (var old in BrawlProjectile.Of(this, CoinLabel)) Destroy(old.gameObject);
                         BrawlProjectile.Create(match, attackToken, muzzle + Vector3.up * .3f, Facing, PlayerColor, CoinLabel, new Vector3(.5f, .5f, .5f), 8f, 1.6f, 0, 6.5f);
-                        OwnSound("swing"); break;
+                        SpecialSound("swing"); break;
                     }
                     case SpecialStyle.Card:
                     {
@@ -666,7 +666,7 @@ namespace CancelBrawl.Beta
                         var cards = BrawlProjectile.Of(this, CardLabel);
                         for (int i = 0; i <= cards.Count - MaxCards; i++) Destroy(cards[i].gameObject);
                         BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, CardLabel, new Vector3(.06f, .42f, .62f), 9.5f, 1f);
-                        OwnSound("swing"); break;
+                        SpecialSound("swing"); break;
                     }
                 }
                 return;
@@ -682,7 +682,7 @@ namespace CancelBrawl.Beta
             if (super) BrawlPowerSprites.Burst(BrawlPowerSprites.ForSuper(Kit.Super), transform.position + Vector3.up * 1.1f + Facing * .8f, 1.1f, PlayerColor, 4, 3.5f, .7f, Facing + Vector3.up * .5f);
             if (super && BrawlImpactFx.Instance) BrawlImpactFx.Instance.Super(transform.position + Vector3.up * .9f + Facing * .5f, PlayerColor);
             else BrawlFeedback.Burst(transform.position + Vector3.up * .9f + Facing, PlayerColor, 5);
-            if (super) BrawlAudio.Play("super", CharacterIndex, PlayerIndex); else OwnSound("swing");
+            if (super) BrawlAudio.Play("super", CharacterIndex, PlayerIndex); else OwnSound(attack.Kind == AttackKind.Heavy ? "swing-heavy" : "swing");
             if (super) match.Shake(.3f);
         }
 
@@ -1043,6 +1043,14 @@ namespace CancelBrawl.Beta
 
         /// <summary>Swings, jumps, dodges and recoveries at this character's own pitch.</summary>
         private void OwnSound(string kind) => BrawlAudio.Play(BrawlAudio.Pitched(kind, Kit.SoundPitch));
+        /// <summary>The character's own recorded special effect (special@N); without one, the old shared cue.</summary>
+        private void SpecialSound(string fallback)
+        {
+            string own = "special@" + CharacterIndex;
+            if (BrawlAudio.HasRecorded(own)) BrawlAudio.Play(own);
+            else if (fallback == "trap") BrawlFeedback.Sound("trap");
+            else if (fallback != null) OwnSound(fallback);
+        }
     }
 
     /// <summary>One activation of an attack: at most one hit per target, and at most one meter charge.</summary>

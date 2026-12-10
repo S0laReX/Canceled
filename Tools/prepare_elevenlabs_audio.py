@@ -8,7 +8,8 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'Assets/Resources/FunadosAudio'
 LIMITS = {'hit-light': .18, 'hit-heavy': .28, 'hit-spike': .36,
-          'dodge': .24, 'launch': .34, 'recovery': .42, 'ko': .85}
+          'dodge': .24, 'launch': .34, 'recovery': .42, 'ko': .85,
+          'swing': .35, 'swing-heavy': .45, 'jump': .4, 'jump-air': .5}
 
 
 def prepare(manifest, evidence=ROOT / 'Evidence/ElevenLabs-2026-12-01'):
