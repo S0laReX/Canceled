@@ -57,12 +57,30 @@ namespace CancelBrawl.Beta
             return projectile;
         }
 
+        // Side view: shots fly through one-way platforms, like the fighters jumping up through them.
+        private bool Blocked(Collider[] overlaps)
+        {
+            foreach (var collider in overlaps) if (!match.IsSideView || !match.Arena.IsOneWay(collider)) return true;
+            return false;
+        }
+
+        private bool FirstSolid(RaycastHit[] hits, out RaycastHit first)
+        {
+            first = default; bool found = false;
+            foreach (var hit in hits)
+            {
+                if (match.IsSideView && match.Arena.IsOneWay(hit.collider)) continue;
+                if (!found || hit.distance < first.distance) { first = hit; found = true; }
+            }
+            return found;
+        }
+
         private void FixedUpdate()
         {
             if (!match || token.Source.Eliminated || token.Source.IsRespawning) { Destroy(gameObject); return; }
             if (match.Phase != MatchPhase.Playing) return;
             // A cast omits initial overlaps: a projectile born against a wall must still stop.
-            if (Physics.CheckSphere(transform.position, Radius, 1, QueryTriggerInteraction.Ignore))
+            if (Blocked(Physics.OverlapSphere(transform.position, Radius, 1, QueryTriggerInteraction.Ignore)))
             { BrawlFeedback.Burst(transform.position, token.Source.PlayerColor, 3); Destroy(gameObject); return; }
             if (arc > 0)
             {
@@ -71,7 +89,7 @@ namespace CancelBrawl.Beta
             }
             float distance = speed * Time.fixedDeltaTime;
             Vector3 next = transform.position + direction * distance;
-            if (Physics.SphereCast(transform.position, Radius, direction, out RaycastHit hit, distance, 1, QueryTriggerInteraction.Ignore))
+            if (FirstSolid(Physics.SphereCastAll(transform.position, Radius, direction, distance, 1, QueryTriggerInteraction.Ignore), out RaycastHit hit))
             {
                 BrawlFeedback.Burst(hit.point, token.Source.PlayerColor, 3);
                 // Bounce stays at the same height so its route remains readable from the camera.

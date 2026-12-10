@@ -191,7 +191,10 @@ namespace CancelBrawl.Beta
             Vector3 aim = match.CameraDirection(command.Aim);
             if (!attacking && stun <= 0 && dodgeRemaining <= 0)
             {
-                if (aim.sqrMagnitude > .08f) Facing = aim.normalized;
+                // Side view: the direction you walk wins over the mouse. Before, the cursor's side always decided,
+                // so walking toward a rival with the mouse behind you swung at the empty side (10/12/2026).
+                if (match.IsSideView && move.sqrMagnitude > .05f) Facing = move.normalized;
+                else if (aim.sqrMagnitude > .08f) Facing = aim.normalized;
                 else if (move.sqrMagnitude > .05f) Facing = move.normalized;
             }
             if (match.IsSideView && attacking && attackConnected && attack.Kind == AttackKind.Basic && command.Jump && stun <= 0 && jumps < 2)
@@ -558,6 +561,21 @@ namespace CancelBrawl.Beta
         private void ClearRestorePoint() { if (restoreMarker) Destroy(restoreMarker); restoreMarker = null; }
 
         /// <summary>Soft aim help: small correction toward a visible rival inside a short cone. Never through walls.</summary>
+        /// <summary>
+        /// Line of sight for melee hits: solid scenery blocks them, but side-view one-way platforms do not
+        /// (an up attack reaches a rival standing on the platform above, a down air reaches one standing on it).
+        /// </summary>
+        private bool SightBlocked(BrawlFighter target)
+        {
+            Vector3 from = transform.position + Vector3.up * .85f, to = target.transform.position + Vector3.up * .85f;
+            if (!match.IsSideView) return Physics.Linecast(from, to, 1, QueryTriggerInteraction.Ignore);
+            Vector3 delta = to - from; float length = delta.magnitude;
+            if (length < .0001f) return false;
+            foreach (RaycastHit hit in Physics.RaycastAll(from, delta / length, length, 1, QueryTriggerInteraction.Ignore))
+                if (!match.Arena.IsOneWay(hit.collider)) return true;
+            return false;
+        }
+
         private void AssistFacing(float range)
         {
             BrawlFighter best = null; float bestDot = .906f; Vector3 bestDir = Facing;
@@ -569,7 +587,7 @@ namespace CancelBrawl.Beta
                 if (flat.magnitude > range + .6f || flat.sqrMagnitude < .01f || Mathf.Abs(difference.y) > 1.6f) continue;
                 float dot = Vector3.Dot(Facing, flat.normalized);
                 if (dot < bestDot) continue;
-                if (Physics.Linecast(transform.position + Vector3.up * .85f, target.transform.position + Vector3.up * .85f, 1, QueryTriggerInteraction.Ignore)) continue;
+                if (SightBlocked(target)) continue;
                 best = target; bestDot = dot; bestDir = flat.normalized;
             }
             if (best != null) Facing = bestDir;
@@ -701,7 +719,7 @@ namespace CancelBrawl.Beta
                 if (flat.magnitude > range || Mathf.Abs(difference.y) > height) continue;
                 if (flat.sqrMagnitude > .2f && Vector3.Dot(Facing, flat.normalized) < minDot) continue;
                 if (safeSectors && (match.IsSideView ? Mathf.Abs(difference.x)<=SideSafeRadius : flat.sqrMagnitude > .2f && Mathf.Abs(Vector3.Angle(Facing, flat) - 90) < SafeHalfAngle)) continue;
-                if (Physics.Linecast(transform.position + Vector3.up * .85f, target.transform.position + Vector3.up * .85f, 1, QueryTriggerInteraction.Ignore)) continue;
+                if (SightBlocked(target)) continue;
                 attackToken.Hit(target, safeSectors && flat.sqrMagnitude > .01f ? flat.normalized : Facing);
             }
         }
@@ -718,7 +736,7 @@ namespace CancelBrawl.Beta
                 if (!BrawlMoveData.Overlaps(box, root, facing, other)) continue;
                 // Tío Antena's super keeps its central refuge (±1.4 m) inside the box.
                 if (safeSectors && Mathf.Abs(other.x - root.x) <= SideSafeRadius) continue;
-                if (Physics.Linecast(transform.position + Vector3.up * .85f, target.transform.position + Vector3.up * .85f, 1, QueryTriggerInteraction.Ignore)) continue;
+                if (SightBlocked(target)) continue;
                 Vector3 away = new Vector3(other.x - root.x, 0, 0);
                 attackToken.Hit(target, safeSectors && away.sqrMagnitude > .0001f ? away.normalized : Facing);
             }

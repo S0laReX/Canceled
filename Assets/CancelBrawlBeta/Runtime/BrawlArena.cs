@@ -139,6 +139,7 @@ namespace CancelBrawl.Beta
             return Mathf.Min(side, Mathf.Min(below, above));
         }
         public Collider[] OneWayPlatforms { get; private set; } = new Collider[0];
+        public bool IsOneWay(Collider collider) => collider != null && System.Array.IndexOf(OneWayPlatforms, collider) >= 0;
         /// <summary>True when this court was built from a production stage prefab instead of greyboxes.</summary>
         public bool UsesStageArt { get; private set; }
         /// <summary>Clear colour the group camera should use behind this court.</summary>
