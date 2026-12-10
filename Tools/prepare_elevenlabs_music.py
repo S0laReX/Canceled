@@ -13,14 +13,14 @@ DEST = ROOT / 'Assets/Resources/FunadosAudio'
 RATE = 22050
 
 
-def prepare(manifest):
+def prepare(manifest, evidence=EVIDENCE):
     DEST.mkdir(parents=True, exist_ok=True)
     report = []
     for item in manifest:
         track = item['track']
-        decoded = EVIDENCE / f'decoded-{track}.wav'
+        decoded = evidence / f'decoded-{track}.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i',
-                        str(EVIDENCE / 'originals' / f'music-{track}.mp3'),
+                        str(evidence / 'originals' / f'music-{track}.mp3'),
                         '-ac', '1', '-ar', str(RATE), '-c:a', 'pcm_s16le', str(decoded)], check=True)
         with wave.open(str(decoded), 'rb') as wav:
             data = array.array('h', wav.readframes(wav.getnframes()))
@@ -64,8 +64,10 @@ def prepare(manifest):
                        'seam_jump': seam})
         decoded.unlink()
         print(f'music-{track}: {frames/RATE:.2f}s, RMS {measured_rms:.4f}, seam {seam:.5f}')
-    (EVIDENCE / 'music-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    (evidence / 'music-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
 if __name__ == '__main__':
-    prepare(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')))
+    # Optional second argument: evidence folder (relative to the repo) holding originals/.
+    folder = ROOT / sys.argv[2] if len(sys.argv) > 2 else EVIDENCE
+    prepare(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')), folder)

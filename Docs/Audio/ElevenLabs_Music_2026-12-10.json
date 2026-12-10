@@ -1,0 +1,101 @@
+[
+  {
+    "track": 9,
+    "name": "Filtro brillante",
+    "arena": "Azotea Influencer (alternativa)",
+    "bpm": 128,
+    "style": "Hyperpop electronic, glittering pitched synth leads, bouncy distorted 808 bass, fast skittering hi-hats, sparkling chiptune arpeggios, hyper-cheerful social media rooftop energy.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Hyperpop electronic, glittering pitched synth leads, bouncy distorted 808 bass, fast skittering hi-hats, sparkling chiptune arpeggios, hyper-cheerful social media rooftop energy. 128 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 34,
+    "generation_id": "upbcAlXZDTGW9zENdIdM",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 10,
+    "name": "Junta extraordinaria",
+    "arena": "Torre Corporativa (alternativa)",
+    "bpm": 110,
+    "style": "Big band funk, punchy brass section riffs, tight funky drums, walking slap bass, wah guitar, saxophone stabs, confident corporate swagger with comic punch.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Big band funk, punchy brass section riffs, tight funky drums, walking slap bass, wah guitar, saxophone stabs, confident corporate swagger with comic punch. 110 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 38,
+    "generation_id": "Kfh6QxfdYKift5V1BJ0z",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 11,
+    "name": "Réplica en directo",
+    "arena": "Estudio de Debate (alternativa)",
+    "bpm": 156,
+    "style": "Raw garage rock, fuzzy overdriven guitars, pounding live drums, driving bass, organ stabs, short catchy guitar hook, chaotic live television debate energy.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Raw garage rock, fuzzy overdriven guitars, pounding live drums, driving bass, organ stabs, short catchy guitar hook, chaotic live television debate energy. 156 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 28,
+    "generation_id": "zTYxy8vxSQ6z6ug6b7LZ",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 12,
+    "name": "Cumbia del bloque",
+    "arena": "Plaza Colonial (alternativa)",
+    "bpm": 100,
+    "style": "Electronic cumbia, guiro and congas, accordion-like synth melody, deep rolling bass, cumbia rhythm with electronic drums, festive colonial plaza street party battle.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Electronic cumbia, guiro and congas, accordion-like synth melody, deep rolling bass, cumbia rhythm with electronic drums, festive colonial plaza street party battle. 100 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 42,
+    "generation_id": "KhchG4ugCJ8SWeN38gvG",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 13,
+    "name": "Escaparate de neón",
+    "arena": "Mall del Ego (alternativa)",
+    "bpm": 116,
+    "style": "Japanese-style city pop, glossy electric piano chords, slick funk bass, crisp drums, bright synth brass, smooth guitar licks, shiny shopping mall nostalgia with a fighting groove.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Japanese-style city pop, glossy electric piano chords, slick funk bass, crisp drums, bright synth brass, smooth guitar licks, shiny shopping mall nostalgia with a fighting groove. 116 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 37,
+    "generation_id": "6UPz6vYs9u55X37x1O1D",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 14,
+    "name": "Liquidez infinita",
+    "arena": "Cumbre de la Liquidez (alternativa)",
+    "bpm": 172,
+    "style": "Energetic drum and bass, fast breakbeats, rolling reese bass, shimmering pads, tense synth stabs, high-speed financial market frenzy.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Energetic drum and bass, fast breakbeats, rolling reese bass, shimmering pads, tense synth stabs, high-speed financial market frenzy. 172 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 26,
+    "generation_id": "pfkC1aOySWeRh17ZLgM9",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 15,
+    "name": "Gala del linaje",
+    "arena": "Palacio del Privilegio (alternativa)",
+    "bpm": 96,
+    "style": "Harpsichord with epic orchestral strings, grand timpani, pompous brass accents, driving rhythmic ostinato, mock-heroic aristocratic battle drama.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Harpsichord with epic orchestral strings, grand timpani, pompous brass accents, driving rhythmic ostinato, mock-heroic aristocratic battle drama. 96 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 44,
+    "generation_id": "5JokhQV91ZQ30MEGSBkb",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 16,
+    "name": "Trámite en bossa",
+    "arena": "Centro de Cumplimiento (alternativa)",
+    "bpm": 90,
+    "style": "Bureaucratic bossa nova, nylon guitar, soft brushed drums, upright bass, muted vibraphone, deadpan office lounge with a steady relaxed groove.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Bureaucratic bossa nova, nylon guitar, soft brushed drums, upright bass, muted vibraphone, deadpan office lounge with a steady relaxed groove. 90 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 46,
+    "generation_id": "Z7HjOba5zn4TaO6vYKb4",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 17,
+    "name": "Podio",
+    "arena": "Podio (resultados)",
+    "bpm": 120,
+    "style": "Triumphant comic orchestral fanfare, bold brass, snare drum rolls, cymbal swells, playful woodwind flourishes, celebratory victory podium march.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Triumphant comic orchestral fanfare, bold brass, snare drum rolls, cymbal swells, playful woodwind flourishes, celebratory victory podium march. 120 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 36,
+    "generation_id": "i8P845aqLnEr1BIa0Dql",
+    "model": "eleven_music_v2"
+  }
+]

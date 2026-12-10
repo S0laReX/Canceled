@@ -1,4 +1,6 @@
-# Audio de ElevenLabs pendiente tras la 0.8 (listo para generar)
+# Audio de ElevenLabs pendiente tras la 0.8
+
+**Hecho el 10/12/2026 (0.8.4):** se grabaron los 33 archivos de esta lista. Ver `ElevenLabs_2026-12-10.md`. Lo que sigue se conserva como historial.
 
 Ya grabado (01/12/2026, Codex): música 0–8 (menú y 8 arenas), 7 efectos y las voces de los personajes 0–4.
 Falta lo que se añadió en la 0.8.x. Los archivos van a `Assets/Resources/FunadosAudio/` con estos nombres exactos, y `BrawlAudio` los carga solos; lo que falte sigue sintetizado.

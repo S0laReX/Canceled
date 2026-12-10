@@ -1,0 +1,194 @@
+[
+  {
+    "kind": "voice-ko@5",
+    "generation_id": "lcAghV00xgZvkpEbnXup",
+    "model": "eleven_v4",
+    "prompt": "[annoyed] ¡Esto quedará en tu expediente!",
+    "voice": "7EdtzVfCPxiJppwfll1f",
+    "voice_name": "Luisa"
+  },
+  {
+    "kind": "voice-super@5",
+    "generation_id": "pX1gULFyNn2p05UhJIw1",
+    "model": "eleven_v4",
+    "prompt": "[confident] ¡Salida por acuerdo!",
+    "voice": "7EdtzVfCPxiJppwfll1f",
+    "voice_name": "Luisa"
+  },
+  {
+    "kind": "voice-win@5",
+    "generation_id": "KKbMOwdq8L3GsUk1sFrs",
+    "model": "eleven_v4",
+    "prompt": "[coldly] Gracias por su colaboración.",
+    "voice": "7EdtzVfCPxiJppwfll1f",
+    "voice_name": "Luisa"
+  },
+  {
+    "kind": "voice-ko@6",
+    "generation_id": "333RwQSS2trxEPUdWi2D",
+    "model": "eleven_v4",
+    "prompt": "[shouting] ¡Volvemos después de la pausa!",
+    "voice": "9ZO1spxvhrxOOrY16KSJ",
+    "voice_name": "Anselmo - Blustery and Comic"
+  },
+  {
+    "kind": "voice-super@6",
+    "generation_id": "5TGGmtUS01PzIJvYAPsQ",
+    "model": "eleven_v4",
+    "prompt": "[excited] ¡Debate amañado!",
+    "voice": "9ZO1spxvhrxOOrY16KSJ",
+    "voice_name": "Anselmo - Blustery and Comic"
+  },
+  {
+    "kind": "voice-win@6",
+    "generation_id": "7jlPtiKtb4FF7Qmc6K49",
+    "model": "eleven_v4",
+    "prompt": "[cheerful] Y eso es todo por hoy.",
+    "voice": "9ZO1spxvhrxOOrY16KSJ",
+    "voice_name": "Anselmo - Blustery and Comic"
+  },
+  {
+    "kind": "voice-ko@7",
+    "generation_id": "Qx7zaZXPrsDWtmnJhNiX",
+    "model": "eleven_v4",
+    "prompt": "[dramatic] ¡Nadie aplaude mi salida!",
+    "voice": "CAUZuxZlJAKTgeXNvW7T",
+    "voice_name": "Engracia - Sassy and Theatrical"
+  },
+  {
+    "kind": "voice-super@7",
+    "generation_id": "YdomvHjQBmzromCBwyBa",
+    "model": "eleven_v4",
+    "prompt": "[excited] ¡Ovación obligatoria!",
+    "voice": "CAUZuxZlJAKTgeXNvW7T",
+    "voice_name": "Engracia - Sassy and Theatrical"
+  },
+  {
+    "kind": "voice-win@7",
+    "generation_id": "iG0Euqa4IxudFWSJpwU6",
+    "model": "eleven_v4",
+    "prompt": "[sassy] Otra más, que el público lo pide.",
+    "voice": "CAUZuxZlJAKTgeXNvW7T",
+    "voice_name": "Engracia - Sassy and Theatrical"
+  },
+  {
+    "kind": "voice-ko@8",
+    "generation_id": "jBGFGjOxYZSKYk8jjwd4",
+    "model": "eleven_v4",
+    "prompt": "[stern] ¡Contenido no disponible!",
+    "voice": "CE9m1PQE2E76CKUkNL7C",
+    "voice_name": "Jack - Deep Voice"
+  },
+  {
+    "kind": "voice-super@8",
+    "generation_id": "nsHhXA626XabnuCxOaTQ",
+    "model": "eleven_v4",
+    "prompt": "[commanding] ¡Archivo definitivo!",
+    "voice": "CE9m1PQE2E76CKUkNL7C",
+    "voice_name": "Jack - Deep Voice"
+  },
+  {
+    "kind": "voice-win@8",
+    "generation_id": "rCHEtlO7D60RWeM1pzki",
+    "model": "eleven_v4",
+    "prompt": "[flatly] Debate cerrado.",
+    "voice": "CE9m1PQE2E76CKUkNL7C",
+    "voice_name": "Jack - Deep Voice"
+  },
+  {
+    "kind": "voice-ko@9",
+    "generation_id": "X4mzWAwpVW8GJbW1DjVy",
+    "model": "eleven_v4",
+    "prompt": "[frustrated] ¡Esto no era para la foto!",
+    "voice": "xIAbv0BYZ5cojoDC3CXk",
+    "voice_name": "Maite - Bubbly and Impish"
+  },
+  {
+    "kind": "voice-super@9",
+    "generation_id": "4DMWmawlMW8mEg5Zb3kK",
+    "model": "eleven_v4",
+    "prompt": "[excited] ¡Presencia total!",
+    "voice": "xIAbv0BYZ5cojoDC3CXk",
+    "voice_name": "Maite - Bubbly and Impish"
+  },
+  {
+    "kind": "voice-win@9",
+    "generation_id": "7aWQ4FKszamQn9a52opH",
+    "model": "eleven_v4",
+    "prompt": "[cheerful] Ya lo subí con su etiqueta.",
+    "voice": "xIAbv0BYZ5cojoDC3CXk",
+    "voice_name": "Maite - Bubbly and Impish"
+  },
+  {
+    "kind": "voice-ko@10",
+    "generation_id": "Rah4JbuvzaQPT5hNMg4G",
+    "model": "eleven_v4",
+    "prompt": "[indignant] ¡Qué vulgaridad, la gravedad!",
+    "voice": "EGuq18jUC3ilTnuBn2wj",
+    "voice_name": "Ezequiel - Magical, Wise & Mysterious"
+  },
+  {
+    "kind": "voice-super@10",
+    "generation_id": "5yRMhgJ0vTCiQt7Cayae",
+    "model": "eleven_v4",
+    "prompt": "[haughty] ¡Cuestión de linaje!",
+    "voice": "EGuq18jUC3ilTnuBn2wj",
+    "voice_name": "Ezequiel - Magical, Wise & Mysterious"
+  },
+  {
+    "kind": "voice-win@10",
+    "generation_id": "L3LYAAOhNMFbYVyc9suZ",
+    "model": "eleven_v4",
+    "prompt": "[smug] Satisfacción obtenida.",
+    "voice": "EGuq18jUC3ilTnuBn2wj",
+    "voice_name": "Ezequiel - Magical, Wise & Mysterious"
+  },
+  {
+    "kind": "voice-ko@11",
+    "generation_id": "u4YLeouvYgXGeP3PdHYf",
+    "model": "eleven_v4",
+    "prompt": "[sarcastic] ¡Error cuatrocientos cuatro!",
+    "voice": "P5oKQC0uccAVbhCpX8GX",
+    "voice_name": "Alan"
+  },
+  {
+    "kind": "voice-super@11",
+    "generation_id": "1opT2eWsH17DUJ0lZiqn",
+    "model": "eleven_v4",
+    "prompt": "[mischievously] ¡Reinicio del relato!",
+    "voice": "P5oKQC0uccAVbhCpX8GX",
+    "voice_name": "Alan"
+  },
+  {
+    "kind": "voice-win@11",
+    "generation_id": "xG7EV1hRVGtGHWPmLIpt",
+    "model": "eleven_v4",
+    "prompt": "[deadpan] Sistema restaurado.",
+    "voice": "P5oKQC0uccAVbhCpX8GX",
+    "voice_name": "Alan"
+  },
+  {
+    "kind": "voice-ko@12",
+    "generation_id": "wokQmFkypdOQqWYe65ew",
+    "model": "eleven_v4",
+    "prompt": "[outraged] ¡Llamen a mis abogados!",
+    "voice": "nMvZRihyU408YNgNXHuX",
+    "voice_name": "Gaspar - Raspy, Grumpy Spanish Man"
+  },
+  {
+    "kind": "voice-super@12",
+    "generation_id": "fwds7HvDchbZpNOZebCI",
+    "model": "eleven_v4",
+    "prompt": "[slowly, greedy] ¡Compra del entorno!",
+    "voice": "nMvZRihyU408YNgNXHuX",
+    "voice_name": "Gaspar - Raspy, Grumpy Spanish Man"
+  },
+  {
+    "kind": "voice-win@12",
+    "generation_id": "QyFmYq1MNLMsvxhZuBBl",
+    "model": "eleven_v4",
+    "prompt": "[slowly] Esta arena ya es mía.",
+    "voice": "nMvZRihyU408YNgNXHuX",
+    "voice_name": "Gaspar - Raspy, Grumpy Spanish Man"
+  }
+]
