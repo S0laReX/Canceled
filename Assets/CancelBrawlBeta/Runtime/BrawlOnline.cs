@@ -66,10 +66,12 @@ namespace CancelBrawl.Beta
             return result.ToString();
         }
 
-        public static void Create(BrawlMatch match)
+        public static void Create(BrawlMatch match) => CreateWithCode(match, NewCode());
+
+        public static void CreateWithCode(BrawlMatch match, string code)
         {
             if (!Available) { Fail("Falta el SDK de Photon Fusion 2 en esta build."); return; }
-            Code = NewCode(); IsHost = true; LocalSlot = 0;
+            Code = CleanCode(code); IsHost = true; LocalSlot = 0;
             SetStatus(OnlineStatus.Connecting, "Creando la sala " + Code + "…");
             Backend.Create(match, Code);
         }

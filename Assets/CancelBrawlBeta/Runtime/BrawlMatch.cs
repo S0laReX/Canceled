@@ -175,6 +175,7 @@ namespace CancelBrawl.Beta
             HazardVolumes = gameObject.AddComponent<BrawlHazardVolumes>(); HazardVolumes.Configure(this);
             gameObject.AddComponent<BrawlHitResolver>().Configure(this);
             BrawlFeedback.Initialize(transform);
+            BrawlOnlineAuto.Attach(this);
             BrawlAudio.SpeakerNames = CharacterName;
             BrawlImpactFx.Create(this, view);
             OptionsPath = ResolveOptionsPath();

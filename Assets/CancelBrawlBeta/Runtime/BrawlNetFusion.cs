@@ -238,11 +238,10 @@ namespace CancelBrawl.Beta
             UnityEngine.Object.DontDestroyOnLoad(host);
             runner = host.AddComponent<NetworkRunner>();
             runner.ProvideInput = mode == GameMode.Client;
-            var events = host.AddComponent<NetworkEvents>();
-            events.OnInput.AddListener(OnInput);
-            events.PlayerJoined.AddListener((r, p) => { if (BrawlNetMatch.Instance) BrawlNetMatch.Instance.HostPlayerJoined(p); });
-            events.PlayerLeft.AddListener((r, p) => { if (BrawlNetMatch.Instance) BrawlNetMatch.Instance.HostPlayerLeft(p); });
-            events.OnShutdown.AddListener(OnShutdown);
+            // NetworkEvents' UnityEvents are null when the component is added from code: use the callback interface.
+            var callbacks = host.AddComponent<FusionCallbacks>();
+            callbacks.Backend = this;
+            runner.AddCallbacks(callbacks);
             var scenes = host.AddComponent<NetworkSceneManagerDefault>();
 
             StartGameResult result;
@@ -274,13 +273,13 @@ namespace CancelBrawl.Beta
             else BrawlOnline.SetStatus(OnlineStatus.Connecting, "Conectado. Recibiendo la sala " + code + "…");
         }
 
-        private void OnInput(NetworkRunner r, NetworkInput input)
+        internal void OnInput(NetworkRunner r, NetworkInput input)
         {
             BrawlCommand command = match ? match.TakeLocalOnlineCommand() : default;
             input.Set(NetCommand.Encode(command, ref toggles));
         }
 
-        private void OnShutdown(NetworkRunner r, ShutdownReason reason)
+        internal void OnShutdown(NetworkRunner r, ShutdownReason reason)
         {
             bool expected = leaving;
             runner = null;
@@ -311,6 +310,30 @@ namespace CancelBrawl.Beta
         public void SetBots(int bots) { if (Room && Room.Object.HasStateAuthority) Room.HostSetBots(bots); }
         public void StartMatch() { if (Room && Room.Object.HasStateAuthority) Room.HostStart(); }
         public void BackToLobby() { if (Room && Room.Object.HasStateAuthority) Room.HostBackToLobby(); }
+    }
+
+    /// <summary>Forwards the runner's callbacks to the backend and the room object.</summary>
+    public sealed class FusionCallbacks : MonoBehaviour, INetworkRunnerCallbacks
+    {
+        internal FusionOnlineBackend Backend;
+        public void OnInput(NetworkRunner runner, NetworkInput input) => Backend?.OnInput(runner, input);
+        public void OnShutdown(NetworkRunner runner, ShutdownReason reason) => Backend?.OnShutdown(runner, reason);
+        public void OnPlayerJoined(NetworkRunner runner, PlayerRef player) { if (BrawlNetMatch.Instance) BrawlNetMatch.Instance.HostPlayerJoined(player); }
+        public void OnPlayerLeft(NetworkRunner runner, PlayerRef player) { if (BrawlNetMatch.Instance) BrawlNetMatch.Instance.HostPlayerLeft(player); }
+        public void OnDisconnectedFromServer(NetworkRunner runner, Fusion.Sockets.NetDisconnectReason reason) => Debug.Log("FUNADOS_ONLINE desconectado: " + reason);
+        public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }
+        public void OnConnectedToServer(NetworkRunner runner) { }
+        public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+        public void OnConnectFailed(NetworkRunner runner, Fusion.Sockets.NetAddress remoteAddress, Fusion.Sockets.NetConnectFailedReason reason) => Debug.Log("FUNADOS_ONLINE conexión fallida: " + reason);
+        public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, Fusion.Sockets.ReliableKey key, ReadOnlySpan<byte> data) { }
+        public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, Fusion.Sockets.ReliableKey key, float progress) { }
+        public void OnObjectExitAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+        public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+        public void OnSceneLoadDone(NetworkRunner runner) { }
+        public void OnSceneLoadStart(NetworkRunner runner) { }
+        public void OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList) { }
+        public void OnCustomAuthenticationResponse(NetworkRunner runner, Dictionary<string, object> data) { }
+        public void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken) { }
     }
 }
 #endif
