@@ -185,7 +185,7 @@ namespace CancelBrawl.Beta
         public bool Pressed(BrawlAction action, Gamepad pad) { var c = Resolve(Get(BindingScheme.Gamepad, action), pad); return c != null && c.wasPressedThisFrame; }
 
         /// <summary>First assignable control pressed this frame on any keyboard/mouse or the given pads (remap capture).</summary>
-        public static string CapturePressed(BindingScheme scheme, IEnumerable<Gamepad> pads)
+        public static string CapturePressed(BindingScheme scheme, IEnumerable<Gamepad> pads, bool allowMouse = true)
         {
             if (scheme == BindingScheme.Keyboard)
             {
@@ -198,7 +198,7 @@ namespace CancelBrawl.Beta
                             if (key != null && key.wasPressedThisFrame && IsAssignable(scheme, KeyPath(key.keyCode))) return KeyPath(key.keyCode);
                         if (keys.escapeKey.wasPressedThisFrame) return ReservedKeyboard[0];
                     }
-                    else if (device is Mouse mouse)
+                    else if (allowMouse && device is Mouse mouse)
                         foreach (string name in MouseControls)
                         {
                             var button = mouse.TryGetChildControl<ButtonControl>(name);

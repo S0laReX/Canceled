@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.8.5";
+        public const string ProductionVersion = "0.8.6";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -497,6 +497,8 @@ namespace CancelBrawl.Beta
             };
         }
 
+        private const float RemapMouseGrace = .4f;
+
         public void BeginRemap(BindingScheme scheme, BrawlAction action)
         {
             if (!CanRemap || Array.IndexOf(BrawlBindings.Actions(scheme), action) < 0) return;
@@ -544,7 +546,9 @@ namespace CancelBrawl.Beta
             if (Time.frameCount <= remapArmedFrame) return;
             if (!CanRemap) { CancelRemap(); return; }
             if (Time.realtimeSinceStartup - remapStarted > 10) { CancelRemap("Tiempo agotado: no se cambió nada."); return; }
-            string path = BrawlBindings.CapturePressed(RemapScheme, Gamepad.all);
+            // A second click right after the one that opened the capture (double click) must not steal that mouse button
+            // from another action: that swapped Basic off the left button by accident (10/12/2026).
+            string path = BrawlBindings.CapturePressed(RemapScheme, Gamepad.all, Time.realtimeSinceStartup - remapStarted > RemapMouseGrace);
             if (path == null)
             {
                 // The reserved cancel control of the other scheme also aborts (e.g. Start while capturing a key).
