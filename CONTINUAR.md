@@ -7,6 +7,7 @@
 ## Relevo 0.8.0 (un modelo por personaje, plataformas, poderes, música, interfaz)
 
 - Decisión del usuario (09/12/2026): **no correr suites ni pruebas** hasta que diga que todo está implementado; solo compilar.
+- 0.8.2: animación con clips de Mixamo para los 13 personajes. Rigs en `Art/Rigs/<id>/<id>_Rig.fbx`; 6 traídos de `claude/project-progress-check-7e75cd` (c235d4b, sin su interfaz Codex) y 7 hechos con `Tools/rig_automatico.py` + `Tools/limpiar_rig_mixamo.py` (Blender 5.3). Clips compartidos de The_Dapper_Tycoon. `BrawlPose` gana Hanging, Helpless y Super; `SpecialClip`/`SuperClip` eligen clip por estilo. Las comprobaciones de `-anim-smoke` se escribieron para el auto-rig y pueden necesitar ajuste al correr las suites.
 - 0.8.1: Don Monopolio (ranura 12, moneda en arco `BrawlProjectile` arc, super `SuperStyle.Contracts`) y modelo de Rolo; 13 personajes.
 - 12 personajes, uno por modelo (sin atuendos): ver `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`. Orden de selección en `BrawlRoster.SelectOrder`.
 - Combo propio por kit (`BrawlKit.Jab*`), sonido propio (`SoundPitch`, `BrawlAudio.Pitched`), ícono del especial (`SpecialIcon`).

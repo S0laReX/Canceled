@@ -9,6 +9,9 @@ namespace CancelBrawl.Beta
         public Vector3 LocalVelocity;
         public float VerticalSpeed;
         public bool Grounded, Hurt, Protected, Dodging, Recovering, Attacking;
+        /// <summary>Hanging from a ledge, and the helpless fall after the recovery move.</summary>
+        public bool Hanging, Helpless;
+        public SuperStyle Super;
         public AttackKind Attack;
         public SpecialStyle Special;
         public int Combo;
@@ -33,7 +36,7 @@ namespace CancelBrawl.Beta
 
         /// <summary>Name of the look in use ("Provisional" for primitives).</summary>
         public string SkinName { get; private set; } = "Provisional";
-        public bool UsesModel => skinned != null;
+        public bool UsesModel => skinned != null || UsesClips;
 
         public const float TurnSeconds = .14f, FlipSeconds = .38f, BrakeSeconds = .16f, SpawnSeconds = .5f;
         /// <summary>Whole-body turns, flips and tumbles rotate around the hips, not the feet.</summary>
@@ -50,6 +53,11 @@ namespace CancelBrawl.Beta
             BrawlKit kit = BrawlRoster.Get(character);
             BrawlCharacterArt.Entry entry = art != null && kit.Skins.Length > 0
                 ? art.Find(kit.Skins[BrawlRoster.WrapSkin(character, skin)]) : null;
+            if (entry != null && entry.HasClipRig)
+            {
+                SkinName = BrawlRoster.SkinName(character, skin);
+                if (BuildClipRig(entry)) return;
+            }
             BrawlAutoRig.Rig rig = entry != null ? BrawlAutoRig.Get(entry.model) : null;
             if (rig == null) { BuildPrimitive(characterIndex, teamColor); SkinName = "Provisional"; return; }
             SkinName = BrawlRoster.SkinName(character, skin);
@@ -105,6 +113,7 @@ namespace CancelBrawl.Beta
             if (model == null) return;
             LastPose = pose;
             ApplyBody(pose);
+            if (UsesClips) { AnimateClips(pose, instant); return; }
             if (skinned == null)
             {
                 Vector3 world = transform.TransformDirection(pose.LocalVelocity);
@@ -159,7 +168,7 @@ namespace CancelBrawl.Beta
             basePosition = transform.localPosition; baseRotation = transform.localRotation; baseScale = transform.localScale;
         }
 
-        internal Quaternion BoneRotation(int bone) => bones != null ? bones[bone].localRotation : Quaternion.identity;
+        internal Quaternion BoneRotation(int bone) => UsesClips ? ClipBoneRotation(bone) : bones != null ? bones[bone].localRotation : Quaternion.identity;
         internal float ModelHeightScale => model != null ? model.localScale.y : 1;
 
         /// <summary>Gait phase override for previews (radians).</summary>
@@ -257,7 +266,27 @@ namespace CancelBrawl.Beta
                 Blend(BrawlAutoRig.Head, new Vector3(-12, 0, 0), e);
             }
 
-            if (p.Recovering)
+            if (p.Hanging)
+            {
+                // Both hands on the edge above, body hanging below.
+                Set(BrawlAutoRig.UpperArmL, -8, 0, -168); Set(BrawlAutoRig.UpperArmR, -8, 0, 168);
+                Set(BrawlAutoRig.ForearmL, -6, 0, 0); Set(BrawlAutoRig.ForearmR, -6, 0, 0);
+                float sway = Mathf.Sin(time * 2.2f) * 6;
+                Set(BrawlAutoRig.ThighL, -6 + sway, 0, 3); Set(BrawlAutoRig.ThighR, 4 - sway, 0, -3);
+                Set(BrawlAutoRig.ShinL, 14, 0, 0); Set(BrawlAutoRig.ShinR, 22, 0, 0);
+                Set(BrawlAutoRig.Chest, -6, 0, 0); Set(BrawlAutoRig.Head, -22, 0, 0);
+            }
+            else if (p.Helpless && !p.Grounded)
+            {
+                // Spent: limbs loose, head down, a slow wobble on the way down.
+                float wobble = Mathf.Sin(time * 5f) * 10;
+                Set(BrawlAutoRig.UpperArmL, 10, 0, -40 - wobble); Set(BrawlAutoRig.UpperArmR, 10, 0, 40 + wobble);
+                Set(BrawlAutoRig.ForearmL, -20, 0, 0); Set(BrawlAutoRig.ForearmR, -20, 0, 0);
+                Set(BrawlAutoRig.ThighL, -10, 0, -8); Set(BrawlAutoRig.ThighR, 6, 0, 8);
+                Set(BrawlAutoRig.ShinL, 30, 0, 0); Set(BrawlAutoRig.ShinR, 18, 0, 0);
+                Set(BrawlAutoRig.Chest, 14, wobble * .5f, 0); Set(BrawlAutoRig.Head, 24, 0, 0);
+            }
+            else if (p.Recovering)
             {
                 // Arms thrown up, legs together: reads as "reaching back to the stage".
                 Set(BrawlAutoRig.UpperArmL, -25, 0, -130); Set(BrawlAutoRig.UpperArmR, -25, 0, 130);
@@ -459,6 +488,7 @@ namespace CancelBrawl.Beta
         private void ClearRig()
         {
             bones = null; restPositions = null; skinned = null;
+            ClearClipRig();
         }
     }
 }

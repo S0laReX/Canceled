@@ -32,12 +32,14 @@ namespace CancelBrawl.Beta.Editor
                     if (!File.Exists(modelPath)) { Debug.LogWarning("CHARACTER_ART sin FBX: " + id); continue; }
                     ConfigureModel(modelPath);
                     if (File.Exists(texturePath)) ConfigureTexture(texturePath);
-                    entries.Add(new BrawlCharacterArt.Entry
+                    var entry = new BrawlCharacterArt.Entry
                     {
                         id = id,
                         model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath),
                         albedo = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath)
-                    });
+                    };
+                    AttachRig(entry);
+                    entries.Add(entry);
                 }
 
             var catalog = AssetDatabase.LoadAssetAtPath<BrawlCharacterArt>(CatalogPath);
@@ -74,6 +76,83 @@ namespace CancelBrawl.Beta.Editor
             importer.importAnimation = false;
             importer.animationType = ModelImporterAnimationType.None;
             importer.importCameras = false; importer.importLights = false;
+            importer.SaveAndReimport();
+        }
+
+        public const string RigRoot = "Assets/CancelBrawlBeta/Art/Rigs";
+        /// <summary>Look whose Mixamo clips every other humanoid rig reuses when it has no Clips folder of its own (D01).</summary>
+        public const string SharedClipsId = "The_Dapper_Tycoon";
+        /// <summary>Clips that loop; every other clip plays once or follows a combat clock.</summary>
+        private static readonly string[] LoopClips = { "reposo", "correr", "caer" };
+        /// <summary>Clips played in the air: their height stays out of the pose because the simulation moves the fighter.</summary>
+        private static readonly string[] AirClips = { "saltar", "caer", "aereo", "lanzado" };
+
+        /// <summary>
+        /// D01 (Mixamo + Blender): if Art/Rigs/&lt;id&gt;/&lt;id&gt;_Rig.fbx exists, import it as Humanoid and attach the clips in
+        /// Art/Rigs/&lt;id&gt;/Clips ("XX_key.fbx" → key). The static model and its GUID stay as they are.
+        /// </summary>
+        private static void AttachRig(BrawlCharacterArt.Entry entry)
+        {
+            string folder = $"{RigRoot}/{entry.id}", rigPath = $"{folder}/{entry.id}_Rig.fbx";
+            entry.rig = null; entry.rigAlbedo = null; entry.clips = new BrawlCharacterArt.NamedClip[0];
+            if (!File.Exists(rigPath)) return;
+            ConfigureHumanoid(rigPath, false, null);
+            entry.rig = AssetDatabase.LoadAssetAtPath<GameObject>(rigPath);
+            // A rig with its own UV layout brings its own texture next to it.
+            string rigTexture = $"{folder}/{entry.id}_Albedo.png";
+            if (File.Exists(rigTexture))
+            {
+                ConfigureTexture(rigTexture);
+                entry.rigAlbedo = AssetDatabase.LoadAssetAtPath<Texture2D>(rigTexture);
+            }
+            var clips = new List<BrawlCharacterArt.NamedClip>();
+            // Humanoid clips retarget to any humanoid rig: a look without its own Clips folder borrows the shared set.
+            string clipFolder = Directory.Exists(folder + "/Clips") ? folder + "/Clips" : $"{RigRoot}/{SharedClipsId}/Clips";
+            if (Directory.Exists(clipFolder))
+                foreach (string file in Directory.GetFiles(clipFolder, "*.fbx"))
+                {
+                    string path = file.Replace('\\', '/'), stem = Path.GetFileNameWithoutExtension(path);
+                    string key = stem.Substring(stem.IndexOf('_') + 1).ToLowerInvariant();
+                    ConfigureHumanoid(path, true, key);
+                    AnimationClip clip = null;
+                    foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                        if (asset is AnimationClip candidate && !candidate.name.StartsWith("__preview__")) clip = candidate;
+                    if (clip == null) { Debug.LogWarning("CHARACTER_ART clip sin animación: " + path); continue; }
+                    clips.Add(new BrawlCharacterArt.NamedClip { name = key, clip = clip });
+                }
+            entry.clips = clips.ToArray();
+            Debug.Log($"CHARACTER_ART_RIG {entry.id}: {clips.Count} clips{(clipFolder.Contains(entry.id) ? "" : " compartidos de " + SharedClipsId)} ({string.Join(", ", clips.ConvertAll(c => c.name))})" +
+                      (entry.HasClipRig ? "" : " — falta 'reposo', se usa el auto-rig"));
+        }
+
+        private static void ConfigureHumanoid(string path, bool animation, string clipName)
+        {
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            if (importer == null) return;
+            bool clipReady = !animation || importer.clipAnimations.Length == 1 && importer.clipAnimations[0].name == clipName;
+            if (importer.animationType == ModelImporterAnimationType.Human && importer.importAnimation == animation && clipReady
+                && importer.materialImportMode == ModelImporterMaterialImportMode.None) return;
+            importer.animationType = ModelImporterAnimationType.Human;
+            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.importAnimation = animation;
+            importer.isReadable = false;
+            importer.importCameras = false; importer.importLights = false; importer.importBlendShapes = false;
+            importer.SaveAndReimport();
+            if (!animation) return;
+            ModelImporterClipAnimation[] defaults = importer.defaultClipAnimations;
+            if (defaults.Length == 0) { Debug.LogWarning("CHARACTER_ART sin toma de animación: " + path); return; }
+            ModelImporterClipAnimation clip = defaults[0];
+            bool loop = System.Array.IndexOf(LoopClips, clipName) >= 0, air = System.Array.IndexOf(AirClips, clipName) >= 0;
+            clip.name = clipName;
+            clip.loopTime = loop; clip.loopPose = loop;
+            // Root motion is extracted and never applied (Animator.applyRootMotion = false): the simulation moves the
+            // fighter, so horizontal travel always leaves the pose. Orientation stays in the pose except for the turn,
+            // whose 180° the visual already plays on the whole body. Height stays in the pose on the ground only.
+            clip.lockRootPositionXZ = false; clip.keepOriginalPositionXZ = false;
+            clip.lockRootRotation = clipName != "girar"; clip.keepOriginalOrientation = true;
+            clip.lockRootHeightY = !air; clip.keepOriginalPositionY = true;
+            importer.clipAnimations = new[] { clip };
             importer.SaveAndReimport();
         }
 

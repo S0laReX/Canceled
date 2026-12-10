@@ -16,39 +16,442 @@ MonoBehaviour:
   - id: Commander_Vex
     model: {fileID: 919132149155446097, guid: ff6207fe6198fcf4faf8e8d2d9fea7d8, type: 3}
     albedo: {fileID: 2800000, guid: 9437f79d7b16428469c24b66791327fb, type: 3}
+    rig: {fileID: 919132149155446097, guid: 6e9c77e9bc3102043a1a1029fde8023b, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Don_Monopolio
     model: {fileID: 919132149155446097, guid: 60451c63eea06c4478226dfe2efa5243, type: 3}
     albedo: {fileID: 2800000, guid: 84acdb2dfecd9a941a2642567f719509, type: 3}
+    rig: {fileID: 919132149155446097, guid: ac6a343202171d447becf557249726fa, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Neon_Mischief
     model: {fileID: 919132149155446097, guid: 62050f9f43e179a45a3c00ce2e1361dc, type: 3}
     albedo: {fileID: 2800000, guid: 94eefc6d07f03a94ea2aead45f39f1be, type: 3}
+    rig: {fileID: 919132149155446097, guid: 89c707f38092c1946979769e85327d52, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Neon_Rebel
     model: {fileID: 919132149155446097, guid: 32b00d6b4fcec2045a7183b55b798529, type: 3}
     albedo: {fileID: 2800000, guid: a1e78553328ab5041867254f3cd9585c, type: 3}
+    rig: {fileID: 919132149155446097, guid: 712262269b27bf845a0926135b5d48b6, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Pink_Pop_Princess
     model: {fileID: 919132149155446097, guid: 8dd0e5de17ffe0a4e91933d8dc5c5082, type: 3}
     albedo: {fileID: 2800000, guid: d2c315f7a758d6742868514c3ef883fa, type: 3}
+    rig: {fileID: 919132149155446097, guid: 4c3e453d89b9b6043899b3b7992bafb6, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Rolo_Directo
     model: {fileID: 919132149155446097, guid: e830893ffe5c24740b00d51b460449bf, type: 3}
     albedo: {fileID: 2800000, guid: 6a147499b484f34478deb13943408421, type: 3}
+    rig: {fileID: 919132149155446097, guid: b8b669be561825c4e9dd199a52d68ee9, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Ruby_Starlight
     model: {fileID: 919132149155446097, guid: c6a3f889b45017b4e9cf85370297f45e, type: 3}
     albedo: {fileID: 2800000, guid: e82682e0cc7dc6a4b9a29f4e49789369, type: 3}
+    rig: {fileID: 919132149155446097, guid: fea9279997211584f955b2308c0539cc, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Smirking_Tycoon
     model: {fileID: 919132149155446097, guid: 05621539104ac844285492307cb8bdff, type: 3}
     albedo: {fileID: 2800000, guid: cca7d8e43bc9c864d93eb165e3b9cea6, type: 3}
+    rig: {fileID: 919132149155446097, guid: 19c1682ccfddf4d4a8c008c0c6d1fa7c, type: 3}
+    rigAlbedo: {fileID: 2800000, guid: b0948c7e5f63f494784012f4d96db56d, type: 3}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: The_Dapper_Tycoon
     model: {fileID: 919132149155446097, guid: 995e53fb25f7f864c89c51aed297b18c, type: 3}
     albedo: {fileID: 2800000, guid: 3241e4d1943d27544807ff28a0cd33ae, type: 3}
+    rig: {fileID: 919132149155446097, guid: df370f2c583b066499fe21bd727b0baf, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: The_Regal_Duelist
     model: {fileID: 919132149155446097, guid: 4ee54126f5342a94a94a052f01ac3382, type: 3}
     albedo: {fileID: 2800000, guid: 5bcabaac57d3488469acc42d56abe8d0, type: 3}
+    rig: {fileID: 919132149155446097, guid: eefc6b7c7d029ab4c9a10fb3c1e3d678, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Tin_Foil_Fred
     model: {fileID: 919132149155446097, guid: fb5e3678e8f2d7c4eabffc79a5414c43, type: 3}
     albedo: {fileID: 2800000, guid: 5f3682e243b444b458d1f01f76a1c32f, type: 3}
+    rig: {fileID: 919132149155446097, guid: 56133c3d0d5fee04880f86193eb8b7ef, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Turbo_Max
     model: {fileID: 919132149155446097, guid: 91b584efe491d7344a7e2e36e72738e7, type: 3}
     albedo: {fileID: 2800000, guid: 552b2b28e6aa08a44870a1da218bddbe, type: 3}
+    rig: {fileID: 919132149155446097, guid: 1ded49c42027ac44b8de7149b11e7587, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}
   - id: Victoria_Vexley
     model: {fileID: 919132149155446097, guid: 3f17885094776b84da335f536a33e1de, type: 3}
     albedo: {fileID: 2800000, guid: 10a045651640de84882d1ae147762992, type: 3}
+    rig: {fileID: 919132149155446097, guid: 60a24403b3ef79c4f8200c3f35411553, type: 3}
+    rigAlbedo: {fileID: 0}
+    clips:
+    - name: aereo
+      clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
+    - name: ascendente
+      clip: {fileID: -203655887218126122, guid: 8b4cbe4d45247fd4e85f21c65eef3860, type: 3}
+    - name: aterrizar
+      clip: {fileID: -203655887218126122, guid: 126a0a15134c7304aabdfc432f377445, type: 3}
+    - name: caer
+      clip: {fileID: -203655887218126122, guid: 4db46f582b8588d41be787cb01c6a855, type: 3}
+    - name: correr
+      clip: {fileID: -203655887218126122, guid: aa8e61920211f444791d9e50bace1bbc, type: 3}
+    - name: esquiva
+      clip: {fileID: -203655887218126122, guid: c715d74e6dee22a49b7e0f3c5ff8be16, type: 3}
+    - name: frenar
+      clip: {fileID: -203655887218126122, guid: d794c03869aa5174c8662684b6d43af3, type: 3}
+    - name: fuerte
+      clip: {fileID: -203655887218126122, guid: 2bc1172797ce36f4bbfb74176a412a69, type: 3}
+    - name: girar
+      clip: {fileID: -203655887218126122, guid: fd0148be5718cd0488d8622ba338e8d3, type: 3}
+    - name: golpe
+      clip: {fileID: -203655887218126122, guid: e91cfb6dccea4c34f85bf3a90a3464e6, type: 3}
+    - name: lanzado
+      clip: {fileID: -203655887218126122, guid: bd7348d77f86104488f7ecd9ec8635ff, type: 3}
+    - name: recibir
+      clip: {fileID: -203655887218126122, guid: b980d98500a5ad84c9d4c19111960cd5, type: 3}
+    - name: reposo
+      clip: {fileID: -203655887218126122, guid: 7a06a9a4078f886438a6dea68dd7664d, type: 3}
+    - name: saltar
+      clip: {fileID: -203655887218126122, guid: d5902ff387d257d4c8df5bbc012dc4d4, type: 3}

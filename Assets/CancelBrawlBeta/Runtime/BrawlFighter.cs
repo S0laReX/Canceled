@@ -268,6 +268,7 @@ namespace CancelBrawl.Beta
                 LocalVelocity = transform.InverseTransformDirection(controlled + new Vector3(velocity.x, 0, velocity.z)),
                 VerticalSpeed = velocity.y, Grounded = Grounded, Hurt = stun > 0, Protected = protection > 0,
                 Dodging = dodgeRemaining > 0, Recovering = recoveryTimer > 0 && !Grounded,
+                Helpless = helpless, Super = Kit.Super,
                 Attacking = attacking, Attack = attack.Kind, Special = Kit.Special, Combo = combo >= Kit.JabHits - 1 ? 2 : combo % 2,
                 AttackProgress = AttackProgress,
                 WindupEnd = attack.Duration > 0 ? attack.Windup / attack.Duration : 0,
@@ -386,7 +387,7 @@ namespace CancelBrawl.Beta
                 hanging = false; ledgeCooldown = .6f; velocity = new Vector3(ledgeSign * 1.5f, -1, 0);
             }
             transform.rotation = Quaternion.LookRotation(Facing);
-            visual.Animate(new BrawlPose { VerticalSpeed = 0, Grounded = false, Recovering = true, Protected = protection > 0, Spawn = 0 });
+            visual.Animate(new BrawlPose { VerticalSpeed = 0, Grounded = false, Hanging = hanging, Recovering = !hanging, Protected = protection > 0, Spawn = 0 });
             UpdateMarker();
             command.Jump = command.Basic = command.Heavy = command.Special = command.Recovery = command.Dodge = command.Super = false;
         }
