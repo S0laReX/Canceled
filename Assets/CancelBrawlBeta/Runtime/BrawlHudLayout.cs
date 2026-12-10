@@ -46,7 +46,7 @@ namespace CancelBrawl.Beta
         }
 
         public const float HintWidth = 1550f;
-        public static float CardWidth(int cards) => cards <= 0 ? 0 : Mathf.Min(310, (Width - 70 - (cards - 1) * 12) / cards);
+        public static float CardWidth(int cards) => cards <= 0 ? 0 : Mathf.Min(cards <= 2 ? 480 : cards == 3 ? 410 : 310, (Width - 70 - (cards - 1) * 12) / cards);
         public static float RowWidth(int cards) => cards <= 0 ? 0 : CardWidth(cards) * cards + 12 * (cards - 1);
 
         /// <summary>Screen point (pixels, origin top-left) to canvas units.</summary>

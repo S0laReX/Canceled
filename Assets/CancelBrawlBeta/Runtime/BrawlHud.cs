@@ -37,6 +37,7 @@ namespace CancelBrawl.Beta
         {
             if (pixel != null) Destroy(pixel);
             DestroyCombatTextures();
+            DestroyArcadeTextures();
         }
 
         private void EnsureStyles()
@@ -62,6 +63,7 @@ namespace CancelBrawl.Beta
             button.active.background = pixel;
             button.active.textColor = Ink;
             button.padding = new RectOffset(10, 10, 4, 4);
+            if (match.IsProduction) ConfigureArcadeStyles();
             stylesReady = true;
         }
 
@@ -77,6 +79,7 @@ namespace CancelBrawl.Beta
             centered.fontSize = Layout.FontSize(21, t, 15);
             markerText.fontSize = Layout.FontSize(17, t, 14);
             button.fontSize = Layout.FontSize(19, t, 15, 1.25f);
+            if (match.IsProduction) UpdateArcadeFontSizes(t);
             smallButtonSize = Layout.FontSize(12, t, 11, 1.25f);
             WarmGlyphs();
         }
@@ -98,12 +101,13 @@ namespace CancelBrawl.Beta
                 Font font = style.font ? style.font : GUI.skin.font;
                 if (!font || !font.dynamic) continue;
                 int floor = Mathf.Max(9, Mathf.RoundToInt(style.fontSize * .7f));
-                for (int size = floor; size <= style.fontSize; size++) { font.RequestCharactersInTexture(HudCharacters, size, style.fontStyle); GlyphWarmups++; }
+                string glyphs = match.IsProduction && style == number ? "0123456789:LAB" : HudCharacters;
+                for (int size = floor; size <= style.fontSize; size++) { font.RequestCharactersInTexture(glyphs, size, style.fontStyle); GlyphWarmups++; }
             }
             foreach (var style in new[] { title, heading })
             {
                 Font font = style.font ? style.font : GUI.skin.font;
-                if (font && font.dynamic) { font.RequestCharactersInTexture(HudCharacters, style.fontSize, style.fontStyle); GlyphWarmups++; }
+                if (font && font.dynamic) { font.RequestCharactersInTexture(match.IsProduction && style == title ? "PAUSA0123¡LUCHA!" : HudCharacters, style.fontSize, style.fontStyle); GlyphWarmups++; }
             }
             Font buttons = button.font ? button.font : GUI.skin.font;
             if (buttons && buttons.dynamic) { buttons.RequestCharactersInTexture(HudCharacters, smallButtonSize, button.fontStyle); GlyphWarmups++; }
@@ -249,6 +253,7 @@ namespace CancelBrawl.Beta
         // ───────────────────────── Menu ─────────────────────────
         private void DrawMenu()
         {
+            if (match.IsProduction) { DrawArcadeMenu(); return; }
             if (!portraitsWarmed) { Portraits.Prewarm(); portraitsWarmed = true; }
             Fill(new Rect(80, 46, 65, 5), Cyan);
             Label(new Rect(80, 58, 800, 86), match.Title, title, Paper);
@@ -495,6 +500,9 @@ namespace CancelBrawl.Beta
         // ───────────────────────── Match ─────────────────────────
         private void DrawMatch()
         {
+            if (match.IsProduction) DrawArcadeMatchHeader();
+            else
+            {
             GUI.matrix = Layout.TopScaled(Vector2.zero);
             Panel(new Rect(25, 22, 360, 68));
             Label(new Rect(42, 31, 330, 28), match.Title, body, Paper);
@@ -506,6 +514,7 @@ namespace CancelBrawl.Beta
                 seconds <= 30 ? Pink : Paper, TextAnchor.MiddleCenter);
             GUI.matrix = Layout.TopScaled(new Vector2(Width, 0));
             Label(new Rect(1190, 30, 380, 34), "ESC · START  /  PAUSA", small, Muted, TextAnchor.UpperRight);
+            }
             if (match.IsTraining && Tutorial.Active) DrawTutorial();
             else if (match.IsTraining) DrawTraining();
             if (!string.IsNullOrEmpty(match.Announcement) && match.Phase == MatchPhase.Playing)
@@ -559,6 +568,7 @@ namespace CancelBrawl.Beta
 
         private void DrawCountdown()
         {
+            if (match.IsProduction) { DrawArcadeCountdown(); return; }
             int count = Mathf.CeilToInt(match.CountdownRemaining);
             string value = count > 0 ? count.ToString() : "¡LUCHA!";
             Panel(new Rect(645, 304, 310, 163));
@@ -599,6 +609,7 @@ namespace CancelBrawl.Beta
 
         private void DrawResults()
         {
+            if (match.IsProduction) { DrawArcadeResults(); return; }
             Panel(new Rect(260, 70, 1080, 760));
             Label(new Rect(300, 98, 1000, 42), match.Arena.DisplayName.ToUpperInvariant() + " TIENE UN VEREDICTO", heading, Cyan);
             Label(new Rect(300, 146, 1000, 92), "RESULTADOS", title, Paper);
@@ -763,7 +774,8 @@ namespace CancelBrawl.Beta
             fitContent.text = text;
             int floor = Mathf.Max(9, Mathf.RoundToInt(style.fontSize * .7f));
             bool shrunk = false;
-            while (style.fontSize > floor && style.CalcHeight(fitContent, rect.width) > rect.height + 1) { style.fontSize--; shrunk = true; }
+            while (style.fontSize > floor && (style.CalcHeight(fitContent, rect.width) > rect.height + 1 ||
+                (!style.wordWrap && style.CalcSize(fitContent).x > rect.width + 1))) { style.fontSize--; shrunk = true; }
             if (shrunk) fittedThisFrame++;
         }
 
@@ -777,6 +789,7 @@ namespace CancelBrawl.Beta
 
         private bool Button(Rect rect, string text, Color color)
         {
+            if (match.IsProduction) return ArcadeButton(rect, text, color);
             Color previous = GUI.backgroundColor;
             GUI.backgroundColor = color;
             int size = button.fontSize;

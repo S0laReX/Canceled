@@ -1,0 +1,860 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.7f1 (017862109af0) revision 96354'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-SANTIAGO doesn't exist
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 31938 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-01T15:25:09Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 30968)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+D:\Funados
+-logFile
+D:\Funados\Evidence\ElevenLabs-2026-12-01\unity-validation.log
+-executeMethod
+ElevenLabsAudioValidation.Run
+-nographics
+-hubSessionId
+7b270ff6-153c-4299-bf40-c13d55b94df2
+-accessToken
+IrcRLWCQHZM2GFlP_nB9feP3hiRcPZp-7Ql6qcyIAhY004f
+Successfully changed project path to: D:\Funados
+D:/Funados
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Failed to start primary listening socket at (0.0.0.0:55504-55512).
+Player connection [37368]  Target information:
+
+Player connection [37368]  * "[IP] 192.168.0.242 [Port] 55511 [Flags] 2 [Guid] 1485248568 [EditorId] 1485248568 [Version] 1048832 [Id] WindowsEditor(7,SANTIAGOPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [37368]  * "[IP] 172.22.240.1 [Port] 55511 [Flags] 2 [Guid] 1485248568 [EditorId] 1485248568 [Version] 1048832 [Id] WindowsEditor(7,SANTIAGOPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [37368]  * "[IP] 192.168.56.1 [Port] 55511 [Flags] 2 [Guid] 1485248568 [EditorId] 1485248568 [Version] 1048832 [Id] WindowsEditor(7,SANTIAGOPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Unable to join player connection multicast group (err: 10013).
+Player connection [37368] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Starting IPC server.
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-SANTIAGO, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-SANTIAGO" at "2026-12-01T15:25:10.1673118Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 30968, path: "C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              cdeb1d2d16a94967a651421e6fc5e536
+  Correlation Id:          82d0c9a4f1afeda46e8df3416ea3406c
+  External correlation Id: 7763306620632134733
+  Machine Id:              Zz4oBHxkKjE/XiqPIwA0DkWyI/4=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-SANTIAGO" (connect: 0.37s, validation: 0.22s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-SANTIAGO-notifications" at "2026-12-01T15:25:10.4344285Z"
+[Licensing::Module] Connected to LicensingClient (PId: 30968, launch time: 0.01, total connection time: 0.64s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token IrcRLWCQHZ...
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674238782912-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Package Manager] Connected to IPC stream "Upm-14012" after 0.3 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.70s
+[Licensing::Module] Licensing is initialized (took 0.01s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.5.7f1 (017862109af0)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Funados/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56012
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003233 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.532 seconds
+Domain Reload Profiling: 1251ms
+	BeginReloadAssembly (180ms)
+		CreateAndSetChildDomain (5ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (102ms)
+	LoadAllAssembliesAndSetupDomain (408ms)
+		LoadAssemblies (168ms)
+		AnalyzeDomain (288ms)
+			TypeCache.Refresh (286ms)
+				TypeCache.ScanAssembly (269ms)
+	FinalizeReload (535ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (118ms)
+			ProcessInitializeOnLoadAttributes (130ms)
+			ProcessInitializeOnLoadMethodAttributes (189ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 68 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.21.0-pre.2 (location: D:\Funados\Library\PackageCache\com.unity.ai.assistant@890548b66362)
+    com.unity.ai.inference@2.6.1 (location: D:\Funados\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.14 (location: D:\Funados\Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b)
+    com.unity.animation.rigging@1.4.1 (location: D:\Funados\Library\PackageCache\com.unity.animation.rigging@ae5f251e1ed4)
+    com.unity.cinemachine@3.1.7 (location: D:\Funados\Library\PackageCache\com.unity.cinemachine@f3f96bcb59af)
+    com.unity.collab-proxy@2.13.5 (location: D:\Funados\Library\PackageCache\com.unity.collab-proxy@120d77864ebc)
+    com.unity.ide.rider@3.0.38 (location: D:\Funados\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: D:\Funados\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: D:\Funados\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.9.1-exp.1 (location: D:\Funados\Library\PackageCache\com.unity.pipeline@363b8bb9e91d)
+    com.unity.probuilder@6.1.4 (location: D:\Funados\Library\PackageCache\com.unity.probuilder@7ffe746297d0)
+    com.unity.timeline@1.8.12 (location: D:\Funados\Library\PackageCache\com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.12 (location: D:\Funados\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.settings-manager@2.1.1 (location: D:\Funados\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\Funados\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: D:\Funados\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.splines@2.9.0 (location: D:\Funados\Library\PackageCache\com.unity.splines@e6e1d5900acc)
+    com.unity.burst@1.8.30 (location: D:\Funados\Library\PackageCache\com.unity.burst@2f3d916873ea)
+    com.unity.dt.app-ui@2.1.7 (location: D:\Funados\Library\PackageCache\com.unity.dt.app-ui@b097002a00c2)
+    com.unity.searcher@4.9.4 (location: D:\Funados\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.test-framework.performance@3.5.0 (location: D:\Funados\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: D:\Funados\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.render-pipelines.universal@17.5.0 (location: D:\Funados\Library\PackageCache\com.unity.render-pipelines.universal@73b4c4ff130e)
+    com.unity.test-framework@1.7.0 (location: D:\Funados\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.ugui@2.5.0 (location: D:\Funados\Library\PackageCache\com.unity.ugui@67707a67a4ab)
+    com.unity.modules.accessibility@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: D:\Funados\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+    com.unity.render-pipelines.core@17.5.0 (location: D:\Funados\Library\PackageCache\com.unity.render-pipelines.core@645717f21c5f)
+    com.unity.shadergraph@17.5.0 (location: D:\Funados\Library\PackageCache\com.unity.shadergraph@8d7376ec43ee)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: D:\Funados\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: D:\Funados\Library\PackageCache\com.unity.collections@ec2c217e4cb2)
+    com.unity.2d.sprite@1.0.0 (location: D:\Funados\Library\PackageCache\com.unity.2d.sprite@053a968eab56)
+    com.unity.mathematics@1.4.0 (location: D:\Funados\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.04 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Funados
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - 200 - application/grpc 36.6043ms
+Refreshing native plugins compatible for Editor in 4.47 ms, found 5 plugins.
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Funados
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 98.8517ms
+DisplayProgressbar: Compiling Scripts
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 141 defines and 410 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Collections, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with Library\Bee\artifacts\1900b0aE.dag\Unity.Collections.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\Managed\UnityEngine\UnityEditor.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Scripting, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Data\Managed\UnityEngine\Unity.Scripting.dll
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil.Rocks, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - 200 - application/grpc 491.8511ms
+ExitCode: 0 Duration: 1s653ms
+[1364/1795  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1791/1795  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[1792/1795  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 141 defines and 410 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1793/1795  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1794/1795  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (1.60 seconds), 5 items updated, 1795 evaluated
+AssetDatabase: script compilation time: 2.679930s
+Begin MonoManager ReloadAssembly
+Total cache size 267919528
+Total cache size after purge 267919528, took 00:00:00.4786440
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Importing 'GUID: 1dbebcb92ced60c43807d37ac7c64109 - Path: Assets/Resources' with importer (DefaultImporter)
+Imported 'GUID: 1dbebcb92ced60c43807d37ac7c64109' -> (Import Result ID: '8618ed1fe922c7f88cce72295cec6602') in 0.060 seconds [static dependencies only]. Details - ImportResultOutputID=f16b78a06c340d3cefc5c366cae5d19e DependenciesID=50e84ef454f6d1adaf7b8abcf063c3e3 StaticDependenciesID=ed0631e0fa0862ca8cd3ee44ad91d6a9 
+Importing 'GUID: 2b5cfd5bb3d26274fbe7996acb0acdff - Path: Assets/Resources/FunadosAudio' with importer (DefaultImporter)
+Imported 'GUID: 2b5cfd5bb3d26274fbe7996acb0acdff' -> (Import Result ID: '1d27dfb23485165c76eae06a254b22ba') in 0.019 seconds [static dependencies only]. Details - ImportResultOutputID=4f37de1019701b3d2cc5a48f52c83a08 DependenciesID=218b3598950ed4df41d8278144404adb StaticDependenciesID=e6ef32cecd9496d62d3ebeffc1f89411 
+Refreshing native plugins compatible for Editor in 3.80 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 5.43 ms, found 5 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-FUNADOS
+Refreshing native plugins compatible for Editor in 5.35 ms, found 5 plugins.
+Start HTTP server: port:7800
+Pipeline: Descriptor written to D:\Funados\Library\Pipeline\.unity-pipeline-port
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  9.922 seconds
+Domain Reload Profiling: 16554ms
+	BeginReloadAssembly (320ms)
+		DisableScriptedObjects (44ms)
+		CreateAndSetChildDomain (67ms)
+	RebuildCommonClasses (12ms)
+	RebuildNativeTypeToScriptingClass (26ms)
+	initialDomainReloadingComplete (159ms)
+	LoadAllAssembliesAndSetupDomain (6113ms)
+		LoadAssemblies (5237ms)
+		AnalyzeDomain (812ms)
+			TypeCache.Refresh (682ms)
+				TypeCache.ScanAssembly (654ms)
+			BuildScriptInfoCaches (116ms)
+			ResolveRequiredComponents (12ms)
+	FinalizeReload (9924ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (178ms)
+			ProcessInitializeOnLoadAttributes (7634ms)
+			ProcessInitializeOnLoadMethodAttributes (535ms)
+			AfterProcessingInitializeOnLoad (12ms)
+		AwakeInstancesAfterBackupRestoration (27ms)
+Importing 'GUID: 1142bbad8b9e8c44c83a9775ff120d37 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+
+Compiling Ray Tracing Shader "TraceRays.urtshader", keywords = <no keywords>
+    finished in 0.59 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1142bbad8b9e8c44c83a9775ff120d37' -> (Import Result ID: '0b96c3b86570567784a79fb6fcee341b') in 0.945 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=dd8ac7dc757973ce66df0f8192beeedc DependenciesID=4ae0f085da221ce6a5184d4f2ee33472 StaticDependenciesID=b590610e5fcd8a708a4f2de850e8beb3 
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: 'd71c48d21287770271d638be4d1b79eb') in 0.462 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=499fc64076f1f590df971ff5e4fbd1c5 DependenciesID=1d1d0f83694069e2548d7e9668a5855d StaticDependenciesID=49e323bdcc1546638b13bdfb4cfc68f8 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.02 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: 'ba4388b73073e0d464deb6d5b922736d') in 0.052 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=16f68e3e486cb0a6d621a68709f3d760 DependenciesID=dbeaad5f1c081e52bcff7361eb5c7f5c StaticDependenciesID=3f20227e84078b6c645405c46cb8ba27 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: '73fb2c263737ca8a99cc0268229fafce') in 0.115 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=28f8d88b951aa9c78cab18343c534c09 DependenciesID=beba7bd3f262ea98d40225cb716e3e51 StaticDependenciesID=4f869afac6e91401aa4f6406345ebaa4 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: '5966dc95a50e6c5b7ea358005013e8c0') in 0.035 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f83e0b874436be7c3e309a20b0d1ecfa DependenciesID=7dbc60e237721464220df70dda8027a2 StaticDependenciesID=626f7de18fff1a2955b8662085b4dbf4 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: 'f831cd30129018644ebd4f051e7dd522') in 0.045 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6872af197717ae627f5e54d73b15a29e DependenciesID=f18776aa5f44dca240ea1831c855c695 StaticDependenciesID=1fb66491edd8b32229e5d2cbc061e2c6 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '6ce460b75e49beb4a9e86760dc1ab8cc') in 0.057 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1b0eb138d1e1b0e28d1dc38e6c2ee3c2 DependenciesID=89b03a7458c4c0f4eb4f03099f2cb9b9 StaticDependenciesID=8d6e14e20b029a55e979a2936b1a7ca7 
+Importing 'GUID: 6513c3b892e933c4f8d00c19d5c47532 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceTransparentRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceTransparentRays.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6513c3b892e933c4f8d00c19d5c47532' -> (Import Result ID: 'b67a1ed01236db3f1f310217d354c135') in 0.032 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=059128fa4c67d89d87bfe4d554ad391b DependenciesID=8cbc5b68d697f6fa5d69f4e1a84826d9 StaticDependenciesID=1d53447eb896b42061753339acb6425c 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'f1174f095413a9df5038e9a4a7f20aba') in 0.039 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=651f333fdaed0e40587f8aa4cea5a3ad DependenciesID=881f11b2ee5b0c6fd3ca2f3c581da500 StaticDependenciesID=dfa7396d5ca1cf2ef064ee30a15c28cb 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: '3ea23a5af053f155c34a42586bb5fb35') in 0.043 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a7f5bdb587796a71d8ca128a644b358f DependenciesID=0d867bb82aaa8b4306e7bb29b7765e7e StaticDependenciesID=c1c19c6613f9208e5bdf4763e0c6f025 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: 'c70dba5f5cf4bd90d90504e7acfee288') in 0.035 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1cf97bfff22f517865c2e82dc6d8c4c7 DependenciesID=029414c2cd9908223f641f23b43213b5 StaticDependenciesID=9a3cb12acb0dec6d8b8b546f6957ac54 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: 'e9d1f2ffb674ffcfde85bdaf0b128372') in 0.040 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2b6674bbee23d83bde2dba5e821f786b DependenciesID=52075b7fccb9a82ec2922fdf7488c6af StaticDependenciesID=ab8dfb6112dd9c39408de08a801f1c40 
+Importing 'GUID: fbc59f55df2416344b008dc23753cae2 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRaysAndFetchAttributes.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRaysAndFetchAttributes.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fbc59f55df2416344b008dc23753cae2' -> (Import Result ID: '9947802832171d8d8276382968898cbd') in 0.034 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=22c22f4b614e9358e9dd846829db8146 DependenciesID=6f827ff9d33f330f68d3d4fca6934fab StaticDependenciesID=bb4038394feca1bf80603c9ecafaf941 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: '21f6af03da53b54c36f98efbc23bffd8') in 0.040 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a9f2363aac9c0df7d7bb3de151fef5d1 DependenciesID=b5531176883cc3436c2c988191685a0b StaticDependenciesID=2a6f0b41367922b80676f60713a1f940 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: 'dae28f4f51fc6a49a71bc6cc02ed011f') in 0.038 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c4a7bb57fe624e31c8db046d8a711a75 DependenciesID=824ac197bcdb643e74af4e573a94b04c StaticDependenciesID=716f4e45d1a45953f3ce73d3fbf3ee8f 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '63b39dea02c2bd3a871557341c46645a') in 0.040 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3e952a12ab256969b8100ec72f531c66 DependenciesID=0655467d4ce3c3405c56dfae9e044ea3 StaticDependenciesID=aa8b51d51372d9acaf9acfb058c3fae3 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: '5e98a189b1e59b3fd008779aaf14c557') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=85d2a984eb75bdb3e5fdb7aab0ebc867 DependenciesID=8eeeb5d5f38376a81b53d94c616ee145 StaticDependenciesID=2385462edeeea1f1fc9193c7edbfff8e 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: '0115afb03834175348508c8ef9e6fc19') in 0.042 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1133bd6c7f591f1dbb12e91a079e804f DependenciesID=cffe6b9bb06a488d8409559fcc8bad3a StaticDependenciesID=d71187151fc008df7658be7f7d10f903 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: '6ce99a6f47a32b8c096098c76a248777') in 0.039 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=df1739e5f2b54e51c65943867080e15a DependenciesID=d762108df62899b3383519c4f20a5336 StaticDependenciesID=208d47b8903d77848e11a18b72e01619 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirect.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: '49a0d6d80a178d99bd74d25bb30536eb') in 0.040 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=738fdbbe71a2f2ee3456986b74513de9 DependenciesID=b763fc42a1e71279de7224237d3cbb98 StaticDependenciesID=11eb62a12594dcb52ff4b378a213954b 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: '027a1e4645cf3290e2fec5a9799bdd46') in 0.044 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c668d5d1ed862acb07b707b7fd362ac3 DependenciesID=ddbcf47e899b5b2006304a887c4230fc StaticDependenciesID=01d1bb4a8db62c88e4fe35fdba25fa75 
+Importing 'GUID: b0b8fd2216b8f214385153a857311aec - Path: Assets/Resources/FunadosAudio/voice-super@4.wav' with importer (AudioImporter)
+Imported 'GUID: b0b8fd2216b8f214385153a857311aec' -> (Import Result ID: '405718ceb7d67eecc3d51c556f29204e') in 0.289 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=aa953f15f6fb8237d5210c247eb29c20 DependenciesID=9f684776b5dc2559ce9a961f7a39629b StaticDependenciesID=7afea7ec948ba953896572f5da3efd64 
+Importing 'GUID: b0cbf1534bd2ce943b0f4d348da19f67 - Path: Assets/Resources/FunadosAudio/voice-super@1.wav' with importer (AudioImporter)
+Imported 'GUID: b0cbf1534bd2ce943b0f4d348da19f67' -> (Import Result ID: '5a8ab0e49c145e6c51463222a9e15e0c') in 0.103 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c4d84bb926f8923bdea03fade34d27a7 DependenciesID=07cb14c209e2f2fe85e830c3c6c9cdcd StaticDependenciesID=ce6f2c82ab111028a1f17652b69a31e8 
+Importing 'GUID: 61ac0d7a28805a04fa8ceee89c86f57f - Path: Assets/Resources/FunadosAudio/ko.wav' with importer (AudioImporter)
+Imported 'GUID: 61ac0d7a28805a04fa8ceee89c86f57f' -> (Import Result ID: '7e07895946857f7d5f0ff6f9e4113101') in 0.100 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9f22323bc79b3539881814f69ba9fe51 DependenciesID=b000f5e8c01409fefc9d3bd0ec91af9c StaticDependenciesID=a1c6bf4ccf0d529475f902d326f64a95 
+Importing 'GUID: a1f7cd1654bc1c4419a2ad7ace5b7a15 - Path: Assets/Resources/FunadosAudio/voice-win@2.wav' with importer (AudioImporter)
+Imported 'GUID: a1f7cd1654bc1c4419a2ad7ace5b7a15' -> (Import Result ID: '6742723e04851e8edbffb47a35e5c8d5') in 0.098 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=88a9f2423f56601464c0f012d4091b91 DependenciesID=15b4a9f773a57de24d06c43a0476826e StaticDependenciesID=b57dfadc184f2a139e5201b1b07707bc 
+Importing 'GUID: 927ca93240ccf7846a14e5cd1cd376f5 - Path: Assets/Resources/FunadosAudio/hit-heavy.wav' with importer (AudioImporter)
+Imported 'GUID: 927ca93240ccf7846a14e5cd1cd376f5' -> (Import Result ID: '066e99cf9bcbc4baa4119e2ae485945f') in 0.080 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5422def84822228d887b71b2cf8cd2bb DependenciesID=de8b422bca29b9d59942b36bff5f489f StaticDependenciesID=f02bca9337f31817b536c00cf8809612 
+Importing 'GUID: 94717085a20df2c46a921e1180217a29 - Path: Assets/Resources/FunadosAudio/voice-win@0.wav' with importer (AudioImporter)
+Imported 'GUID: 94717085a20df2c46a921e1180217a29' -> (Import Result ID: '69232a9e9b27ad98d0cdf8612213f9af') in 0.099 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e48245ad8b0cf977cdc589e453da8685 DependenciesID=552d562dccfcec53cf644dc3942275e6 StaticDependenciesID=95ad5623f8b8312bf6cafe11717cd635 
+Importing 'GUID: 55bd1a26066895a439c3a94123a41924 - Path: Assets/Resources/FunadosAudio/voice-super@2.wav' with importer (AudioImporter)
+Imported 'GUID: 55bd1a26066895a439c3a94123a41924' -> (Import Result ID: '9d67acce492e696e531fa4c799decefa') in 0.101 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1ee69758316752cdf762b7f0c07741d1 DependenciesID=8225c5642295a6bfc282c90cc8f20d40 StaticDependenciesID=32d53c038b02f937979f5ffcb9eb495c 
+Importing 'GUID: 8650da944ff69454cbae915d1217dbf6 - Path: Assets/Resources/FunadosAudio/voice-super@3.wav' with importer (AudioImporter)
+Imported 'GUID: 8650da944ff69454cbae915d1217dbf6' -> (Import Result ID: '5d46444336e9afeca16f6cd33ffc2b97') in 0.112 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cbf41cbc7f5d10f490f31ef6b17c5b68 DependenciesID=3d5d1e1b93fb906c4511ae5d44ca5172 StaticDependenciesID=c8f6d9bc2acb0caef5b0fec0f1e86484 
+Importing 'GUID: 776a1e68c52c9e74da20c368e18096d2 - Path: Assets/Resources/FunadosAudio/voice-win@3.wav' with importer (AudioImporter)
+Imported 'GUID: 776a1e68c52c9e74da20c368e18096d2' -> (Import Result ID: '6426aea77dd05ca3f244c75994921c55') in 0.114 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c44ee9f263f2f9f45daef863a2a642d5 DependenciesID=5c5f6ff2355cf76e56f4701fad98e44b StaticDependenciesID=dae67ca875ab19ed8214fd104b3e4c5d 
+Importing 'GUID: e7a8ae7801f37cb43bb692123e1dd10f - Path: Assets/Resources/FunadosAudio/voice-win@4.wav' with importer (AudioImporter)
+Imported 'GUID: e7a8ae7801f37cb43bb692123e1dd10f' -> (Import Result ID: '98c72b3c7de0597cbfa9d0536d7bf396') in 0.102 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bd90f6a8243a5684ea03e4954d5d1c05 DependenciesID=0857458d44280beaa78e6cdf800ce260 StaticDependenciesID=62bbd11ba2e0715411f3ab804505d580 
+Importing 'GUID: d8f1dd3777d8447449bef818cb813573 - Path: Assets/Resources/FunadosAudio/hit-light.wav' with importer (AudioImporter)
+Imported 'GUID: d8f1dd3777d8447449bef818cb813573' -> (Import Result ID: '9f59f74cbea7e88437c125a6e145ef01') in 0.087 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c17319a75c79c8d2de3e2b16f8a766d7 DependenciesID=adef418d53a060195cf4562c34477632 StaticDependenciesID=9637e1a78ead36e5917dada590060769 
+Importing 'GUID: f8893d4dc247122438583ded53dcd075 - Path: Assets/Resources/FunadosAudio/voice-ko@1.wav' with importer (AudioImporter)
+Imported 'GUID: f8893d4dc247122438583ded53dcd075' -> (Import Result ID: 'bc231298e386bd8f9127423c024dcb68') in 0.110 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6c9f97b5147c54c7a34bc4fe4951b1fa DependenciesID=cde9b677a9df386bf3eb91f5b060ffa0 StaticDependenciesID=e8903ecfcfec827afb45e0b045d9fd36 
+Importing 'GUID: 9a3bc6612e333dd458a14ad1137f4467 - Path: Assets/Resources/FunadosAudio/voice-ko@3.wav' with importer (AudioImporter)
+Imported 'GUID: 9a3bc6612e333dd458a14ad1137f4467' -> (Import Result ID: '863b461b68237bc380f59291f81377bd') in 0.104 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6b4799d21e256250f274f08cecde5974 DependenciesID=4fe5c63e7faa6c8ca09f17735aa6ea34 StaticDependenciesID=e20a61dfd08e793683c2b0c2013572c2 
+Importing 'GUID: bac4a14378708324d8c2428ee349223c - Path: Assets/Resources/FunadosAudio/dodge.wav' with importer (AudioImporter)
+Imported 'GUID: bac4a14378708324d8c2428ee349223c' -> (Import Result ID: 'f2aeb51600ef9029d30d6ce45da320c1') in 0.086 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a492a722576e80fe04e6325788625c6b DependenciesID=0bee831a47e5f2a900fc91d3a46b2a9f StaticDependenciesID=6a03b58cfce8ca82e92b834e112a78e6 
+Importing 'GUID: 2bac87bbf8981e148a52b745ab2ade70 - Path: Assets/Resources/FunadosAudio/launch.wav' with importer (AudioImporter)
+Imported 'GUID: 2bac87bbf8981e148a52b745ab2ade70' -> (Import Result ID: '367a5fef1d3fe831398897af10b551d1') in 0.085 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=15d08b9f9f15c81f780079647c351681 DependenciesID=81b26a9f5aeb101fe1ac46aa5a731e84 StaticDependenciesID=df576a13e9504410c43b84dcf36e5140 
+Importing 'GUID: 9bda4453bdd14ea41a65d2b94a8a4d9f - Path: Assets/Resources/FunadosAudio/voice-win@1.wav' with importer (AudioImporter)
+Imported 'GUID: 9bda4453bdd14ea41a65d2b94a8a4d9f' -> (Import Result ID: '0f38477d4fdd279fc6c65276a9c1950b') in 0.095 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ccf4e4db33d7e8edd4bb1fb4da7512a5 DependenciesID=1bad44af969bd8142136a405d1ad6ed2 StaticDependenciesID=2989c1dadef3952b306d5cb3685e1330 
+Importing 'GUID: cdde2a23cd9c1044c9492cafbd831d3f - Path: Assets/Resources/FunadosAudio/hit-spike.wav' with importer (AudioImporter)
+Imported 'GUID: cdde2a23cd9c1044c9492cafbd831d3f' -> (Import Result ID: '0da996018fd4326155365d3ee2db140d') in 0.082 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=18a36d98b90b338087cf75c424d2d462 DependenciesID=046dc4ae53d06ad30405eb704fa5abf0 StaticDependenciesID=afeb2e6ca4e201e36c88eb7139e3dc39 
+Importing 'GUID: 2e6c9d64372868b419c90593ba7ec6b0 - Path: Assets/Resources/FunadosAudio/voice-ko@2.wav' with importer (AudioImporter)
+Imported 'GUID: 2e6c9d64372868b419c90593ba7ec6b0' -> (Import Result ID: 'dc7dd5a78dd6977f3ffe3803688ab9d6') in 0.094 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cd80be6d73e0395efb3ea691312381a3 DependenciesID=8a5f9b03970ed4af1d36554975ef7edc StaticDependenciesID=f46611cd68840197ccd94e3d05daf779 
+Importing 'GUID: 8e7416851d1cdfa48a49fce867387f35 - Path: Assets/Resources/FunadosAudio/recovery.wav' with importer (AudioImporter)
+Imported 'GUID: 8e7416851d1cdfa48a49fce867387f35' -> (Import Result ID: '05387d1f9726ad9d54f8c0be85a5e538') in 0.081 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f63867fe7f6175c48e91af8b034a02e7 DependenciesID=0d9fee293622db87bc759c46c2613e26 StaticDependenciesID=3457137755cf5888a68112a4f722133a 
+Importing 'GUID: 8e4ba4c72adcbf140902dfebf03c4cc9 - Path: Assets/Resources/FunadosAudio/voice-ko@4.wav' with importer (AudioImporter)
+Imported 'GUID: 8e4ba4c72adcbf140902dfebf03c4cc9' -> (Import Result ID: 'a1bd2cab4fcd099eebe31c81a2edc00f') in 0.093 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ae4e15e5bb657ffdca39e4613b47a0b1 DependenciesID=de2e188532f2aaacc43893d0b8cc17e5 StaticDependenciesID=94b529c115461d3388b53737fb1aaf8a 
+Importing 'GUID: 2f1b19c78a2e02f4cbdb3f36ff40fa79 - Path: Assets/Resources/FunadosAudio/voice-super@0.wav' with importer (AudioImporter)
+Imported 'GUID: 2f1b19c78a2e02f4cbdb3f36ff40fa79' -> (Import Result ID: '87e7fa809fc60422c64c61061232c417') in 0.089 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2ca63455ffc108532f5e4caa2457cd92 DependenciesID=327660190a12a5a62b1bdc786344044c StaticDependenciesID=edccf8e2ef1afe6e2e0c78828bf4a1c7 
+Importing 'GUID: cf915a234f70f6f4f880b287493c81f7 - Path: Assets/Resources/FunadosAudio/voice-ko@0.wav' with importer (AudioImporter)
+Imported 'GUID: cf915a234f70f6f4f880b287493c81f7' -> (Import Result ID: '248cc546172cb23ae17f008d7d34f0ec') in 0.096 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=da42af0f487ee7c33ffbef4b96387521 DependenciesID=ec7cdda7e24f6b44eacfafa877c3916c StaticDependenciesID=02f1974afc58e1c2af68b0b376f0eeb5 
+Starting new worker id: 0 with log in D:/Funados/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 4.58 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=7c6d65aa77c211f4da8e17c8bbc460e9): Total: 26.833 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=45 (actual=45, local cache=0, cache server=0)
+		Asset DB Process Time: managed=51 ms, native=16138 ms
+		Asset DB Callback time: managed=646 ms, native=417 ms
+		Scripting: domain reloads=1, domain reload time=6760 ms, compile time=2682 ms, other=135 ms
+		Project Asset Count: scripts=2420, non-scripts=6140
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 43.522ms
+	ApplyChangesToAssetFolders: 0.976ms
+	Scan: 349.941ms
+	Collect global state as custom dependencies: 23.321ms
+	OnSourceAssetsModified: 0.771ms
+	CategorizeScriptCompilationAssets: 87.896ms
+	ProcessAssetsWithTransientArtifactChanges: 178.232ms
+	CategorizeAssets: 128.507ms
+	CompileScripts: 2681.927ms
+	ImportOutOfDateAssets: 14830.714ms (9980.413ms without children)
+		ImportManagerImport: 4713.437ms (6.229ms without children)
+			UpdateCategorizedAssets: 1.717ms
+		ReloadNativeAssets: 0.061ms
+		UnloadImportedAssets: 1.493ms
+		ReloadImportedAssets: 23.139ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.430ms
+		ImportSchedulerStart: 133.870ms
+	PostProcessAllAssets: 1013.414ms
+		ComputeShaderImportPostprocess 263.462ms
+		RaytracingShaderImportPostprocess 100.375ms
+		XRBuildSystem.XRAssetImported 0.720ms
+		PostProcessCallbackCreateDeferredMaterials 0.166ms
+		ShaderAssetModifiedCallback 0.110ms
+		Canvas.OnAllAssetImport 0.108ms
+		SpeedTreeImporter.PostprocessAllAssets 0.107ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.086ms
+		BlockShaderImporter.PostprocessAllAssets 0.068ms
+		AssemblyValidation.PostprocessAllAssets 0.058ms
+		MonoPostProcessAllAssets: 644.573ms
+			AssetPostprocessor.OnPostprocessAllAssets 152.309ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 56.756ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 50.458ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 14.090ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 10.571ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 4.019ms
+			SyncVS.PostprocessSyncProject 3.841ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 3.299ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 2.633ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.411ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.221ms
+			AssetChangedListener.OnPostprocessAllAssets 1.677ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.416ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.368ms
+			AssetChangeDetector.OnPostprocessAllAssets 1.307ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.031ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 1.000ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.860ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.748ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.735ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.703ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.698ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 0.646ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.642ms
+			PostProcessor.OnPostprocessAllAssets 0.583ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.537ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.518ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.493ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.477ms
+			CinemachineSettings.OnPostprocessAllAssets 0.458ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.454ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.360ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.329ms
+			AssetEvents.OnPostprocessAllAssets 0.324ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.278ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.252ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.234ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.232ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.194ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.188ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.163ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.162ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.105ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.077ms
+	PostAssetChangesProfiler: 9.806ms
+	UnloadStreamsBegin: 4.967ms
+	PersistCurrentRevisions: 1.039ms
+	GenerateScriptTypeHashes: 2.673ms
+	GenerateScriptTypeSerializationHashes: 4.937ms
+	Untracked: 7469.030ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 2.111ms
+Initializing Unity extensions:
+Unloading 89 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 11534 unused Assets / (6.5 MB). Loaded Objects now: 12461.
+Memory consumption went from 0.64 GB to 0.63 GB.
+Total: 37.305400 ms (FindLiveObjects: 1.425300 ms CreateObjectMapping: 6.012700 ms MarkObjects: 24.071600 ms  DeleteObjects: 5.624600 ms)
+
+Asset Pipeline Refresh (id=9bcfe9960d75af046bdedfce553f9699): Total: 0.224 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: d8f1dd3777d8447449bef818cb813573 - Path: Assets/Resources/FunadosAudio/hit-light.wav' with importer (AudioImporter)
+Imported 'GUID: d8f1dd3777d8447449bef818cb813573' -> (Import Result ID: '9df7d6b61127e0cbbf6a359946160100') in 0.062 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b3317389139ffde8b3ca13cc7a7c3144 DependenciesID=f1bff2ed3975c95c0826e98949cfa58c StaticDependenciesID=4e9c17100c90aa21d8c9cd41855fde96 
+Refreshing native plugins compatible for Editor in 4.53 ms, found 5 plugins.
+Asset Pipeline Refresh (id=6fe4ab147850702459d621e1f5f5a14d): Total: 0.268 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 927ca93240ccf7846a14e5cd1cd376f5 - Path: Assets/Resources/FunadosAudio/hit-heavy.wav' with importer (AudioImporter)
+Imported 'GUID: 927ca93240ccf7846a14e5cd1cd376f5' -> (Import Result ID: '957d4e52ca316301a9aa886d659ed7a6') in 0.055 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9131bfbd9f3dc99229c196bdfe785938 DependenciesID=be17712b476c7abc519732e61e8d37af StaticDependenciesID=bfc34a8474079529cffee88a4dccaae6 
+Refreshing native plugins compatible for Editor in 5.27 ms, found 5 plugins.
+Asset Pipeline Refresh (id=96b9b570608f6d841aaa01cfad32af5e): Total: 0.257 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: cdde2a23cd9c1044c9492cafbd831d3f - Path: Assets/Resources/FunadosAudio/hit-spike.wav' with importer (AudioImporter)
+Imported 'GUID: cdde2a23cd9c1044c9492cafbd831d3f' -> (Import Result ID: '00e1326240115bbb92ee437ffa9a7fe6') in 0.058 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8b460332cdd513943ca68b23e270b755 DependenciesID=806c75ad328c9055c8ec341583f9ae12 StaticDependenciesID=19a16625620dddd453249c78aad23925 
+Refreshing native plugins compatible for Editor in 4.70 ms, found 5 plugins.
+Asset Pipeline Refresh (id=a98675722eb83b34da65624f86eb62da): Total: 0.263 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: bac4a14378708324d8c2428ee349223c - Path: Assets/Resources/FunadosAudio/dodge.wav' with importer (AudioImporter)
+Imported 'GUID: bac4a14378708324d8c2428ee349223c' -> (Import Result ID: 'df0d757a9b2fe11d09009126472f89dc') in 0.061 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8e40478a83fc82684b6cb91cf05121c8 DependenciesID=4db6029c95f2723561d881eee22c0e9a StaticDependenciesID=a94f75974cbe18b0896d9a8a7742da81 
+Refreshing native plugins compatible for Editor in 5.98 ms, found 5 plugins.
+Asset Pipeline Refresh (id=0d8574d2694c43c4b9389f22b8ee7393): Total: 0.274 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 2bac87bbf8981e148a52b745ab2ade70 - Path: Assets/Resources/FunadosAudio/launch.wav' with importer (AudioImporter)
+Imported 'GUID: 2bac87bbf8981e148a52b745ab2ade70' -> (Import Result ID: '6fc8f69d618136c544d09208659bcc06') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=25edfc0ac9f510e1fe92c2ad009a5270 DependenciesID=fd400da2b182272809263032c6aabdc9 StaticDependenciesID=ef2b0af9b23ad0de49e7c29fffd70f38 
+Refreshing native plugins compatible for Editor in 5.74 ms, found 5 plugins.
+Asset Pipeline Refresh (id=6647a50ae69d5004193615800534c7c8): Total: 0.280 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8e7416851d1cdfa48a49fce867387f35 - Path: Assets/Resources/FunadosAudio/recovery.wav' with importer (AudioImporter)
+Imported 'GUID: 8e7416851d1cdfa48a49fce867387f35' -> (Import Result ID: '7442e22c1eadc26cd17754bdcc023ecd') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c9eb731ec2c87ae3410cc28d42d45e01 DependenciesID=63f1f022ba5d2d6ac902a1f1875f05a4 StaticDependenciesID=4337d1b51bb4b281dad1faf95ccadc90 
+Refreshing native plugins compatible for Editor in 5.09 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=975c328995c75dc40b1edb72f20dd879): Total: 0.305 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=297 ms
+		Asset DB Callback time: managed=1 ms, native=6 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2420, non-scripts=6140
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.207ms
+	Scan: 27.967ms
+	Collect global state as custom dependencies: 1.081ms
+	OnSourceAssetsModified: 0.071ms
+	ProcessAssetsWithTransientArtifactChanges: 0.161ms
+	CategorizeAssets: 44.421ms
+	ImportOutOfDateAssets: 212.617ms (21.990ms without children)
+		ImportManagerImport: 76.544ms (0.664ms without children)
+		ReloadNativeAssets: 0.066ms
+		UnloadImportedAssets: 0.367ms
+		ReloadImportedAssets: 10.947ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.552ms
+		ImportSchedulerStart: 112.084ms
+	PostProcessAllAssets: 2.451ms
+		XRBuildSystem.XRAssetImported 0.685ms
+		MonoPostProcessAllAssets: 1.615ms
+			SyncVS.PostprocessSyncProject 0.525ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.096ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.087ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.067ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.065ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.065ms
+	PostAssetChangesProfiler: 5.340ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.263ms
+	UnloadStreamsBegin: 0.105ms
+	PersistCurrentRevisions: 0.413ms
+	Untracked: 9.986ms
+
+Importing 'GUID: 61ac0d7a28805a04fa8ceee89c86f57f - Path: Assets/Resources/FunadosAudio/ko.wav' with importer (AudioImporter)
+Imported 'GUID: 61ac0d7a28805a04fa8ceee89c86f57f' -> (Import Result ID: 'e7d967218b3ca3043b102c1625b97e4b') in 0.066 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=67024bfb5cca0be468ef5c023496225c DependenciesID=6b593c0526868aef62629250a623ba5d StaticDependenciesID=1c97b830319255896478c94825c90b93 
+Refreshing native plugins compatible for Editor in 5.59 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=2db2ae8694a777f44b0034fad9dd40c1): Total: 0.309 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=300 ms
+		Asset DB Callback time: managed=1 ms, native=6 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2420, non-scripts=6140
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.210ms
+	Scan: 32.804ms
+	Collect global state as custom dependencies: 1.022ms
+	OnSourceAssetsModified: 0.074ms
+	ProcessAssetsWithTransientArtifactChanges: 0.746ms
+	CategorizeAssets: 48.122ms
+	ImportOutOfDateAssets: 206.435ms (23.154ms without children)
+		ImportManagerImport: 77.602ms (0.917ms without children)
+		UnloadImportedAssets: 0.350ms
+		ReloadImportedAssets: 10.252ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.838ms
+		ImportSchedulerStart: 103.425ms
+	PostProcessAllAssets: 2.413ms
+		XRBuildSystem.XRAssetImported 0.679ms
+		MonoPostProcessAllAssets: 1.611ms
+			SyncVS.PostprocessSyncProject 0.540ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.100ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.079ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.076ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.067ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.055ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.051ms
+	PostAssetChangesProfiler: 5.847ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.269ms
+	UnloadStreamsBegin: 0.077ms
+	PersistCurrentRevisions: 0.388ms
+	Untracked: 10.482ms
+
+Importing 'GUID: cf915a234f70f6f4f880b287493c81f7 - Path: Assets/Resources/FunadosAudio/voice-ko@0.wav' with importer (AudioImporter)
+Imported 'GUID: cf915a234f70f6f4f880b287493c81f7' -> (Import Result ID: 'ad35d0ac3cafe8805e613d95602aa648') in 0.075 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=736bb2f2933a968edbe26d2433623f17 DependenciesID=f6cdd39a072787de0c431bf8cecabe5d StaticDependenciesID=8d8fac224c92c0dfa4e5b712acb15339 
+Refreshing native plugins compatible for Editor in 4.79 ms, found 5 plugins.
+Asset Pipeline Refresh (id=91b323e5ca97e0e4aaddb67d52279f99): Total: 0.296 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 2f1b19c78a2e02f4cbdb3f36ff40fa79 - Path: Assets/Resources/FunadosAudio/voice-super@0.wav' with importer (AudioImporter)
+Imported 'GUID: 2f1b19c78a2e02f4cbdb3f36ff40fa79' -> (Import Result ID: 'ed1f04519f4d150a7077bd62dd95edf7') in 0.060 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=06a38530cd7fa9aa1309a8d419643bd1 DependenciesID=e7fc6e6c6c3bfde229b394067d45da36 StaticDependenciesID=87ca6ce4e3157ebe5ac1555826055f1e 
+Refreshing native plugins compatible for Editor in 4.43 ms, found 5 plugins.
+Asset Pipeline Refresh (id=b937562bd3a516c46babd7e8e5048606): Total: 0.258 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 94717085a20df2c46a921e1180217a29 - Path: Assets/Resources/FunadosAudio/voice-win@0.wav' with importer (AudioImporter)
+Imported 'GUID: 94717085a20df2c46a921e1180217a29' -> (Import Result ID: '533e123319aa62dd3f4a0e438f88f5a6') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7cd60e3f52335a535b86e1bcab6a8f67 DependenciesID=2f481f2517e63c6b684ed8ff3e64685a StaticDependenciesID=b3dd7be2a333572511e060514d5927dc 
+Refreshing native plugins compatible for Editor in 4.66 ms, found 5 plugins.
+Asset Pipeline Refresh (id=8937b7d675e05c94589b867357bb9fc5): Total: 0.266 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: f8893d4dc247122438583ded53dcd075 - Path: Assets/Resources/FunadosAudio/voice-ko@1.wav' with importer (AudioImporter)
+Imported 'GUID: f8893d4dc247122438583ded53dcd075' -> (Import Result ID: 'f2270c157a51fd279392ecb01ddd5ab5') in 0.058 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5fd269d503e6c185567ab41deb579a28 DependenciesID=65a632cd2c7bb4b942de5e0f5b9b82b3 StaticDependenciesID=e3587e70e5f1d470d1cf181eb0d51505 
+Refreshing native plugins compatible for Editor in 4.78 ms, found 5 plugins.
+Asset Pipeline Refresh (id=373ad79b95c9bff4db1cc22d9a234352): Total: 0.286 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: b0cbf1534bd2ce943b0f4d348da19f67 - Path: Assets/Resources/FunadosAudio/voice-super@1.wav' with importer (AudioImporter)
+Imported 'GUID: b0cbf1534bd2ce943b0f4d348da19f67' -> (Import Result ID: 'af38e95bcae73748ad1b204e8bbeb298') in 0.061 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b0678d952abd96a0af0741538fc06857 DependenciesID=6e162f40851d680168763f0336a9b463 StaticDependenciesID=551331d7e7b9b2c85f412fd2fd9d3b7f 
+Refreshing native plugins compatible for Editor in 3.90 ms, found 5 plugins.
+Asset Pipeline Refresh (id=083f3647d31b30c4ba19fdb52164d82d): Total: 0.272 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 9bda4453bdd14ea41a65d2b94a8a4d9f - Path: Assets/Resources/FunadosAudio/voice-win@1.wav' with importer (AudioImporter)
+Imported 'GUID: 9bda4453bdd14ea41a65d2b94a8a4d9f' -> (Import Result ID: 'cf233b0c4079f9019b33aa01ec0cca06') in 0.053 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4b57c93b65e0e399ec8a5da74054a62e DependenciesID=ab40211c1350942f5a67a24c4393302a StaticDependenciesID=b87ccfdf6f9d1133530d38d90f772d5f 
+Refreshing native plugins compatible for Editor in 3.44 ms, found 5 plugins.
+Asset Pipeline Refresh (id=a34fca583e7abff4bb882313f45cba74): Total: 0.243 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 2e6c9d64372868b419c90593ba7ec6b0 - Path: Assets/Resources/FunadosAudio/voice-ko@2.wav' with importer (AudioImporter)
+Imported 'GUID: 2e6c9d64372868b419c90593ba7ec6b0' -> (Import Result ID: '221caf53d9dd47b7c5ea58f42aaaf955') in 0.059 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=700db19bb507eced7510145b9e0bea2e DependenciesID=b164a4aa138a5b767c473442e3c113ef StaticDependenciesID=ca9ec3f1b24aa1ae325c277340109e85 
+Refreshing native plugins compatible for Editor in 5.77 ms, found 5 plugins.
+Asset Pipeline Refresh (id=e80ba3cf4b2128346a4713e6e6fd7d12): Total: 0.285 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 55bd1a26066895a439c3a94123a41924 - Path: Assets/Resources/FunadosAudio/voice-super@2.wav' with importer (AudioImporter)
+Imported 'GUID: 55bd1a26066895a439c3a94123a41924' -> (Import Result ID: 'ad62f95bc2c0f08a1cba6154edd4b238') in 0.062 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1f63df6e1302707af1b350cd60764cab DependenciesID=629f9be377fd69a200caaee9b2f00dd3 StaticDependenciesID=ab350d3aa7433cccffc61577705946e2 
+Refreshing native plugins compatible for Editor in 5.48 ms, found 5 plugins.
+Asset Pipeline Refresh (id=8b277c53e1729b04f8856e264a2590cf): Total: 0.272 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a1f7cd1654bc1c4419a2ad7ace5b7a15 - Path: Assets/Resources/FunadosAudio/voice-win@2.wav' with importer (AudioImporter)
+Imported 'GUID: a1f7cd1654bc1c4419a2ad7ace5b7a15' -> (Import Result ID: 'e72a4f63080c02fa553f1078c2b4ef93') in 0.062 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f422cf8ab3de41428925a74199541f94 DependenciesID=5bc7f02670057ae598eb867f51aab593 StaticDependenciesID=c35e4bf6dc20eeddda01935562bd14fc 
+Refreshing native plugins compatible for Editor in 5.07 ms, found 5 plugins.
+Asset Pipeline Refresh (id=0eb22a350caed9e48bb4b776a1300072): Total: 0.278 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 9a3bc6612e333dd458a14ad1137f4467 - Path: Assets/Resources/FunadosAudio/voice-ko@3.wav' with importer (AudioImporter)
+Imported 'GUID: 9a3bc6612e333dd458a14ad1137f4467' -> (Import Result ID: '4e0588162120ef8dd9c014eb19d0c626') in 0.066 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1573781c16dbd69f5608a97637f50519 DependenciesID=e38288e2c39922eb98093335967751d6 StaticDependenciesID=6e74ef2ba79bfa0e0c3230f5a622d461 
+Refreshing native plugins compatible for Editor in 4.28 ms, found 5 plugins.
+Asset Pipeline Refresh (id=0ed0f5c2d6e518d44a9260ab1cfcba3c): Total: 0.267 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8650da944ff69454cbae915d1217dbf6 - Path: Assets/Resources/FunadosAudio/voice-super@3.wav' with importer (AudioImporter)
+Imported 'GUID: 8650da944ff69454cbae915d1217dbf6' -> (Import Result ID: 'e8b0aa881642232b3c27e43a62d90e1c') in 0.055 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4114e6e8a9a4c4ab6b7ca9384e8f6460 DependenciesID=13940b280e5ebb787adfccf39c558346 StaticDependenciesID=5d1cbe452f492990b430e672b0d6c604 
+Refreshing native plugins compatible for Editor in 3.58 ms, found 5 plugins.
+Asset Pipeline Refresh (id=6f15b4b5b231475498e168ff4ade7663): Total: 0.251 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 776a1e68c52c9e74da20c368e18096d2 - Path: Assets/Resources/FunadosAudio/voice-win@3.wav' with importer (AudioImporter)
+Imported 'GUID: 776a1e68c52c9e74da20c368e18096d2' -> (Import Result ID: 'd7972a4c93ffcb1cfbfe6ca663ef2890') in 0.063 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5fd2ca561405c4359d2f73ebbbf59741 DependenciesID=94da456cd09d543d5d0e6f0305792b32 StaticDependenciesID=11a9de832b255909a9091ff7b4b92fae 
+Refreshing native plugins compatible for Editor in 5.45 ms, found 5 plugins.
+Asset Pipeline Refresh (id=1cfa600f57e31ef439c02b03af77eadf): Total: 0.275 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8e4ba4c72adcbf140902dfebf03c4cc9 - Path: Assets/Resources/FunadosAudio/voice-ko@4.wav' with importer (AudioImporter)
+Imported 'GUID: 8e4ba4c72adcbf140902dfebf03c4cc9' -> (Import Result ID: '1e9ba03d91e8fbe3fd1447c020ec188d') in 0.058 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5d65c4c3d809c7028ac3f20bd0c156fc DependenciesID=96087350ed512e9f32ef9aba2ee1d4f3 StaticDependenciesID=c2974926e42065b3e00899910c3b2f35 
+Refreshing native plugins compatible for Editor in 3.88 ms, found 5 plugins.
+Asset Pipeline Refresh (id=e2975ec11bc87c046b321722c87c769e): Total: 0.264 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: b0b8fd2216b8f214385153a857311aec - Path: Assets/Resources/FunadosAudio/voice-super@4.wav' with importer (AudioImporter)
+Imported 'GUID: b0b8fd2216b8f214385153a857311aec' -> (Import Result ID: 'eddc6533ce7089cd85e047bca41d41bd') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c798a97ebec61c795aebcb8684623459 DependenciesID=2d88a1ccf6073984929e24cc95d1bdca StaticDependenciesID=c5b9eacaa6e6ed9990827658055cc84c 
+Refreshing native plugins compatible for Editor in 3.96 ms, found 5 plugins.
+Asset Pipeline Refresh (id=c1245a1b5b68b0641bc4795e0c5fc000): Total: 0.261 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: e7a8ae7801f37cb43bb692123e1dd10f - Path: Assets/Resources/FunadosAudio/voice-win@4.wav' with importer (AudioImporter)
+Imported 'GUID: e7a8ae7801f37cb43bb692123e1dd10f' -> (Import Result ID: 'af3c30cf4d2ee9d2bd1def65aa41006e') in 0.063 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=483da705d7ac3c405b4824731ccbb73a DependenciesID=7f48f77e3731e16577f7a5f4ccc703c3 StaticDependenciesID=441775305384d8dd043a3b95f2a98243 
+Refreshing native plugins compatible for Editor in 3.90 ms, found 5 plugins.
+Asset Pipeline Refresh (id=7d2b96faec9112e4ba6c5cb3e9740be8): Total: 0.262 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+PASS: 22 imported clips and 15 pitched combo variants
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+ElevenLabsAudioValidation:Run () (at Assets/CancelBrawlBeta/Editor/ElevenLabsAudioValidation.cs:64)
+
+(Filename: Assets/CancelBrawlBeta/Editor/ElevenLabsAudioValidation.cs Line: 64)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '33cd2ad974a78a4e9ae9fadd7c01c5ea') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=4647dd083cfc32cebcd7526e8846440c DependenciesID=8aca2920e7c1359edc0a879e9f449df6 StaticDependenciesID=44b713ffdb65bd3423f57d5cd41f27e3 
+Refreshing native plugins compatible for Editor in 7.73 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=58e7571b5b5f39e4c80764cd600e955b): Total: 0.764 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=751 ms
+		Asset DB Callback time: managed=2 ms, native=10 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2420, non-scripts=6140
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	ApplyChangesToAssetFolders: 0.173ms
+	Scan: 11.133ms
+	Collect global state as custom dependencies: 0.455ms
+	ProcessAssetsWithTransientArtifactChanges: 0.087ms
+	CategorizeAssets: 6.311ms
+	ImportOutOfDateAssets: 727.592ms (81.577ms without children)
+		ImportManagerImport: 506.754ms (0.569ms without children)
+		ReloadNativeAssets: 0.064ms
+		UnloadImportedAssets: 0.303ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.000ms
+		ImportSchedulerStart: 136.890ms
+	PostProcessAllAssets: 4.543ms
+		XRBuildSystem.XRAssetImported 2.266ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.129ms
+		MonoPostProcessAllAssets: 2.002ms
+			SyncVS.PostprocessSyncProject 0.636ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.098ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.093ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.086ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.077ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.075ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.066ms
+	PostAssetChangesProfiler: 8.068ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.682ms
+	PersistCurrentRevisions: 0.295ms
+	Untracked: 4.349ms
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-SANTIAGO-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-SANTIAGO channel disconnected successfully.
+Shut down.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 000000000000775C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000775C, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3344
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

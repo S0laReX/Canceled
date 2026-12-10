@@ -1,0 +1,149 @@
+[
+  {
+    "kind": "voice-super@0",
+    "generation_id": "bdiIvN9meND6TCifUanX",
+    "model": "eleven_v4",
+    "prompt": "[confident] ¡Mayoría absoluta!",
+    "voice": "A7TuibgLteBabhe9uZ5g"
+  },
+  {
+    "kind": "voice-super@1",
+    "generation_id": "O3Pc9NIyrsrxE0y4CvVS",
+    "model": "eleven_v4",
+    "prompt": "[excited] ¡Viralización masiva!",
+    "voice": "zJtOCbdQjTZt7YZtkRDP"
+  },
+  {
+    "kind": "voice-super@2",
+    "generation_id": "Bs5yqQIjBYLv8N9JfPg4",
+    "model": "eleven_v4",
+    "prompt": "[shouting] ¡Preentreno nuclear!",
+    "voice": "U7gtAPRc1sw2h98tq3fp"
+  },
+  {
+    "kind": "voice-super@3",
+    "generation_id": "Va145fqe2CatdiTLQQdm",
+    "model": "eleven_v4",
+    "prompt": "[confident] ¡Burbuja especulativa!",
+    "voice": "0DRWFZS24qw1EtEs7073"
+  },
+  {
+    "kind": "voice-super@4",
+    "generation_id": "kuRd3Ey9H7s5sp2RdLnn",
+    "model": "eleven_v4",
+    "prompt": "[excited] ¡La señal definitiva!",
+    "voice": "w1rsvPqUG3rlqfR8qlTU"
+  },
+  {
+    "kind": "hit-light",
+    "generation_id": "h74jI1dgsBUXhtWJRsZF",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single very short cartoon fighting game light punch impact, snappy dry slap and compact thump, immediate attack, 0.15 seconds tail, isolated studio sound, no voice no music no ambience."
+  },
+  {
+    "kind": "hit-heavy",
+    "generation_id": "SFWuvSq6kf0PK17DAl6W",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single short powerful cartoon fighting game heavy punch. Deep bass body, crunchy sharp impact, immediate onset and 0.25 second decay. Dry isolated one-shot. No voice no music no ambience."
+  },
+  {
+    "kind": "dodge",
+    "generation_id": "CpZmJZ2WokzHj1wjAqMd",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single quick airy cartoon fighting game dodge whoosh. Fast clean stereo air swipe, 0.2 seconds, immediate onset, dry isolated one shot, no impact no voice no music."
+  },
+  {
+    "kind": "hit-spike",
+    "generation_id": "fBrSGRQu9P1shbEvwHoV",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short cartoon downward smash impact, low punchy slam with descending whistle, immediate attack and 0.3 second tail, dry isolated fighting game one-shot, no speech no music."
+  },
+  {
+    "kind": "launch",
+    "generation_id": "QPhZf1gQ2jhbqRR2rNlQ",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short upward launch whoosh for an arcade fighting game aerial combo, rising airy swoosh and compact bass pop, immediate onset, 0.3 second tail, isolated no music no speech."
+  },
+  {
+    "kind": "recovery",
+    "generation_id": "eaGgODa6jgK6yr7E4qz0",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short bright magical aerial recovery boost, rising chime with airy shimmer, immediate onset and 0.35 second decay, isolated cartoon game sound, no speech no music."
+  },
+  {
+    "kind": "ko",
+    "generation_id": "2RX63RWVO22p5PCJt0NW",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One explosive cartoon arcade knockout sound, deep punchy boom followed by rapidly falling whistle and short sparkle, immediate onset and 0.75 second tail, dry isolated no speech no music."
+  },
+  {
+    "kind": "voice-ko@0",
+    "generation_id": "PCOADApq4eKMO7UHdR4l",
+    "model": "eleven_v4",
+    "prompt": "[frustrated] ¡Esto no estaba en el programa!",
+    "voice": "A7TuibgLteBabhe9uZ5g"
+  },
+  {
+    "kind": "voice-ko@1",
+    "generation_id": "VyLsTmAnfsVu6hb6iBxx",
+    "model": "eleven_v4",
+    "prompt": "[frustrated] ¡Me dejaron en visto!",
+    "voice": "zJtOCbdQjTZt7YZtkRDP"
+  },
+  {
+    "kind": "voice-ko@2",
+    "generation_id": "FBLhcy5dL13VC3sf5kWg",
+    "model": "eleven_v4",
+    "prompt": "[frustrated] ¡Eso no cuenta como repetición!",
+    "voice": "U7gtAPRc1sw2h98tq3fp"
+  },
+  {
+    "kind": "voice-ko@3",
+    "generation_id": "hlWMcFAtELKkWHae8rQE",
+    "model": "eleven_v4",
+    "prompt": "[panicked] ¡Vendo, vendo, vendo!",
+    "voice": "0DRWFZS24qw1EtEs7073"
+  },
+  {
+    "kind": "voice-ko@4",
+    "generation_id": "KMY7uPncVAxMe8LORP3f",
+    "model": "eleven_v4",
+    "prompt": "[frustrated] ¡Me cortaron la señal!",
+    "voice": "w1rsvPqUG3rlqfR8qlTU"
+  },
+  {
+    "kind": "voice-win@0",
+    "generation_id": "ijFkHCiJyDr6X5QQ6ARW",
+    "model": "eleven_v4",
+    "prompt": "[confident] Lo prometido es deuda.",
+    "voice": "A7TuibgLteBabhe9uZ5g"
+  },
+  {
+    "kind": "voice-win@1",
+    "generation_id": "hwIoXp05AHYoffVYpQ6J",
+    "model": "eleven_v4",
+    "prompt": "[excited] Esto va directo a mis historias.",
+    "voice": "zJtOCbdQjTZt7YZtkRDP"
+  },
+  {
+    "kind": "voice-win@2",
+    "generation_id": "67gAFehzOrqkerVqCKzx",
+    "model": "eleven_v4",
+    "prompt": "[confident] Sin dolor no hay podio.",
+    "voice": "U7gtAPRc1sw2h98tq3fp"
+  },
+  {
+    "kind": "voice-win@3",
+    "generation_id": "asuJobChLMusmHTRGFso",
+    "model": "eleven_v4",
+    "prompt": "[confident] Compren mientras está barato.",
+    "voice": "0DRWFZS24qw1EtEs7073"
+  },
+  {
+    "kind": "voice-win@4",
+    "generation_id": "jwxKcBOGkmdfCIPULqPY",
+    "model": "eleven_v4",
+    "prompt": "[knowing] Yo ya lo sabía.",
+    "voice": "w1rsvPqUG3rlqfR8qlTU"
+  }
+]

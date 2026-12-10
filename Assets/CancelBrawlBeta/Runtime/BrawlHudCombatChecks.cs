@@ -32,6 +32,7 @@ namespace CancelBrawl.Beta
                 CheckHeat(check, report);
                 yield return Menu(match, check, output);
                 yield return Combat(match, check, output, report);
+                yield return ArcadePresentation(match, check, output);
             }
             finally
             {
@@ -173,6 +174,33 @@ namespace CancelBrawl.Beta
             match.SetAccessibility(true, true); yield return null; yield return null;
             yield return Capture(output, "hud-combat-contraste-daltonismo.png");
             match.SetAccessibility(false, false);
+        }
+
+        private static IEnumerator ArcadePresentation(BrawlMatch match, Action<bool, string> check, string output)
+        {
+            if (!match.IsProduction) yield break;
+            bool fonts = true;
+            foreach (string path in new[] { "FunadosUI/Fonts/Bangers-Regular", "FunadosUI/Fonts/BarlowCondensed-BlackItalic" })
+            {
+                Font font = Resources.Load<Font>(path);
+                fonts &= font != null;
+                if (font == null) continue;
+                font.RequestCharactersInTexture("¡LUCHA! ÁÉÍÓÚÑ 124%", 32, FontStyle.Normal);
+                foreach (char c in "¡ÁÉÍÓÚÑ124%") fonts &= font.HasCharacter(c);
+            }
+            check(fonts, "Fuentes arcade incluidas en la build con porcentajes, signos y caracteres españoles");
+            match.FinishByTime(); yield return null; yield return null; yield return null;
+            var ids = new HashSet<string>(match.Hud.FocusableIds);
+            check(match.Phase == MatchPhase.Results && ids.Contains("rematch") && ids.Contains("results-menu"),
+                "Resultados con cinco participantes: revancha y cambio de selección conservan navegación");
+            yield return Capture(output, "arcade-results-five.png");
+            match.ReturnToMenu(); match.OpponentCount = 1; match.StartMatch();
+            yield return null; yield return null;
+            match.Fighters[1].SetPracticeDamage(124);
+            yield return new WaitForSecondsRealtime(.4f);
+            check(match.Hud.PortraitsDrawn >= 2 && BrawlHudLayout.CardWidth(2) > BrawlHudLayout.CardWidth(5),
+                "Duelo: dos retratos y tarjetas ampliadas, sin perder el diseño compacto de cinco jugadores");
+            yield return Capture(output, "arcade-duel.png");
         }
 
         private static IEnumerator Capture(string output, string name)

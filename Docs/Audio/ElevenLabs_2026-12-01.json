@@ -1,0 +1,186 @@
+[
+  {
+    "kind": "voice-super@0",
+    "generation_id": "bdiIvN9meND6TCifUanX",
+    "model": "eleven_v4",
+    "voice_id": "A7TuibgLteBabhe9uZ5g",
+    "voice_name": "voz de marco",
+    "prompt": "[confident] ¡Mayoría absoluta!",
+    "source_duration_seconds": 1.84
+  },
+  {
+    "kind": "voice-super@1",
+    "generation_id": "O3Pc9NIyrsrxE0y4CvVS",
+    "model": "eleven_v4",
+    "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+    "voice_name": "NATALIA - DOBLAJE VERSÁTIL",
+    "prompt": "[excited] ¡Viralización masiva!",
+    "source_duration_seconds": 2.08
+  },
+  {
+    "kind": "voice-super@2",
+    "generation_id": "Bs5yqQIjBYLv8N9JfPg4",
+    "model": "eleven_v4",
+    "voice_id": "U7gtAPRc1sw2h98tq3fp",
+    "voice_name": "JosePlan",
+    "prompt": "[shouting] ¡Preentreno nuclear!",
+    "source_duration_seconds": 1.92
+  },
+  {
+    "kind": "voice-super@3",
+    "generation_id": "Va145fqe2CatdiTLQQdm",
+    "model": "eleven_v4",
+    "voice_id": "0DRWFZS24qw1EtEs7073",
+    "voice_name": "JUAN PABLO",
+    "prompt": "[confident] ¡Burbuja especulativa!",
+    "source_duration_seconds": 1.92
+  },
+  {
+    "kind": "voice-super@4",
+    "generation_id": "kuRd3Ey9H7s5sp2RdLnn",
+    "model": "eleven_v4",
+    "voice_id": "w1rsvPqUG3rlqfR8qlTU",
+    "voice_name": "Lalo - Husky Grandpa Character",
+    "prompt": "[excited] ¡La señal definitiva!",
+    "source_duration_seconds": 1.84
+  },
+  {
+    "kind": "hit-light",
+    "generation_id": "h74jI1dgsBUXhtWJRsZF",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single very short cartoon fighting game light punch impact, snappy dry slap and compact thump, immediate attack, 0.15 seconds tail, isolated studio sound, no voice no music no ambience.",
+    "source_duration_seconds": 2
+  },
+  {
+    "kind": "hit-heavy",
+    "generation_id": "SFWuvSq6kf0PK17DAl6W",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single short powerful cartoon fighting game heavy punch. Deep bass body, crunchy sharp impact, immediate onset and 0.25 second decay. Dry isolated one-shot. No voice no music no ambience.",
+    "source_duration_seconds": 1
+  },
+  {
+    "kind": "dodge",
+    "generation_id": "CpZmJZ2WokzHj1wjAqMd",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "Single quick airy cartoon fighting game dodge whoosh. Fast clean stereo air swipe, 0.2 seconds, immediate onset, dry isolated one shot, no impact no voice no music.",
+    "source_duration_seconds": 1
+  },
+  {
+    "kind": "hit-spike",
+    "generation_id": "fBrSGRQu9P1shbEvwHoV",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short cartoon downward smash impact, low punchy slam with descending whistle, immediate attack and 0.3 second tail, dry isolated fighting game one-shot, no speech no music.",
+    "source_duration_seconds": 0.48
+  },
+  {
+    "kind": "launch",
+    "generation_id": "QPhZf1gQ2jhbqRR2rNlQ",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short upward launch whoosh for an arcade fighting game aerial combo, rising airy swoosh and compact bass pop, immediate onset, 0.3 second tail, isolated no music no speech.",
+    "source_duration_seconds": 1
+  },
+  {
+    "kind": "recovery",
+    "generation_id": "eaGgODa6jgK6yr7E4qz0",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One short bright magical aerial recovery boost, rising chime with airy shimmer, immediate onset and 0.35 second decay, isolated cartoon game sound, no speech no music.",
+    "source_duration_seconds": 0.48
+  },
+  {
+    "kind": "ko",
+    "generation_id": "2RX63RWVO22p5PCJt0NW",
+    "model": "eleven_text_to_sound_v2",
+    "prompt": "One explosive cartoon arcade knockout sound, deep punchy boom followed by rapidly falling whistle and short sparkle, immediate onset and 0.75 second tail, dry isolated no speech no music.",
+    "source_duration_seconds": 1
+  },
+  {
+    "kind": "voice-ko@0",
+    "generation_id": "PCOADApq4eKMO7UHdR4l",
+    "model": "eleven_v4",
+    "voice_id": "A7TuibgLteBabhe9uZ5g",
+    "voice_name": "voz de marco",
+    "prompt": "[frustrated] ¡Esto no estaba en el programa!",
+    "source_duration_seconds": 2.16
+  },
+  {
+    "kind": "voice-ko@1",
+    "generation_id": "VyLsTmAnfsVu6hb6iBxx",
+    "model": "eleven_v4",
+    "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+    "voice_name": "NATALIA - DOBLAJE VERSÁTIL",
+    "prompt": "[frustrated] ¡Me dejaron en visto!",
+    "source_duration_seconds": 1.84
+  },
+  {
+    "kind": "voice-ko@2",
+    "generation_id": "FBLhcy5dL13VC3sf5kWg",
+    "model": "eleven_v4",
+    "voice_id": "U7gtAPRc1sw2h98tq3fp",
+    "voice_name": "JosePlan",
+    "prompt": "[frustrated] ¡Eso no cuenta como repetición!",
+    "source_duration_seconds": 2.32
+  },
+  {
+    "kind": "voice-ko@3",
+    "generation_id": "hlWMcFAtELKkWHae8rQE",
+    "model": "eleven_v4",
+    "voice_id": "0DRWFZS24qw1EtEs7073",
+    "voice_name": "JUAN PABLO",
+    "prompt": "[panicked] ¡Vendo, vendo, vendo!",
+    "source_duration_seconds": 2.24
+  },
+  {
+    "kind": "voice-ko@4",
+    "generation_id": "KMY7uPncVAxMe8LORP3f",
+    "model": "eleven_v4",
+    "voice_id": "w1rsvPqUG3rlqfR8qlTU",
+    "voice_name": "Lalo - Husky Grandpa Character",
+    "prompt": "[frustrated] ¡Me cortaron la señal!",
+    "source_duration_seconds": 1.76
+  },
+  {
+    "kind": "voice-win@0",
+    "generation_id": "ijFkHCiJyDr6X5QQ6ARW",
+    "model": "eleven_v4",
+    "voice_id": "A7TuibgLteBabhe9uZ5g",
+    "voice_name": "voz de marco",
+    "prompt": "[confident] Lo prometido es deuda.",
+    "source_duration_seconds": 2
+  },
+  {
+    "kind": "voice-win@1",
+    "generation_id": "hwIoXp05AHYoffVYpQ6J",
+    "model": "eleven_v4",
+    "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+    "voice_name": "NATALIA - DOBLAJE VERSÁTIL",
+    "prompt": "[excited] Esto va directo a mis historias.",
+    "source_duration_seconds": 2.08
+  },
+  {
+    "kind": "voice-win@2",
+    "generation_id": "67gAFehzOrqkerVqCKzx",
+    "model": "eleven_v4",
+    "voice_id": "U7gtAPRc1sw2h98tq3fp",
+    "voice_name": "JosePlan",
+    "prompt": "[confident] Sin dolor no hay podio.",
+    "source_duration_seconds": 2.08
+  },
+  {
+    "kind": "voice-win@3",
+    "generation_id": "asuJobChLMusmHTRGFso",
+    "model": "eleven_v4",
+    "voice_id": "0DRWFZS24qw1EtEs7073",
+    "voice_name": "JUAN PABLO",
+    "prompt": "[confident] Compren mientras está barato.",
+    "source_duration_seconds": 1.92
+  },
+  {
+    "kind": "voice-win@4",
+    "generation_id": "jwxKcBOGkmdfCIPULqPY",
+    "model": "eleven_v4",
+    "voice_id": "w1rsvPqUG3rlqfR8qlTU",
+    "voice_name": "Lalo - Husky Grandpa Character",
+    "prompt": "[knowing] Yo ya lo sabía.",
+    "source_duration_seconds": 1.76
+  }
+]

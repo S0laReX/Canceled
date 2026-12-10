@@ -1,0 +1,10 @@
+0 Sala de espera OK 38.41s RMS=0.170 seam=0.00000
+1 Neón de madrugada OK 32.54s RMS=0.170 seam=0.00000
+2 Rebajas del ego OK 36.92s RMS=0.170 seam=0.00000
+3 Debate en llamas OK 25.60s RMS=0.170 seam=0.00000
+4 Bloque génesis OK 30.48s RMS=0.170 seam=0.00000
+5 Liquidación total OK 34.28s RMS=0.170 seam=0.00000
+6 Mercado alcista OK 28.24s RMS=0.170 seam=0.00000
+7 Reloj detenido OK 41.74s RMS=0.170 seam=0.00000
+8 Ventanilla única OK 44.65s RMS=0.170 seam=0.00000
+PASS: nine imported music loops, runtime lookup, menu and eight arena mappings

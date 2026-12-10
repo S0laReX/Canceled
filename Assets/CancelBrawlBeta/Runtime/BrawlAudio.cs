@@ -11,7 +11,7 @@ namespace CancelBrawl.Beta
     /// Code mixer: one <see cref="AudioSource"/> per bus (Music, SFX, Voices, UI) under the match root. The volume a
     /// source plays at is <c>gain × Master × bus</c>; a bus at 0 (or Master at 0) is silent. Every sound goes through
     /// <see cref="Play"/>, which picks its bus from its name (<see cref="Route"/>). Presentation only: it never decides
-    /// combat results. The generated clips are placeholders, meant to be replaced by final audio.
+    /// combat results. Offline ElevenLabs clips override procedural placeholders when available.
     /// </summary>
     public static class BrawlAudio
     {
@@ -72,22 +72,28 @@ namespace CancelBrawl.Beta
                 sources[bus] = source; plays[bus] = 0;
             }
             var music = sources[(int)BrawlAudioBus.Music];
-            // Menu track now; the arena tracks and the character lines render on worker threads while the menu is up,
-            // and become clips one per frame (Poll). Changing arena only swaps the clip: nothing is synthesised in play.
+            // Load the offline soundtrack at startup; only missing music/voices render on worker threads.
+            // Poll finishes procedural fallbacks. Changing arena only swaps the cached clip.
             var clock = System.Diagnostics.Stopwatch.StartNew();
             musicClips = new AudioClip[BrawlMusic.TrackCount];
-            musicClips[BrawlMusic.MenuTrack] = BrawlMusic.Build(BrawlMusic.MenuTrack);
+            musicClips[BrawlMusic.MenuTrack] = BrawlMusic.BuildRecorded(BrawlMusic.MenuTrack) ?? BrawlMusic.Build(BrawlMusic.MenuTrack);
             MusicBuildMilliseconds = (float)clock.Elapsed.TotalMilliseconds;
             backgroundClock = System.Diagnostics.Stopwatch.StartNew(); BackgroundMilliseconds = 0;
             pendingMusic = new Task<float[]>[BrawlMusic.TrackCount];
             for (int track = 0; track < musicClips.Length; track++)
-                if (track != BrawlMusic.MenuTrack) { int t = track; pendingMusic[track] = Task.Run(() => BrawlMusic.Render(t)); }
+                if (track != BrawlMusic.MenuTrack)
+                {
+                    musicClips[track] = BrawlMusic.BuildRecorded(track);
+                    if (!musicClips[track]) { int t = track; pendingMusic[track] = Task.Run(() => BrawlMusic.Render(t)); }
+                }
             pendingVoices.Clear();
             for (int character = 0; character < BrawlVoices.CharacterCount; character++)
                 for (int line = 0; line < BrawlVoices.LineCount; line++)
                 {
                     string kind = BrawlVoices.Kind((VoiceLine)line, character);
-                    pendingVoices[kind] = Task.Run(() => BrawlVoices.RenderKind(kind));
+                    AudioClip recorded = BuildRecorded(kind);
+                    if (recorded) clips[kind] = recorded;
+                    else pendingVoices[kind] = Task.Run(() => BrawlVoices.RenderKind(kind));
                 }
             CurrentMusicTrack = BrawlMusic.MenuTrack; music.clip = musicClips[CurrentMusicTrack]; music.loop = true;
             voicePriority = 0; LastKind = "";
@@ -294,9 +300,45 @@ namespace CancelBrawl.Beta
         private static AudioClip Clip(string kind)
         {
             if (clips.TryGetValue(kind, out AudioClip clip) && clip) return clip;
+            clip = BuildRecorded(kind);
+            if (clip) { clips[kind] = clip; return clip; }
             if (pendingVoices.ContainsKey(kind)) { FinishVoice(kind); if (clips.TryGetValue(kind, out clip) && clip) return clip; }
             clip = kind.StartsWith("voice-") ? (kind.IndexOf('@') > 0 ? BrawlVoices.Build(kind) : null) ?? BuildVoice(kind) : kind.StartsWith("ui-") ? BuildUi(kind) : BuildLayered(kind) ?? BuildEffect(kind);
             clips[kind] = clip; return clip;
+        }
+
+        /// <summary>Offline ElevenLabs assets; copies are owned by this cache, never the imported resource.</summary>
+        private static AudioClip BuildRecorded(string kind)
+        {
+            // Each character's own pitch (Pitched, "~NNN") resamples the same recording.
+            string name = StripPitch(kind == "hit" ? "hit-light" : kind, out float own);
+            int step = 0, hash = name.IndexOf('#');
+            if (hash > 0)
+            {
+                if (!int.TryParse(name.Substring(hash + 1), out step)) return null;
+                name = name.Substring(0, hash);
+            }
+            AudioClip original = Resources.Load<AudioClip>("FunadosAudio/" + name);
+            if (!original) return null;
+            if (step <= 0 && Mathf.Approximately(own, 1))
+            {
+                AudioClip copy = Object.Instantiate(original); copy.name = kind; return copy;
+            }
+            // Pitch the sample itself so simultaneous combo hits do not alter the shared SFX source.
+            float pitch = (step > 0 ? ComboPitch(step) : 1) * own;
+            var input = new float[original.samples * original.channels];
+            if (!original.GetData(input, 0)) return null;
+            int frames = Mathf.Max(1, Mathf.FloorToInt(original.samples / pitch));
+            var output = new float[frames * original.channels];
+            for (int frame = 0; frame < frames; frame++)
+            {
+                float position = frame * pitch;
+                int left = Mathf.Min((int)position, original.samples - 1), right = Mathf.Min(left + 1, original.samples - 1);
+                for (int channel = 0; channel < original.channels; channel++)
+                    output[frame * original.channels + channel] = Mathf.Lerp(input[left * original.channels + channel], input[right * original.channels + channel], position - left);
+            }
+            var clip = AudioClip.Create(kind, frames, original.channels, original.frequency, false);
+            clip.SetData(output, 0); return clip;
         }
 
         /// <summary>Layered effects from <see cref="BrawlSfxSynth"/>; <c>hit</c> is the light hit. Null for the older beeps.</summary>

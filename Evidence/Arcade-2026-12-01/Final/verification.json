@@ -1,0 +1,16 @@
+[
+  {
+    "suite": "Hud",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 18,
+    "failures": []
+  },
+  {
+    "suite": "Controls",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 157,
+    "failures": []
+  }
+]

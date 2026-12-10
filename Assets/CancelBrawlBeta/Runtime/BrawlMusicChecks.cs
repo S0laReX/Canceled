@@ -73,7 +73,8 @@ namespace CancelBrawl.Beta
                 built &= clip != null && clip.frequency == BrawlMusic.Rate && clip.channels == 1;
                 if (clip == null) continue;
                 var data = new float[clip.samples]; clip.GetData(data, 0); datas.Add(data);
-                exact &= clip.samples == BrawlMusic.LoopSamples(t);
+                bool recorded = Resources.Load<AudioClip>("FunadosAudio/music-" + t);
+                exact &= clip.samples == BrawlMusic.LoopSamples(t) * (recorded ? 2 : 1);
                 BrawlSfxSynth.Features(data, out float seconds, out float rms, out float brightness, out _);
                 float peak = 0, steps = 0; foreach (float v in data) peak = Mathf.Max(peak, Mathf.Abs(v));
                 for (int i = 1; i < data.Length; i++) steps += Mathf.Abs(data[i] - data[i - 1]);
@@ -93,7 +94,7 @@ namespace CancelBrawl.Beta
                 $"Una pista para el menú y una por arena ({datas.Count}); las de arena y las frases se crean en segundo plano con el menú abierto ({report.backgroundMs:0} ms)");
             check(report.musicBuildMs + report.prewarmMs < MaxStartupMilliseconds,
                 $"Arrancar solo espera a la pista del menú y a los efectos: {report.musicBuildMs:0} + {report.prewarmMs:0} ms (< {MaxStartupMilliseconds:0} ms)");
-            check(exact, "Cada pista dura exactamente 8 compases: el bucle no se desplaza respecto al pulso");
+            check(exact, "Longitud prevista: 16 compases al tempo solicitado para ElevenLabs; 8 para el respaldo sintetizado");
             check(seamless, "El bucle no tiene costura: el salto entre el final y el principio es como un paso normal de la onda");
             check(level, $"Todas las pistas suenan igual de fuerte (RMS {BrawlMusic.TargetRms:0.00} ±12 %) y sin recortar (pico ≤ {BrawlMusic.MaxPeak})");
             float maxCorrelation = 0;

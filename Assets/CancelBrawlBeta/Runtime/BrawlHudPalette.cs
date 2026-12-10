@@ -33,9 +33,9 @@ namespace CancelBrawl.Beta
 
         public static BrawlHudPalette For(bool highContrast, bool colorBlind) => new BrawlHudPalette(highContrast, colorBlind);
 
-        /// <summary>Player colours P1–P5 (the historical neon set).</summary>
+        /// <summary>Player colours P1–P5; the same red/blue arcade slots identify fighters in the world and in the HUD.</summary>
         public static readonly Color[] PlayerColors =
-            { new Color(.18f, .95f, 1), new Color(1, .3f, .6f), new Color(1, .77f, .2f), new Color(.5f, 1, .42f), new Color(.66f, .5f, 1) };
+            { new Color(.98f, .25f, .28f), new Color(.25f, .65f, 1), new Color(1, .77f, .2f), new Color(.5f, 1, .42f), new Color(.66f, .5f, 1) };
         /// <summary>
         /// Colour-blind set: teal, coral, mint white, violet, amber. Chosen by search so that every pair stays ≥ 40 ΔE
         /// with normal vision and under the three simulated deficiencies, and each one keeps ≥ 5:1 on the HUD ink.

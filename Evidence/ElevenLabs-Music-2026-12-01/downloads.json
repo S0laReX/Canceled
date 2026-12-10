@@ -1,0 +1,110 @@
+[
+  {
+    "track": 0,
+    "name": "Sala de espera",
+    "arena": "Menú",
+    "bpm": 100,
+    "style": "Playful relaxed electro lounge, warm electric piano, bouncy rounded bass, soft syncopated drums, memorable four-note arcade motif, welcoming character-select atmosphere.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Playful relaxed electro lounge, warm electric piano, bouncy rounded bass, soft syncopated drums, memorable four-note arcade motif, welcoming character-select atmosphere. 100 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 40,
+    "node_id": "2CrIQ3g0JqvCGrzRWIcI",
+    "generation_id": "I45np4EYJn5qjkKmkBPY",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 1,
+    "name": "Neón de madrugada",
+    "arena": "Azotea Influencer",
+    "bpm": 118,
+    "style": "Energetic nighttime synthwave, pulsing analog bass, crisp electronic drums, neon arpeggios, confident arcade fighting groove.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Energetic nighttime synthwave, pulsing analog bass, crisp electronic drums, neon arpeggios, confident arcade fighting groove. 118 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 34,
+    "node_id": "Su2LnzI1tnSfiagBTP4z",
+    "generation_id": "SW5RbiGCwzFyJ3yi16Ex",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 2,
+    "name": "Rebajas del ego",
+    "arena": "Torre Corporativa",
+    "bpm": 104,
+    "style": "Sly corporate funk, tight slap bass, muted rhythmic guitar, clipped brass synth stabs, polished syncopated drums, humorous luxurious swagger.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Sly corporate funk, tight slap bass, muted rhythmic guitar, clipped brass synth stabs, polished syncopated drums, humorous luxurious swagger. 104 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 38,
+    "node_id": "1HAnFBvP6dfIhyqDD8tg",
+    "generation_id": "2uf0q7zID7ndtfjcEbfH",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 3,
+    "name": "Debate en llamas",
+    "arena": "Estudio de Debate",
+    "bpm": 150,
+    "style": "Fast playful instrumental punk rock, crunchy rhythm guitar, driving live drums, punchy bass, short catchy melodic synth hook, frantic televised debate energy.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Fast playful instrumental punk rock, crunchy rhythm guitar, driving live drums, punchy bass, short catchy melodic synth hook, frantic televised debate energy. 150 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 27,
+    "node_id": "UBfEYJP6950EPQjHSioF",
+    "generation_id": "X38JnDzFPyln1wpBHMQI",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 4,
+    "name": "Bloque génesis",
+    "arena": "Plaza Colonial",
+    "bpm": 126,
+    "style": "Latin electro techno fusion, dry hand percussion, dark plucked strings, bouncing sequenced bass, restrained bright synth motif, festive colonial plaza arcade battle.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Latin electro techno fusion, dry hand percussion, dark plucked strings, bouncing sequenced bass, restrained bright synth motif, festive colonial plaza arcade battle. 126 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 32,
+    "node_id": "kIW36waUtwG0BcPnUOim",
+    "generation_id": "k51Utn4GG3k6TWpIIAEB",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 5,
+    "name": "Liquidación total",
+    "arena": "Mall del Ego",
+    "bpm": 112,
+    "style": "Colorful disco house, elastic funk bass, four-on-the-floor drums, glossy strings, witty shopping-mall synth hooks, playful arcade combat.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Colorful disco house, elastic funk bass, four-on-the-floor drums, glossy strings, witty shopping-mall synth hooks, playful arcade combat. 112 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 36,
+    "node_id": "Th4FIFUp3gkgSxZCREAT",
+    "generation_id": "M2k0ayOsasUvZt5CU5Jz",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 6,
+    "name": "Mercado alcista",
+    "arena": "Cumbre de la Liquidez",
+    "bpm": 136,
+    "style": "Propulsive melodic trance, rolling bass, tight electronic drums, shimmering arpeggios, dramatic rising market energy, restrained lead that leaves room for combat.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Propulsive melodic trance, rolling bass, tight electronic drums, shimmering arpeggios, dramatic rising market energy, restrained lead that leaves room for combat. 136 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 30,
+    "node_id": "jO5l6pf1sjd2qyR9xCSN",
+    "generation_id": "hUJDMgQQTtrGFuJ37X6o",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 7,
+    "name": "Reloj detenido",
+    "arena": "Palacio del Privilegio",
+    "bpm": 92,
+    "style": "Quirky baroque electro, harpsichord motifs, pizzicato chamber strings, rounded synth bass, measured modern drums, pompous aristocratic comedy with battle momentum.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Quirky baroque electro, harpsichord motifs, pizzicato chamber strings, rounded synth bass, measured modern drums, pompous aristocratic comedy with battle momentum. 92 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 43,
+    "node_id": "jZ28zWPDJ8aIKJer0aDn",
+    "generation_id": "h4uYxnek93SP0AUk2Gm6",
+    "model": "eleven_music_v2"
+  },
+  {
+    "track": 8,
+    "name": "Ventanilla única",
+    "arena": "Centro de Cumplimiento",
+    "bpm": 86,
+    "style": "Dry whimsical office jazz lounge, muted vibraphone, electric piano, brushed breakbeat, warm bass, bureaucratic deadpan comedy with a steady head-nodding groove.",
+    "prompt": "Original instrumental background music for FUNADOS, a humorous arcade platform fighting game. Dry whimsical office jazz lounge, muted vibraphone, electric piano, brushed breakbeat, warm bass, bureaucratic deadpan comedy with a steady head-nodding groove. 86 BPM, 4/4, sixteen-bar repeating structure. Start directly on the groove, consistent energy and instrumentation, no intro, no outro, no final cadence, suitable for looping. No vocals, no lyrics, no speech, no crowd, no sound effects. Clear midrange space for character dialogue and impacts.",
+    "seconds": 46,
+    "node_id": "hDj6b2eQ0HpAYFKHw1bW",
+    "generation_id": "SV0XLkevYsDAMnhviTBm",
+    "model": "eleven_music_v2"
+  }
+]

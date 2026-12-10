@@ -1,0 +1,53 @@
+Mono path[0] = 'D:/Funados/Builds/Funados/Arcade-2026-12-01/Windows/FUNADOS_Data/Managed'
+Mono config path = 'D:/Funados/Builds/Funados/Arcade-2026-12-01/Windows/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.5.7f1 (017862109af0)
+[Subsystems] Discovering subsystems at path D:/Funados/Builds/Funados/Arcade-2026-12-01/Windows/FUNADOS_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28e1)
+    Vendor:   NVIDIA
+    VRAM:     5920 MB
+    Driver:   32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.507 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 6.144600 ms
+FUNADOS_OPTIONS cargadas estado=Loaded ruta=C:/Users/SANTIAGO/AppData/LocalLow/Cancel Brawl/FUNADOS\funados-options.json
+SIDE_CHECK_PASS Producción usa reglas laterales 2.5D
+SIDE_CHECK_PASS Retrato de cada aspecto (11: 5 personajes) generado desde su modelo; la figura ocupa ≥ 12 % del cuadro
+SIDE_CHECK_PASS Los retratos de los cinco personajes son distintos entre sí (diferencia media por píxel ≥ 0.02; mínima 0.076)
+SIDE_CHECK_PASS Los retratos se generan una sola vez y se reutilizan
+SIDE_CHECK_PASS El porcentaje se calienta al subir (blanco → amarillo → naranja → rojo; ΔE 0–150 % = 72)
+SIDE_CHECK_PASS El porcentaje se lee sobre la tarjeta a cualquier daño (≥ 4.5:1; ≥ 7:1 con alto contraste), en las cuatro paletas y simulando daltonismo
+SIDE_CHECK_FAIL Selección: retrato en las cinco tarjetas de personaje y en los rivales (0 dibujados)
+SIDE_CHECK_FAIL Letras del HUD (0 tamaños) y sonidos (50) preparados antes de jugar: el primer KO no genera nada
+SIDE_CHECK_FAIL Tarjetas de combate: retrato de los 5 luchadores y una forma por vida (0 de 15)
+SIDE_CHECK_PASS Cada puesto P1–P5 tiene su forma (círculo, cuadrado, triángulo, rombo, estrella) además del color
+SIDE_CHECK_FAIL Todo se lee a 720p: texto más pequeño 0.0 px con cinco luchadores
+SIDE_CHECK_PASS El porcentaje crece al recibir daño (×1.22) y vuelve a su tamaño en 0.28 s
+SIDE_CHECK_PASS Con efectos reducidos el porcentaje no se anima
+SIDE_CHECK_FAIL El contador de combo aparece junto al atacante (P3, 3 golpes), no solo para P1
+SIDE_CHECK_FAIL Un luchador fuera de cámara muestra en el borde su número y su forma
+SIDE_CHECK_PASS Fuentes arcade incluidas en la build con porcentajes, signos y caracteres españoles
+SIDE_CHECK_FAIL Resultados con cinco participantes: revancha y cambio de selección conservan navegación
+SIDE_CHECK_FAIL Duelo: dos retratos y tarjetas ampliadas, sin perder el diseño compacto de cinco jugadores
+SIDE_RESULT False checks=10 failures=8
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

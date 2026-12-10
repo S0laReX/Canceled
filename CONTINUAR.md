@@ -1,5 +1,19 @@
 # Continuación de FUNADOS
 
+## Música ElevenLabs — 01/12/2026
+
+- Banda sonora instrumental generada con MCP: menú y ocho arenas, nueve archivos `Assets/Resources/FunadosAudio/music-0.wav` a `music-8.wav`.
+- `BrawlAudio` usa los archivos locales al iniciar; `BrawlMusic` conserva la síntesis como respaldo. Se mantienen asignaciones y volúmenes existentes.
+- Procedencia: `Docs/Audio/ElevenLabs_Music_2026-12-01.md` y JSON adjunto. Preparación reproducible: `Tools/prepare_elevenlabs_music.py`.
+- Verificación específica: `ElevenLabsAudioValidation.RunMusic`; evidencia en `Evidence/ElevenLabs-Music-2026-12-01`. Escucha de mezcla en partida pendiente; ejecutables existentes sin regenerar.
+
+## Audio ElevenLabs — 01/12/2026
+
+- Se añadieron 15 frases habladas en español (KO, súper y victoria para los cinco kits) y siete efectos de combate mediante el MCP de ElevenLabs.
+- Archivos locales: `Assets/Resources/FunadosAudio`. `BrawlAudio` los usa antes de la síntesis de respaldo, con subtítulos, prioridad de voces y tono de combos existentes.
+- Procedencia y preparación: `Docs/Audio/ElevenLabs_2026-12-01.md` y su inventario JSON. Créditos actualizados.
+- Verificación específica: `ElevenLabsAudioValidation.Run`; evidencia en `Evidence/ElevenLabs-2026-12-01`. La escucha de mezcla en partida sigue pendiente. Los ejecutables existentes no se regeneraron.
+
 **Trabajo en paralelo:** ver `PARALELO.md` (ramas abiertas en `origin`, reglas y orden de merge).
 
 **Empezar por `CHECKLIST_2p5D.md`**, que ahora sigue las 63 tareas del **GDD 2.0** (`Docs/Produccion_2026-11-22/FUNADOS_GDD_2.0.docx`, vigente desde el 22/11/2026). Los apartados 0.5.1/0.5.0/0.4.1 siguientes son historial.
@@ -7,6 +21,7 @@
 ## Relevo 0.8.0 (un modelo por personaje, plataformas, poderes, música, interfaz)
 
 - Decisión del usuario (09/12/2026): **no correr suites ni pruebas** hasta que diga que todo está implementado; solo compilar.
+- 0.8.3: interfaz arcade de Codex (c1c3eec) en `main`: menús, selección, HUD de combate, cuenta atrás y resultados (`BrawlHud.Arcade.cs`, fuentes Bangers y Barlow Condensed) y audio de ElevenLabs (`Resources/FunadosAudio`: 9 músicas, 7 efectos y voces de los 5 personajes originales; el resto sigue sintetizado). Selección adaptada a 13 personajes en dos filas sin atuendos; tarjeta de combate con EN EL BORDE / SIN RECUPERACIÓN y super que pulsa; resultados con frase de victoria; los efectos grabados respetan el tono propio de cada personaje.
 - 0.8.2: animación con clips de Mixamo para los 13 personajes. Rigs en `Art/Rigs/<id>/<id>_Rig.fbx`; 6 traídos de `claude/project-progress-check-7e75cd` (c235d4b, sin su interfaz Codex) y 7 hechos con `Tools/rig_automatico.py` + `Tools/limpiar_rig_mixamo.py` (Blender 5.3). Clips compartidos de The_Dapper_Tycoon. `BrawlPose` gana Hanging, Helpless y Super; `SpecialClip`/`SuperClip` eligen clip por estilo. Las comprobaciones de `-anim-smoke` se escribieron para el auto-rig y pueden necesitar ajuste al correr las suites.
 - 0.8.1: Don Monopolio (ranura 12, moneda en arco `BrawlProjectile` arc, super `SuperStyle.Contracts`) y modelo de Rolo; 13 personajes.
 - 12 personajes, uno por modelo (sin atuendos): ver `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`. Orden de selección en `BrawlRoster.SelectOrder`.

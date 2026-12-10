@@ -1,0 +1,16 @@
+{
+  "suite": "Hud",
+  "exitCode": 1,
+  "passed": false,
+  "checks": 10,
+  "failures": [
+    "Selección: retrato en las cinco tarjetas de personaje y en los rivales (0 dibujados)",
+    "Letras del HUD (0 tamaños) y sonidos (50) preparados antes de jugar: el primer KO no genera nada",
+    "Tarjetas de combate: retrato de los 5 luchadores y una forma por vida (0 de 15)",
+    "Todo se lee a 720p: texto más pequeño 0.0 px con cinco luchadores",
+    "El contador de combo aparece junto al atacante (P3, 3 golpes), no solo para P1",
+    "Un luchador fuera de cámara muestra en el borde su número y su forma",
+    "Resultados con cinco participantes: revancha y cambio de selección conservan navegación",
+    "Duelo: dos retratos y tarjetas ampliadas, sin perder el diseño compacto de cinco jugadores"
+  ]
+}

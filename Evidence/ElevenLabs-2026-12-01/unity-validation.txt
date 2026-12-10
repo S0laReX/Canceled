@@ -1,0 +1,23 @@
+hit-light OK 0.180s
+hit-heavy OK 0.280s
+hit-spike OK 0.360s
+dodge OK 0.240s
+launch OK 0.340s
+recovery OK 0.420s
+ko OK 0.850s
+voice-ko@0 OK 2.116s
+voice-super@0 OK 1.793s
+voice-win@0 OK 1.907s
+voice-ko@1 OK 1.780s
+voice-super@1 OK 2.025s
+voice-win@1 OK 2.045s
+voice-ko@2 OK 2.286s
+voice-super@2 OK 1.821s
+voice-win@2 OK 2.021s
+voice-ko@3 OK 2.240s
+voice-super@3 OK 1.873s
+voice-win@3 OK 1.790s
+voice-ko@4 OK 1.685s
+voice-super@4 OK 1.805s
+voice-win@4 OK 1.691s
+PASS: 22 imported clips and 15 pitched combo variants

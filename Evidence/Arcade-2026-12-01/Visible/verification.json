@@ -1,0 +1,53 @@
+[
+  {
+    "suite": "Hud",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 18,
+    "failures": []
+  },
+  {
+    "suite": "Controls",
+    "exitCode": 1,
+    "passed": false,
+    "checks": 157,
+    "failures": [
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n",
+      "Failed to update dynamic font (Bangers-Regular) texture; all the needed characters do not fit onto a single texture (max size 4096). Try using less text or a smaller font size.\n"
+    ]
+  }
+]

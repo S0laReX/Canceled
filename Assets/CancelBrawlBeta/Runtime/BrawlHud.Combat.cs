@@ -146,6 +146,7 @@ namespace CancelBrawl.Beta
 
         private void DrawFighter(Rect rect, BrawlFighter fighter)
         {
+            if (match.IsProduction) { DrawArcadeFighter(rect, fighter); return; }
             Color accent = fighter.Eliminated ? Muted : PlayerTint(fighter);
             Panel(rect);
             Fill(new Rect(rect.x, rect.y, rect.width, 4), accent);

@@ -9,7 +9,10 @@
 
 ## Audio
 
-- Música por arena (`BrawlMusic`), voces de personajes (`BrawlVoices`) y efectos de sonido (`BrawlSfxSynth`): sintetizados por código en el proyecto. Sin grabaciones, sin clonación de voz y sin imitar a personas reales; las voces son un balbuceo sintético y el texto llega por los subtítulos.
+- Voces de los cinco personajes (KO, súper y victoria) y siete efectos de combate: generados con ElevenLabs mediante su MCP el 01/12/2026. Se distribuyen como archivos WAV locales en `Assets/Resources/FunadosAudio`; no requieren conexión ni credenciales al jugar.
+- Voces de catálogo: voz de marco, NATALIA - DOBLAJE VERSÁTIL, JosePlan, JUAN PABLO y Lalo - Husky Grandpa Character. Modelos `eleven_v4` y `eleven_text_to_sound_v2`. No se solicitó clonación personalizada. Procedencia y selección en `Docs/Audio/ElevenLabs_2026-12-01.json`.
+- Música instrumental del menú y de las ocho arenas: generada con ElevenLabs Music v2 mediante MCP el 01/12/2026. Procedencia en `Docs/Audio/ElevenLabs_Music_2026-12-01.json`.
+- Interfaz y sonidos de respaldo (`BrawlMusic`, `BrawlVoices`, `BrawlSfxSynth`): sintetizados por código. Los audios de respaldo se usan si falta un archivo generado.
 
 ## Motor y paquetes
 

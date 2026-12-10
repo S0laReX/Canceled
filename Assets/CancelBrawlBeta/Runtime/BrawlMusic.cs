@@ -3,11 +3,12 @@ using UnityEngine;
 namespace CancelBrawl.Beta
 {
     /// <summary>
-    /// Generated music (GDD 2.0 §10): one loop for the menu and one per arena, each with its own tempo, key, scale,
+    /// Music catalogue and procedural fallback (GDD 2.0 §10). BrawlAudio prefers the offline ElevenLabs soundtrack.
+    /// The fallback has one loop for the menu and one per arena, each with its own tempo, key, scale,
     /// drum pattern and lead. Eight bars rendered note by note into a buffer that wraps around, so the loop has no seam.
     /// Every track is normalised to the same loudness (a little under the old placeholder loop), so impacts, dodges and
     /// KO keep standing out at music 100 %. All tracks are built once at start-up: changing arena only swaps the clip.
-    /// Placeholder music made in code, no samples or recordings; meant to be replaced by the final soundtrack.
+    /// Build/Render keep the code-generated fallback available when an imported track is missing.
     /// </summary>
     public static class BrawlMusic
     {
@@ -110,6 +111,17 @@ namespace CancelBrawl.Beta
             float[] data = Render(track);
             var clip = AudioClip.Create("music-" + track + " " + Tracks[track].Name, data.Length, 1, Rate, false);
             clip.SetData(data, 0); return clip;
+        }
+
+        /// <summary>Offline soundtrack; caller owns the copy and can destroy it on match reinitialization.</summary>
+        public static AudioClip BuildRecorded(int track)
+        {
+            if (track < 0 || track >= TrackCount) return null;
+            AudioClip original = Resources.Load<AudioClip>("FunadosAudio/music-" + track);
+            if (!original) return null;
+            AudioClip copy = Object.Instantiate(original);
+            copy.name = "music-" + track + " " + Name(track);
+            return copy;
         }
 
         public static float[] Render(int index)

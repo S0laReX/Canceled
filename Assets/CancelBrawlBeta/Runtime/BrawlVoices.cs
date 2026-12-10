@@ -6,7 +6,7 @@ namespace CancelBrawl.Beta
 
     /// <summary>
     /// Character lines (GDD 2.0 §10): each character says something original on KO, on the super and on
-    /// winning. The audio is a synthesised babble that follows the vowels and pauses of the line, with a pitch, speed
+    /// winning. BrawlAudio loads offline ElevenLabs speech first where it exists. This fallback is a synthesised babble with a pitch, speed
     /// and formant colour per character; it is not speech, not recorded, cloned or modelled on any real person. The
     /// words reach the player through the subtitles (<see cref="BrawlSubtitles"/>). Kind names: <c>voice-ko@2</c> is
     /// the KO line of character 2. Placeholder: meant to be replaced by final voice acting.
