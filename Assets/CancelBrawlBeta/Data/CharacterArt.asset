@@ -255,7 +255,7 @@ MonoBehaviour:
     model: {fileID: 919132149155446097, guid: 05621539104ac844285492307cb8bdff, type: 3}
     albedo: {fileID: 2800000, guid: cca7d8e43bc9c864d93eb165e3b9cea6, type: 3}
     rig: {fileID: 919132149155446097, guid: 19c1682ccfddf4d4a8c008c0c6d1fa7c, type: 3}
-    rigAlbedo: {fileID: 2800000, guid: b0948c7e5f63f494784012f4d96db56d, type: 3}
+    rigAlbedo: {fileID: 0}
     clips:
     - name: aereo
       clip: {fileID: -203655887218126122, guid: 563a4d4bc6cfbee4281319451224cfc9, type: 3}
