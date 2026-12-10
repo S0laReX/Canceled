@@ -37,6 +37,16 @@ namespace CancelBrawl.Beta
             if (bounces > 0) obj.transform.rotation *= Quaternion.Euler(90, 0, 0);
             obj.transform.localScale = scale;
             obj.GetComponent<Renderer>().sharedMaterial = BrawlFeedback.Material(color);
+            // Painted icon instead of the bare primitive when the power has one (decree, tag, token, card).
+            string icon = BrawlPowerSprites.ForLabel(label);
+            if (icon != null && BrawlPowerSprites.Get(icon) != null)
+            {
+                Destroy(obj.GetComponent<MeshRenderer>()); Destroy(obj.GetComponent<MeshFilter>());
+                obj.transform.localScale = Vector3.one;
+                float size = label == "Decreto" ? .95f : label == "Etiqueta" ? .55f : .65f;
+                float spin = label == "Token" ? 300 : label == "Tarjeta" ? (forward.x < 0 ? 520 : -520) : 0;
+                BrawlPowerSprites.Attach(obj.transform, icon, size, color, spin, label == "Decreto" ? .05f : 0);
+            }
             var projectile = obj.AddComponent<BrawlProjectile>();
             projectile.match = owner; projectile.token = activation; projectile.direction = forward.normalized;
             projectile.speed = speed; projectile.remaining = lifetime; projectile.BouncesLeft = bounces;

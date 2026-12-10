@@ -39,8 +39,38 @@ namespace CancelBrawl.Beta
             return removed;
         }
 
+        /// <summary>Supers resolved by announced bands.</summary>
+        public static bool Uses(SuperStyle style) => style == SuperStyle.TwoBursts || style == SuperStyle.DoubleWave
+            || style == SuperStyle.Ring || style == SuperStyle.Corridor || style == SuperStyle.Flashes || style == SuperStyle.Thrust;
+
         public static Band[] For(BrawlKit kit, float windup, float active)
         {
+            float r = kit.SuperRange, h = kit.SuperHeight;
+            switch (kit.Super)
+            {
+                case SuperStyle.Ring:
+                    // Gloria Bis: a low ring of sound that expands to both sides in three steps; height avoids it.
+                    return new[]
+                    {
+                        new Band { At = windup, Near = .5f, Far = r * .36f, Bottom = -.4f, Top = h, BothSides = true, Name = "Ovación: primera fila" },
+                        new Band { At = windup + active * .45f, Near = r * .33f, Far = r * .68f, Bottom = -.4f, Top = h, BothSides = true, Name = "Ovación: platea" },
+                        new Band { At = windup + active * .9f, Near = r * .65f, Far = r, Bottom = -.4f, Top = h, BothSides = true, Name = "Ovación: gallinero" },
+                    };
+                case SuperStyle.Corridor:
+                    // El Moderador: two panels mark a corridor in front and sweep it once.
+                    return new[] { new Band { At = windup, Near = .5f, Far = r, Bottom = -.4f, Top = h, Name = "Archivo definitivo" } };
+                case SuperStyle.Flashes:
+                    // Gala Causa: three flash points in front, in announced order, with gaps between them.
+                    return new[]
+                    {
+                        new Band { At = windup, Near = .9f, Far = r * .36f, Bottom = -.4f, Top = h, Name = "Flash 1" },
+                        new Band { At = windup + active * .5f, Near = r * .46f, Far = r * .68f, Bottom = -.4f, Top = h, Name = "Flash 2" },
+                        new Band { At = windup + active, Near = r * .78f, Far = r, Bottom = -.4f, Top = h, Name = "Flash 3" },
+                    };
+                case SuperStyle.Thrust:
+                    // Don Íñigo: one long, low thrust; jumping over it or standing behind him is safe.
+                    return new[] { new Band { At = windup, Near = .5f, Far = r, Bottom = -.4f, Top = h, Name = "Cuestión de linaje" } };
+            }
             if (kit.Super == SuperStyle.TwoBursts)
                 return new[]
                 {
@@ -114,6 +144,8 @@ namespace CancelBrawl.Beta
                 Vector3 point = transform.position + new Vector3(side * mid, height, 0);
                 if (BrawlImpactFx.Instance) BrawlImpactFx.Instance.Impact(point, Owner.PlayerColor, ImpactTier.Super, Vector3.up);
                 else BrawlFeedback.Burst(point, Owner.PlayerColor, 6);
+                BrawlPowerSprites.Burst(BrawlPowerSprites.ForSuper(Owner.Kit.Super), point, 1f, Owner.PlayerColor, 3, 2.4f, .6f,
+                    Owner.Kit.Super == SuperStyle.Thrust || Owner.Kit.Super == SuperStyle.Corridor ? facing * side : Vector3.up);
             }
             BrawlAudio.Play("super", Owner.CharacterIndex, Owner.PlayerIndex);
             match.Shake(.25f);

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace CancelBrawl.Beta
@@ -64,6 +64,14 @@ namespace CancelBrawl.Beta
         /// <summary>Hitstun multiplier applied by the last hit received (D03 decay).</summary>
         public float LastHitstunScale { get; private set; } = 1;
         private float comboHitClock, hitPause, dropRemaining, basicBuffer, heavyBuffer, jumpBuffer;
+        // Platform-fighter layer: ledge hang, helpless fall after the recovery, landing lag.
+        private bool hanging, helpless;
+        private float ledgeSign, ledgeX, hangTime, ledgeCooldown, landLag;
+        /// <summary>Hanging from a ledge of the main floor.</summary>
+        public bool Hanging => hanging;
+        /// <summary>Spent the recovery: no attacks, jumps or dodges until landing or grabbing a ledge.</summary>
+        public bool Helpless => helpless;
+        public const float LedgeHangSeconds = 4f, LedgeInvincibility = .45f, HangOffset = .42f, HangDepth = 1.55f;
         private int comboHitCount, comboTarget = -1;
         private bool attackConnected;
 
@@ -95,6 +103,7 @@ namespace CancelBrawl.Beta
             if (attack.Kind == AttackKind.Basic) { minDot = Kit.BasicCone; return true; }
             if (attack.Kind == AttackKind.Heavy) { minDot = .25f; return true; }
             if (attack.Kind == AttackKind.Special && Kit.Special == SpecialStyle.Dash) { minDot = .2f; return true; }
+            if (attack.Kind == AttackKind.Special && Kit.Special == SpecialStyle.Note) { minDot = .35f; return true; }
             if (attack.Kind == AttackKind.Super && Kit.Super == SuperStyle.Fan) { minDot = .26f; return true; }
             if (attack.Kind == AttackKind.Super && Kit.Super == SuperStyle.SafeSweep) { minDot = -1; safeSectors = true; return true; }
             return false;
@@ -170,8 +179,14 @@ namespace CancelBrawl.Beta
             protection = Mathf.Max(0, protection - dt); stun = Mathf.Max(0, stun - dt);
             dodgeCooldown = Mathf.Max(0, dodgeCooldown - dt); dodgeRemaining = Mathf.Max(0, dodgeRemaining - dt);
             recoveryTimer = Mathf.Max(0, recoveryTimer - dt); hoverTimer = Mathf.Max(0, hoverTimer - dt);
-            comboWindow -= dt;
+            comboWindow -= dt; ledgeCooldown -= dt; landLag = Mathf.Max(0, landLag - dt);
             if (comboWindow <= 0 && !attacking) { combo = 0; chainCharged = false; }
+            if (match.IsSideView && hanging) { TickHanging(dt); return; }
+            if (match.IsSideView && TryGrabLedge()) { TickHanging(0); return; }
+            // Confirmed hits link: once the active part ends, the next neutral hit, the heavy or the special can start.
+            if (attacking && attackConnected && attack.Kind == AttackKind.Basic && attackTime >= attack.Windup + attack.Active && stun <= 0
+                && ((command.Basic && combo < Kit.JabHits - 1) || command.Heavy || command.Special))
+            { attacking = false; comboWindow = .5f; }
             Vector3 move = match.CameraDirection(command.Move);
             Vector3 aim = match.CameraDirection(command.Aim);
             if (!attacking && stun <= 0 && dodgeRemaining <= 0)
@@ -181,7 +196,7 @@ namespace CancelBrawl.Beta
             }
             if (match.IsSideView && attacking && attackConnected && attack.Kind == AttackKind.Basic && command.Jump && stun <= 0 && jumps < 2)
                 attacking = false; // Confirmed basic can be followed by a jump, never a whiff cancel.
-            if (stun <= 0 && !attacking)
+            if (stun <= 0 && !attacking && landLag <= 0 && !(helpless && !Grounded))
             {
                 if (match.IsSideView && Grounded && transform.position.y > 1 && command.Move.y < -.5f && command.Jump)
                 { dropRemaining = .24f; command.Jump = false; jumpBuffer = 0; }
@@ -191,15 +206,16 @@ namespace CancelBrawl.Beta
                 { jumps = 0; LastJumpWasCoyote = true; }
                 else if (command.Jump) LastJumpWasCoyote = false;
                 if (command.Jump && jumps < 2 && dodgeRemaining <= 0)
-                { velocity.y = settings.jumpSpeed * (jumps == 1 ? .94f : 1); jumps++; jumpBuffer = 0; Grounded = false; hoverTimer = 0; coyoteEligible = false; BrawlFeedback.Sound("jump");
+                { velocity.y = settings.jumpSpeed * (jumps == 1 ? .94f : 1); jumps++; jumpBuffer = 0; Grounded = false; hoverTimer = 0; coyoteEligible = false; OwnSound("jump");
                   if (jumps == 2) flipRemaining = BrawlFighterVisual.FlipSeconds; }
                 if (command.Recovery && !Grounded && !recoveryUsed) Recover(move);
                 if (command.Dodge && dodgeCooldown <= 0 && (Grounded || !airDodgeUsed))
                 {
                     dodgeCooldown = settings.dodgeCooldown; dodgeRemaining = .23f;
-                    dashDirection = move.sqrMagnitude > .1f ? move.normalized : Facing;
+                    // No direction on the ground: dodge in place; with a direction: roll (in the air: air dodge).
+                    dashDirection = move.sqrMagnitude > .1f ? move.normalized : (Grounded && match.IsSideView ? Vector3.zero : Facing);
                     if (!Grounded) { airDodgeUsed = true; velocity.y *= .35f; }
-                    BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 4); BrawlFeedback.Sound("dodge");
+                    BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 4); OwnSound("dodge");
                 }
                 if (dodgeRemaining <= 0)
                 {
@@ -229,7 +245,13 @@ namespace CancelBrawl.Beta
             CollisionFlags flags = controller.Move((controlled + velocity) * dt);
             Grounded = (flags & CollisionFlags.Below) != 0 && velocity.y <= 0;
             if ((flags & CollisionFlags.Above) != 0 && velocity.y > 0) velocity.y = 0;
-            if (Grounded) { jumps = 0; recoveryUsed = false; airDodgeUsed = false; recoveryTimer = 0; hoverTimer = 0; }
+            if (Grounded)
+            {
+                if (attacking && AttackAirborne && (attack.Kind == AttackKind.Basic || attack.Kind == AttackKind.Heavy) && match.IsSideView)
+                { attacking = false; landLag = attack.Kind == AttackKind.Heavy ? .2f : .1f; }
+                else if (helpless) landLag = .12f;
+                jumps = 0; recoveryUsed = false; airDodgeUsed = false; recoveryTimer = 0; hoverTimer = 0; helpless = false;
+            }
             else
             {
                 airborneTime += dt;
@@ -246,7 +268,7 @@ namespace CancelBrawl.Beta
                 LocalVelocity = transform.InverseTransformDirection(controlled + new Vector3(velocity.x, 0, velocity.z)),
                 VerticalSpeed = velocity.y, Grounded = Grounded, Hurt = stun > 0, Protected = protection > 0,
                 Dodging = dodgeRemaining > 0, Recovering = recoveryTimer > 0 && !Grounded,
-                Attacking = attacking, Attack = attack.Kind, Special = Kit.Special, Combo = combo,
+                Attacking = attacking, Attack = attack.Kind, Special = Kit.Special, Combo = combo >= Kit.JabHits - 1 ? 2 : combo % 2,
                 AttackProgress = AttackProgress,
                 WindupEnd = attack.Duration > 0 ? attack.Windup / attack.Duration : 0,
                 ActiveEnd = attack.Duration > 0 ? (attack.Windup + attack.Active) / attack.Duration : 0,
@@ -296,14 +318,92 @@ namespace CancelBrawl.Beta
             launchTumbles = false; lastFacingSign = FacingSign;
         }
 
+        /// <summary>Launch bend per full sideways hold (directional influence).</summary>
+        public const float DiDegrees = 13f;
+
+        /// <summary>Ledges of the main floor (and of a central pit): (x of the edge, outward sign).</summary>
+        private IEnumerable<Vector2> Ledges()
+        {
+            var layout = match.Arena.CurrentSideLayout;
+            yield return new Vector2(-layout.FloorHalf, -1); yield return new Vector2(layout.FloorHalf, 1);
+            if (layout.HasPit) { yield return new Vector2(-layout.PitHalf, 1); yield return new Vector2(layout.PitHalf, -1); }
+        }
+
+        /// <summary>Falling next to a free ledge, below its top and with control: grab it (one fighter per ledge).</summary>
+        private bool TryGrabLedge()
+        {
+            if (Grounded || velocity.y > 0 || stun > 0 || attacking || dodgeRemaining > 0 || ledgeCooldown > 0 || IsRespawning) return false;
+            // Holding down, or having just walked off, lets the fighter fall past the ledge on purpose.
+            if (command.Move.y < -.5f || airborneTime < .2f) return false;
+            Vector3 p = transform.position;
+            if (p.y > -.35f || p.y < -2.3f) return false;
+            foreach (Vector2 ledge in Ledges())
+            {
+                float outside = (p.x - ledge.x) * ledge.y;
+                if (outside < -.25f || outside > 1.1f) continue;
+                bool taken = false;
+                foreach (var other in match.Fighters)
+                    if (other != this && other && other.hanging && Mathf.Abs(other.ledgeX - ledge.x) < .01f) taken = true;
+                if (taken) continue;
+                hanging = true; helpless = false; ledgeX = ledge.x; ledgeSign = ledge.y; hangTime = 0;
+                // Inputs buffered before the grab do not fire the ledge options on the same frame.
+                command.Jump = command.Basic = command.Heavy = false; jumpBuffer = basicBuffer = heavyBuffer = 0;
+                jumps = 1; recoveryUsed = false; airDodgeUsed = false; recoveryTimer = 0; hoverTimer = 0;
+                velocity = Vector3.zero; Grounded = false;
+                protection = Mathf.Max(protection, LedgeInvincibility);
+                Facing = ledgeSign > 0 ? Vector3.left : Vector3.right;
+                Teleport(new Vector3(ledgeX + ledgeSign * HangOffset, -HangDepth, 0));
+                BrawlFeedback.Burst(new Vector3(ledgeX, 0, 0), PlayerColor, 4); OwnSound("dodge");
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>Hanging: climb (up or toward the stage), jump, drop (down or away), or climb with an attack.</summary>
+        private void TickHanging(float dt)
+        {
+            hangTime += dt;
+            Vector2 held = command.Move;
+            float toward = -ledgeSign * held.x;
+            // A short settle first: holding toward the stage while recovering does not climb instantly.
+            bool ready = hangTime >= .2f;
+            bool release = (ready && (held.y < -.5f || toward < -.5f)) || hangTime > LedgeHangSeconds;
+            if (!ready) { }
+            else if (command.Jump)
+            {
+                hanging = false; Teleport(new Vector3(ledgeX + ledgeSign * .1f, -.4f, 0));
+                velocity = Vector3.up * settings.jumpSpeed * 1.05f; jumps = 1; jumpBuffer = 0; OwnSound("jump");
+            }
+            else if (held.y > .5f || toward > .5f || command.Basic || command.Heavy)
+            {
+                hanging = false; Teleport(new Vector3(ledgeX - ledgeSign * .65f, .05f, 0));
+                velocity = Vector3.zero; Grounded = true; jumps = 0;
+                protection = Mathf.Max(protection, .15f);
+                if (command.Basic || command.Heavy) BeginAttack(command.Heavy ? AttackKind.Heavy : AttackKind.Basic);
+            }
+            else if (release)
+            {
+                hanging = false; ledgeCooldown = .6f; velocity = new Vector3(ledgeSign * 1.5f, -1, 0);
+            }
+            transform.rotation = Quaternion.LookRotation(Facing);
+            visual.Animate(new BrawlPose { VerticalSpeed = 0, Grounded = false, Recovering = true, Protected = protection > 0, Spawn = 0 });
+            UpdateMarker();
+            command.Jump = command.Basic = command.Heavy = command.Special = command.Recovery = command.Dodge = command.Super = false;
+        }
+
+        private void Teleport(Vector3 position)
+        {
+            controller.enabled = false; transform.position = position; controller.enabled = true;
+        }
+
         /// <summary>One air recovery per airborne phase; its shape comes from the kit and needs a direction.</summary>
         private void Recover(Vector3 move)
         {
-            recoveryUsed = true;
+            recoveryUsed = true; helpless = match.IsSideView;
             Vector3 direction = move.sqrMagnitude > .04f ? move.normalized : Facing;
             velocity = direction * Kit.RecoveryHorizontal + Vector3.up * settings.recoverySpeed * Kit.RecoveryVertical;
             recoveryTimer = .6f; hoverTimer = Kit.RecoveryHover;
-            BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 9); BrawlFeedback.Sound("recovery");
+            BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 9); OwnSound("recovery");
         }
 
         public bool OutsideArena
@@ -336,7 +436,7 @@ namespace CancelBrawl.Beta
         {
             if (kind == AttackKind.Basic)
             {
-                if (comboWindow > 0) combo = (combo + 1) % 3;
+                if (comboWindow > 0) combo = (combo + 1) % Mathf.Max(1, Kit.JabHits);
                 else { combo = 0; chainCharged = false; }
             }
             else { combo = 0; chainCharged = false; }
@@ -402,7 +502,11 @@ namespace CancelBrawl.Beta
                     else BrawlFeedback.Warning(position, attack.Range, attack.Height, attack.Windup + attack.Active, PlayerColor, Facing, 360, SafeHalfAngle); break;
                 case SuperStyle.TwoBursts:
                 case SuperStyle.DoubleWave:
-                    // Vera Cláusula / Rolo Directo: every band is announced now and fires from where the super was cast.
+                case SuperStyle.Ring:
+                case SuperStyle.Corridor:
+                case SuperStyle.Flashes:
+                case SuperStyle.Thrust:
+                    // Announced bands: every band is shown now and fires from where the super was cast.
                     BrawlWaves.Create(match, attackToken, position, Facing, BrawlWaves.For(Kit, attack.Windup, attack.Active)); break;
             }
         }
@@ -413,6 +517,43 @@ namespace CancelBrawl.Beta
         public const int MaxCards = 2;
         public const string CardLabel = "Tarjeta";
         public const float SideSafeRadius = 1.4f;
+        public const string RestrictedLabel = "Área restringida";
+        /// <summary>Null's restore point: how long it waits for the second press.</summary>
+        public const float RestoreSeconds = 6f;
+        private GameObject restoreMarker;
+        private float restoreClock;
+        public bool HasRestorePoint => restoreMarker != null;
+
+        /// <summary>
+        /// Null's "Punto de restauración" (GDD 2.0 §8.14): first press leaves a marker; a second press inside the window
+        /// returns there if the space is free. Damage and spent resources stay; it never cancels hitstun (specials need control).
+        /// </summary>
+        private void UseRestorePoint()
+        {
+            if (restoreMarker != null && match.SimTime - restoreClock <= RestoreSeconds)
+            {
+                Vector3 target = restoreMarker.transform.position;
+                bool free = !Physics.CheckCapsule(target + Vector3.up * .45f, target + Vector3.up * 1.3f, .3f, 1, QueryTriggerInteraction.Ignore);
+                ClearRestorePoint();
+                if (!free) { BrawlFeedback.Sound("bounce"); return; }
+                BrawlFeedback.Burst(transform.position + Vector3.up * .8f, PlayerColor, 8);
+                controller.enabled = false; transform.position = target; controller.enabled = true;
+                velocity = Vector3.zero;
+                BrawlFeedback.Burst(target + Vector3.up * .8f, PlayerColor, 10); OwnSound("recovery");
+                return;
+            }
+            ClearRestorePoint();
+            restoreMarker = new GameObject("Punto de restauración");
+            restoreMarker.transform.position = transform.position;
+            BrawlFeedback.Circle(restoreMarker.transform, .6f, PlayerColor, Quaternion.identity, .06f, .05f);
+            BrawlFeedback.Circle(restoreMarker.transform, .6f, PlayerColor, Quaternion.Euler(90, 0, 0), .04f, .9f);
+            var mark = BrawlPowerSprites.Attach(restoreMarker.transform, "Restaurar", .8f, PlayerColor, -140, .05f);
+            if (mark) mark.localPosition = new Vector3(0, .95f, -.3f);
+            BrawlFeedback.Sound("trap");
+            restoreClock = match.SimTime;
+        }
+
+        private void ClearRestorePoint() { if (restoreMarker) Destroy(restoreMarker); restoreMarker = null; }
 
         /// <summary>Soft aim help: small correction toward a visible rival inside a short cone. Never through walls.</summary>
         private void AssistFacing(float range)
@@ -448,6 +589,7 @@ namespace CancelBrawl.Beta
                     case AttackKind.Special:
                         // "Avance corto": the lunge stops once it connects instead of carrying the caster past the rival.
                         if (Kit.Special == SpecialStyle.Dash) { lunging = !attackConnected; SweepCurrent(); }
+                        else if (Kit.Special == SpecialStyle.Note) SweepCurrent();
                         break;
                     case AttackKind.Super:
                         if (Kit.Super == SuperStyle.Fan) SweepCurrent();
@@ -481,19 +623,41 @@ namespace CancelBrawl.Beta
                         activeTrap = BrawlTrap.Create(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * 1.6f + Vector3.up));
                         BrawlFeedback.Sound("trap"); break;
                     case SpecialStyle.Dash:
-                        BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 6); BrawlFeedback.Sound("swing"); break;
+                        BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 6); OwnSound("swing");
+                        BrawlPowerSprites.Burst(Kit.SpecialIcon, muzzle, .7f, PlayerColor, 2, 5f, .4f, Facing); break;
                     case SpecialStyle.Probation:
                         // One active rectangle: a new one replaces the previous.
                         if (activeTrap) Destroy(activeTrap.gameObject);
                         activeTrap = BrawlTrap.CreateProbation(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * ProbationDistance + Vector3.up));
                         BrawlFeedback.Sound("trap"); break;
+                    case SpecialStyle.Note:
+                        BrawlFeedback.Burst(muzzle, PlayerColor, 7); OwnSound("swing");
+                        BrawlPowerSprites.Burst("Nota", muzzle, .5f, PlayerColor, 4, 5.5f, .55f, Facing); break;
+                    case SpecialStyle.Restricted:
+                    {
+                        // One restricted area at a time: a new one replaces the previous (GDD 2.0 §8.7).
+                        BrawlZone.ClearOwner(this, RestrictedLabel);
+                        Vector3 centre = transform.position + Facing * 3.2f;
+                        Vector3 floor = BrawlFeedback.FloorBelow(centre + Vector3.up);
+                        var zone = BrawlZone.Create(match, attackToken, floor.y > transform.position.y - 2.5f ? floor : centre, Kit.SpecialRange, 2.2f, .6f, false);
+                        zone.gameObject.name = RestrictedLabel;
+                        var sign = BrawlPowerSprites.Attach(zone.transform, "Prohibido", .85f, PlayerColor, 0, .06f);
+                        if (sign) sign.localPosition = new Vector3(0, 1.3f, -.3f);
+                        BrawlFeedback.Sound("trap"); break;
+                    }
+                    case SpecialStyle.Decoy:
+                        if (activeTrap) Destroy(activeTrap.gameObject);
+                        activeTrap = BrawlTrap.CreateDecoy(match, attackToken, BrawlFeedback.FloorBelow(transform.position + Facing * 1.4f + Vector3.up));
+                        BrawlFeedback.Sound("trap"); break;
+                    case SpecialStyle.Restore:
+                        UseRestorePoint(); break;
                     case SpecialStyle.Card:
                     {
                         // At most two cards: a third replaces the oldest.
                         var cards = BrawlProjectile.Of(this, CardLabel);
                         for (int i = 0; i <= cards.Count - MaxCards; i++) Destroy(cards[i].gameObject);
                         BrawlProjectile.Create(match, attackToken, muzzle, Facing, PlayerColor, CardLabel, new Vector3(.06f, .42f, .62f), 9.5f, 1f);
-                        BrawlFeedback.Sound("swing"); break;
+                        OwnSound("swing"); break;
                     }
                 }
                 return;
@@ -504,11 +668,12 @@ namespace CancelBrawl.Beta
                 if (match.IsSideView) BrawlSideTelegraph.Wave(match,this,attack.Range,attack.Height,attack.Active);
                 else BrawlFeedback.Pulse(transform.position, attack.Range, attack.Active, PlayerColor);
             }
-            if (super && (Kit.Super == SuperStyle.Zone || Kit.Super == SuperStyle.Bubble || Kit.Super == SuperStyle.TwoBursts || Kit.Super == SuperStyle.DoubleWave))
+            if (super && (Kit.Super == SuperStyle.Zone || Kit.Super == SuperStyle.Bubble || BrawlWaves.Uses(Kit.Super)))
                 return; // resolved by the zone or the waves
+            if (super) BrawlPowerSprites.Burst(BrawlPowerSprites.ForSuper(Kit.Super), transform.position + Vector3.up * 1.1f + Facing * .8f, 1.1f, PlayerColor, 4, 3.5f, .7f, Facing + Vector3.up * .5f);
             if (super && BrawlImpactFx.Instance) BrawlImpactFx.Instance.Super(transform.position + Vector3.up * .9f + Facing * .5f, PlayerColor);
             else BrawlFeedback.Burst(transform.position + Vector3.up * .9f + Facing, PlayerColor, 5);
-            if (super) BrawlAudio.Play("super", CharacterIndex, PlayerIndex); else BrawlFeedback.Sound("swing");
+            if (super) BrawlAudio.Play("super", CharacterIndex, PlayerIndex); else OwnSound("swing");
             if (super) match.Shake(.3f);
         }
 
@@ -622,6 +787,25 @@ namespace CancelBrawl.Beta
             Damage = result.Damage;
             if (result.Attacker != null) { LastAttacker = result.Attacker; lastHitClock = match.SimTime; }
             velocity = result.Velocity;
+            hanging = false; helpless = false; landLag = 0;
+            if (match.IsSideView)
+            {
+                // Directional influence: holding a direction bends the launch up to 13° toward it.
+                Vector2 held = command.Move, launch = new Vector2(velocity.x, velocity.y);
+                if (held.sqrMagnitude > .09f && launch.sqrMagnitude > 16)
+                {
+                    float side = (launch.x * held.y - launch.y * held.x) / (launch.magnitude * held.magnitude);
+                    float angle = DiDegrees * side * Mathf.Deg2Rad;
+                    float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
+                    velocity.x = launch.x * c - launch.y * s; velocity.y = launch.x * s + launch.y * c;
+                }
+                // Hit-stop grows with the damage of the strongest hit, like a heavy blow freezing the frame.
+                float strongestDamage = 0;
+                foreach (var hit in hits) strongestDamage = Mathf.Max(strongestDamage, hit.Spec.Damage);
+                float freeze = Mathf.Clamp(.03f + strongestDamage * .0038f, .035f, .13f);
+                hitPause = freeze;
+                foreach (var hit in hits) if (hit.Source != null && hit.Source != this) hit.Source.hitPause = freeze;
+            }
             // D03 (Santiago, 22/11/2026): repeated hits from the same attacker inside the combo window shorten hitstun.
             int comboHit = 1;
             if (match.IsSideView)
@@ -635,6 +819,7 @@ namespace CancelBrawl.Beta
             float strength = Mathf.Clamp01(result.Push / Mathf.Max(1, settings.maxKnockback));
             flipRemaining = 0; brakeRemaining = 0;
             launchTumbles = match.IsSideView && strength >= TumbleStrength;
+            if (match.IsSideView && strength > .6f) match.Shake(.12f + .25f * strength);
             ImpactTier tier = ImpactTierFor(hits, result, strength);
             // GDD §10: one layer per kind of hit, one semitone higher per combo hit, and a whoosh when it launches.
             BrawlAudio.PlayHit(tier, comboHit - 1, strength > .6f);
@@ -711,7 +896,9 @@ namespace CancelBrawl.Beta
             LastAttacker = null;
             Stocks--; Damage = 0; Meter = 0; command = default; velocity = Vector3.zero;
             attacking = false; protection = 0; stun = 0; chainCharged = false; comboWindow = 0; hoverTimer = 0; recoveryTimer = 0;
+            hanging = false; helpless = false; landLag = 0;
             if (activeTrap) Destroy(activeTrap.gameObject);
+            ClearRestorePoint();
             KoEffect(); BrawlAudio.Play("ko", CharacterIndex, PlayerIndex);
             match.Haptic(PlayerIndex, .95f, .9f, .5f);
             controller.enabled = false;
@@ -727,6 +914,7 @@ namespace CancelBrawl.Beta
             controller.enabled = false; transform.position = position; controller.enabled = true;
             IsRespawning = false; velocity = Vector3.zero; jumps = 0; recoveryUsed = false; airDodgeUsed = false;
             dodgeRemaining = 0; dodgeCooldown = 0; stun = 0; Grounded = false; hoverTimer = 0; recoveryTimer = 0;
+            hanging = false; helpless = false; landLag = 0; ledgeCooldown = 0;
             protection = grantProtection ? settings.protectionSeconds : 0;
             // Appearing in the air is not walking off a ledge: no coyote window (airborne time already "expired").
             airborneTime = 1; coyoteEligible = false;
@@ -761,6 +949,7 @@ namespace CancelBrawl.Beta
         internal void ResetPractice(Vector3 position, float damage)
         {
             if (activeTrap) Destroy(activeTrap.gameObject);
+            ClearRestorePoint();
             attacking = false; comboWindow = 0; combo = 0; chainCharged = false;
             attackToken = null; activeStarted = false; LastAttacker = null;
             Damage = damage; Meter = 0; command = default;
@@ -825,7 +1014,7 @@ namespace CancelBrawl.Beta
                 else if (distance < Kit.BasicRange + .4f && level)
                 { result.Heavy = target.Damage > 65 || Random.value < .3f; result.Basic = !result.Heavy; }
                 else if (level && distance >= Kit.SpecialPreferredRange.x && distance <= Kit.SpecialPreferredRange.y &&
-                         ((Kit.Special != SpecialStyle.Emitter && Kit.Special != SpecialStyle.Probation) || activeTrap == null)) result.Special = true;
+                         ((Kit.Special != SpecialStyle.Emitter && Kit.Special != SpecialStyle.Probation && Kit.Special != SpecialStyle.Decoy) || activeTrap == null)) result.Special = true;
                 if (delta.y > .8f && distance < 5 && jumps < 2) result.Jump = true;
                 if (distance < 3 && target.attacking && target.attack.Kind != AttackKind.Basic && Random.value < .45f) result.Dodge = true;
             }
@@ -842,6 +1031,9 @@ namespace CancelBrawl.Beta
         }
 
         public void ClearInput() => command = default;
+
+        /// <summary>Swings, jumps, dodges and recoveries at this character's own pitch.</summary>
+        private void OwnSound(string kind) => BrawlAudio.Play(BrawlAudio.Pitched(kind, Kit.SoundPitch));
     }
 
     /// <summary>One activation of an attack: at most one hit per target, and at most one meter charge.</summary>

@@ -20,7 +20,8 @@ namespace CancelBrawl.Beta
 
         private struct Profile { public float Pitch, Formant, Syllable, Vibrato; }
 
-        // Don Decreto, Lola Loop, Coach Tóxico, Cripto King, Tío Antena, Vera Cláusula, Rolo Directo (BrawlRoster order).
+        // BrawlRoster order: Don Decreto, Lola Loop, Coach Tóxico, Cripto King, Tío Antena, Vera Cláusula, Rolo Directo,
+        // Gloria Bis, El Moderador, Gala Causa, Don Íñigo del Ayer, Null.
         private static readonly Profile[] Profiles =
         {
             new Profile { Pitch = 104, Formant = .9f, Syllable = .115f, Vibrato = .015f },
@@ -30,6 +31,11 @@ namespace CancelBrawl.Beta
             new Profile { Pitch = 178, Formant = 1.07f, Syllable = .097f, Vibrato = .06f },
             new Profile { Pitch = 205, Formant = 1.12f, Syllable = .105f, Vibrato = .008f },
             new Profile { Pitch = 92, Formant = .93f, Syllable = .066f, Vibrato = .025f },
+            new Profile { Pitch = 262, Formant = 1.2f, Syllable = .12f, Vibrato = .07f },
+            new Profile { Pitch = 84, Formant = .86f, Syllable = .13f, Vibrato = .004f },
+            new Profile { Pitch = 224, Formant = 1.14f, Syllable = .072f, Vibrato = .018f },
+            new Profile { Pitch = 112, Formant = .95f, Syllable = .1f, Vibrato = .035f },
+            new Profile { Pitch = 168, Formant = 1.05f, Syllable = .058f, Vibrato = .01f },
         };
 
         private static readonly string[] KoLines =
@@ -37,12 +43,16 @@ namespace CancelBrawl.Beta
             "¡Esto no estaba en el programa!", "¡Me dejaron en visto!", "¡Eso no cuenta como repetición!",
             "¡Vendo, vendo, vendo!", "¡Me cortaron la señal!",
             "¡Esto quedará en tu expediente!", "¡Volvemos después de la pausa!",
+            "¡Nadie aplaude mi salida!", "¡Contenido no disponible!", "¡Esto no era para la foto!",
+            "¡Qué vulgaridad, la gravedad!", "¡Error cuatrocientos cuatro!",
         };
         private static readonly string[] WinLines =
         {
             "Lo prometido es deuda.", "Esto va directo a mis historias.", "Sin dolor no hay podio.",
             "Compren mientras está barato.", "Yo ya lo sabía.",
             "Gracias por su colaboración.", "Y eso es todo por hoy.",
+            "Otra más, que el público lo pide.", "Debate cerrado.", "Ya lo subí con su etiqueta.",
+            "Satisfacción obtenida.", "Sistema restaurado.",
         };
 
         public static int CharacterCount => Profiles.Length;

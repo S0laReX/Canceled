@@ -104,8 +104,14 @@ namespace CancelBrawl.Beta
                     return new AttackSpec(kind, superDamage + kit.SuperDamageOffset, kit.SuperWindup, kit.SuperActive, .5f,
                         kit.SuperRange, kit.SuperPush, kit.SuperLift, kit.SuperHeight);
                 default:
-                    return new AttackSpec(kind, basicDamage + (combo == 2 ? 2 : 0), .08f, .1f, .16f, kit.BasicRange,
-                        combo == 2 ? 6 : 3.6f, combo == 2 ? 5 : 3.4f, 1.45f);
+                {
+                    // Each kit has its own neutral combo (hit count, speed, damage); the last hit is the launcher.
+                    bool finisher = combo >= Mathf.Max(1, kit.JabHits) - 1;
+                    float scale = basicDamage / 5f;
+                    return new AttackSpec(kind, kit.JabDamage * scale + (finisher ? kit.JabFinisherBonus : 0), kit.JabWindup, .1f,
+                        finisher ? kit.JabRecovery + .06f : kit.JabRecovery, kit.BasicRange + (finisher ? .15f : 0),
+                        finisher ? kit.JabFinisherPush : kit.JabPush, finisher ? kit.JabFinisherLift : kit.JabLift, 1.45f);
+                }
             }
         }
     }

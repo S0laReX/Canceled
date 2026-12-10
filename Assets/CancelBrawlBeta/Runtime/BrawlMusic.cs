@@ -11,18 +11,27 @@ namespace CancelBrawl.Beta
     /// </summary>
     public static class BrawlMusic
     {
-        public const int Rate = 22050, Bars = 8, StepsPerBar = 16;
+        /// <summary>Sixteen bars: an A section (bars 0–7) and a B section (8–15) with its own chords, lead and drums.</summary>
+        public const int Rate = 22050, Bars = 16, SectionBars = 8, StepsPerBar = 16;
         public const int MenuTrack = 0;
+        /// <summary>First of the alternative arena tracks (one more per arena, picked at random each round).</summary>
+        public const int AltStart = 9, ArenaTracks = 8;
+        /// <summary>Results screen: a short celebration loop.</summary>
+        public const int ResultsTrack = AltStart + ArenaTracks;
         /// <summary>Loudness every track is normalised to, and the peak it may never exceed.</summary>
         public const float TargetRms = .17f, MaxPeak = .9f;
         public static int TrackCount => Tracks.Length;
-        public static int ArenaTrack(int arena) => 1 + Mathf.Clamp(arena, 0, Tracks.Length - 2);
+        public static int ArenaTrack(int arena) => 1 + Mathf.Clamp(arena, 0, ArenaTracks - 1);
+        /// <summary>Arena track by variant: 0 the original, 1 the alternative.</summary>
+        public static int ArenaTrack(int arena, int variant) => (variant % 2 == 0 ? 1 : AltStart) + Mathf.Clamp(arena, 0, ArenaTracks - 1);
 
         private sealed class Track
         {
             public string Name, Style; public float Bpm; public int Root; public int[] Scale; public int[] Chords;
             public string Kick, Snare, Hat, Bass; public int LeadWave; public bool Arp; public int LeadOctave; public int Seed;
             public float PadLevel, LeadLevel, BassLevel;
+            /// <summary>Chords of the B section (null: the A chords shifted by one).</summary>
+            public int[] ChordsB;
         }
 
         private static readonly int[] Major = { 0, 2, 4, 5, 7, 9, 11 }, Minor = { 0, 2, 3, 5, 7, 8, 10 },
@@ -59,6 +68,34 @@ namespace CancelBrawl.Beta
             new Track { Name = "Ventanilla única", Style = "lounge de oficina", Bpm = 86, Root = 56, Scale = Dorian, Chords = new[] { 0, 2, 3, 1 },
                 Kick = "x.....x...x.....", Snare = "....x.......x...", Hat = "x.x.x.x.x.x.x.x.", Bass = "x.....o...5.....",
                 LeadWave = 0, Arp = false, LeadOctave = 1, Seed = 83, PadLevel = .55f, LeadLevel = .5f, BassLevel = .7f },
+            // Alternative arena tracks (same order as the arenas): a second theme so rounds do not always sound the same.
+            new Track { Name = "Turno de réplica", Style = "electro-funk", Bpm = 122, Root = 55, Scale = Dorian, Chords = new[] { 0, 4, 5, 3 }, ChordsB = new[] { 3, 4, 0, 0 },
+                Kick = "x...x..x..x.x...", Snare = "....x.......x...", Hat = "x.xxx.x.x.xxx.x.", Bass = "x..x..o.x.5..x.o",
+                LeadWave = 1, Arp = false, LeadOctave = 1, Seed = 101, PadLevel = .35f, LeadLevel = .42f, BassLevel = .9f },
+            new Track { Name = "Trending topic", Style = "drum and bass", Bpm = 172, Root = 58, Scale = Minor, Chords = new[] { 0, 3, 4, 5 },
+                Kick = "x.........x.....", Snare = "....x.......x...", Hat = "x.xxx.x.x.xxx.x.", Bass = "x.......x..o....",
+                LeadWave = 2, Arp = true, LeadOctave = 2, Seed = 103, PadLevel = .5f, LeadLevel = .3f, BassLevel = .95f },
+            new Track { Name = "Rutina de las cinco", Style = "rock de gimnasio", Bpm = 132, Root = 52, Scale = Minor, Chords = new[] { 0, 6, 3, 4 }, ChordsB = new[] { 5, 6, 0, 0 },
+                Kick = "x...x.x.x...x.x.", Snare = "....x.......x...", Hat = "x.x.x.x.x.x.x.x.", Bass = "x.x.x.x.5.5.o.o.",
+                LeadWave = 2, Arp = false, LeadOctave = 1, Seed = 107, PadLevel = .3f, LeadLevel = .5f, BassLevel = .9f },
+            new Track { Name = "Fake news a las nueve", Style = "hip hop", Bpm = 94, Root = 49, Scale = Phrygian, Chords = new[] { 0, 1, 6, 0 },
+                Kick = "x.....x...x..x..", Snare = "....x.......x...", Hat = "x.x.x.x.x.x.xxx.", Bass = "x.....x...o..x..",
+                LeadWave = 0, Arp = false, LeadOctave = 1, Seed = 109, PadLevel = .45f, LeadLevel = .5f, BassLevel = 1f },
+            new Track { Name = "Rebajas eternas", Style = "house", Bpm = 124, Root = 54, Scale = Major, Chords = new[] { 0, 5, 3, 4 },
+                Kick = "x...x...x...x...", Snare = "....x.......x...", Hat = "..x...x...x...x.", Bass = ".x.o.x.o.x.o.x.o",
+                LeadWave = 0, Arp = true, LeadOctave = 1, Seed = 113, PadLevel = .5f, LeadLevel = .35f, BassLevel = .85f },
+            new Track { Name = "Velas japonesas", Style = "hard dance", Bpm = 146, Root = 47, Scale = Minor, Chords = new[] { 0, 5, 6, 4 }, ChordsB = new[] { 3, 4, 5, 6 },
+                Kick = "x...x...x...x...", Snare = "........x.......", Hat = "..xx..xx..xx..xx", Bass = ".xxx.xxx.xxx.xxx",
+                LeadWave = 2, Arp = true, LeadOctave = 2, Seed = 127, PadLevel = .3f, LeadLevel = .3f, BassLevel = .8f },
+            new Track { Name = "Minueto de la herencia", Style = "clavecín sintético", Bpm = 108, Root = 57, Scale = Major, Chords = new[] { 0, 3, 4, 0 }, ChordsB = new[] { 5, 1, 4, 4 },
+                Kick = "x.......x.......", Snare = "........x.......", Hat = "x...x...x...x...", Bass = "x...o...5...o...",
+                LeadWave = 1, Arp = true, LeadOctave = 1, Seed = 131, PadLevel = .45f, LeadLevel = .45f, BassLevel = .7f },
+            new Track { Name = "Expediente abierto", Style = "jazz de ascensor", Bpm = 80, Root = 53, Scale = Dorian, Chords = new[] { 0, 3, 6, 5 },
+                Kick = "x.......x.......", Snare = "....x.......x..x", Hat = "x..xx..xx..xx..x", Bass = "x...5...o...5...",
+                LeadWave = 0, Arp = false, LeadOctave = 1, Seed = 137, PadLevel = .6f, LeadLevel = .5f, BassLevel = .75f },
+            new Track { Name = "Podio", Style = "fanfarria de resultados", Bpm = 116, Root = 60, Scale = Major, Chords = new[] { 0, 3, 4, 4 }, ChordsB = new[] { 5, 3, 4, 0 },
+                Kick = "x...x...x...x...", Snare = "....x.......x.x.", Hat = "x.x.x.x.x.x.x.x.", Bass = "x.x.o.x.5.x.o.x.",
+                LeadWave = 1, Arp = false, LeadOctave = 1, Seed = 139, PadLevel = .55f, LeadLevel = .55f, BassLevel = .8f },
         };
 
         public static string Name(int track) => Tracks[Mathf.Clamp(track, 0, Tracks.Length - 1)].Name;
@@ -83,16 +120,19 @@ namespace CancelBrawl.Beta
             uint noise = (uint)(track.Seed * 2654435761u) | 1u;
             for (int bar = 0; bar < Bars; bar++)
             {
-                int chord = track.Chords[(bar / 2) % track.Chords.Length];
+                bool sectionB = bar >= SectionBars;
+                int[] chords = sectionB ? (track.ChordsB ?? Shift(track.Chords)) : track.Chords;
+                int chord = chords[(bar / 2) % chords.Length];
                 int rootNote = track.Root + Degree(track, chord);
                 for (int s = 0; s < StepsPerBar; s++)
                 {
                     int at = (bar * StepsPerBar + s) * step;
                     // Fill on the last bar: extra snare hits lead back into the loop.
-                    bool fill = bar == Bars - 1 && s >= 12;
-                    if (track.Kick[s] == 'x') Kick(drums, at);
+                    bool fill = (bar == SectionBars - 1 || bar == Bars - 1) && s >= 12;
+                    if (track.Kick[s] == 'x' || (sectionB && s == 14 && bar % 2 == 1)) Kick(drums, at);
                     if (track.Snare[s] == 'x' || (fill && s % 2 == 0)) Snare(drums, at, ref noise);
                     if (track.Hat[s] == 'x') Hat(drums, at, ref noise, s % 4 == 2 ? 1f : .6f);
+                    else if (sectionB && s % 2 == 1) Hat(drums, at, ref noise, .3f); // B section: busier hats
                     char b = track.Bass[s];
                     if (b != '.')
                     {
@@ -106,7 +146,8 @@ namespace CancelBrawl.Beta
                     for (int voice = 0; voice < 3; voice++)
                         Tone(pad, bar * StepsPerBar * step, step * StepsPerBar * 2, Midi(track.Root + 12 + Degree(track, chord + voice * 2)), 0, .4f, .5f, track.PadLevel * .3f, 0);
                 // Lead: arpeggio of chord tones, or a melody with call (bars 0–3) and answer (4–7, varied).
-                if (track.Arp)
+                // The B section swaps the lead's role: arpeggio tracks get a melody and melodic tracks an arpeggio.
+                if (track.Arp != sectionB)
                 {
                     for (int s = 0; s < StepsPerBar; s += 2)
                     {
@@ -117,7 +158,7 @@ namespace CancelBrawl.Beta
                 }
                 else
                 {
-                    var phrase = new System.Random(track.Seed * 31 + (bar % 4) * 7 + (bar >= 4 && bar % 4 == 3 ? 101 : 0));
+                    var phrase = new System.Random(track.Seed * 31 + (bar % 4) * 7 + (bar % 8 >= 4 && bar % 4 == 3 ? 101 : 0) + (sectionB ? 577 : 0));
                     int position = 0, degree = chord + phrase.Next(0, 3) * 2;
                     while (position < StepsPerBar)
                     {
@@ -152,6 +193,13 @@ namespace CancelBrawl.Beta
                 return;
             }
             for (int i = 0; i < data.Length; i++) data[i] *= gain;
+        }
+
+        private static int[] Shift(int[] chords)
+        {
+            var shifted = new int[chords.Length];
+            for (int i = 0; i < chords.Length; i++) shifted[i] = chords[(i + 1) % chords.Length];
+            return shifted;
         }
 
         private static float Tanh(float x) { float e = Mathf.Exp(2 * x); return (e - 1) / (e + 1); }

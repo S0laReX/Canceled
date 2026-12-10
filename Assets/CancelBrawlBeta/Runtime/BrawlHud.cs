@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace CancelBrawl.Beta
@@ -272,31 +272,33 @@ namespace CancelBrawl.Beta
             GUI.enabled = menuEnabled;
 
             Panel(new Rect(80, 196, 900, 606));
-            // 01 · fighter
-            Label(new Rect(104, 212, 852, 28), "01  TU LUCHADOR  (P1)  ·  elegir otra vez para cambiar de aspecto", body, Muted);
+            // 01 · fighter: one card per character, in the order of the GDD (CH01…CH13), two rows of six.
+            Label(new Rect(104, 208, 852, 28), "01  TU LUCHADOR  (P1)", body, Muted);
             Label(new Rect(560, 118, 440, 24), "Flechas / cruceta: moverse  ·  Enter / A: elegir  ·  ← →: ajustar", small, Muted);
-            // More than five fighters: two rows of four, in the same columns as the arenas (the d-pad moves straight up and down).
-            bool compactCards = BrawlRoster.Count > 5;
-            for (int i = 0; i < BrawlRoster.Count; i++)
+            int columns = Mathf.Max(1, Mathf.CeilToInt(BrawlRoster.Count / 2f));
+            float cardWidth = Mathf.Min(162, (852 - (columns - 1) * 6) / (float)columns);
+            for (int p = 0; p < BrawlRoster.Count; p++)
             {
-                BrawlKit kit = BrawlRoster.Get(i);
-                Rect card = compactCards ? new Rect(104 + (i % 4) * 214, 246 + (i / 4) * 50, 206, 44) : new Rect(104 + i * 172, 246, 162, 92);
-                CharacterCard(card, kit, match.SelectedCharacter == i, i);
+                int index = p < BrawlRoster.SelectOrder.Length ? BrawlRoster.SelectOrder[p] : p;
+                Rect card = new Rect(104 + (p % columns) * (cardWidth + 6), 238 + (p / columns) * 96, cardWidth, 90);
+                CharacterCard(card, BrawlRoster.Get(index), match.SelectedCharacter == index, index);
             }
             BrawlKit chosen = BrawlRoster.Get(match.SelectedCharacter);
-            Label(new Rect(104, 348, 852, 22), $"Fortaleza: {chosen.Strength}   ·   Debilidad: {chosen.Weakness}", small, Paper);
-            Label(new Rect(104, 372, 852, 22),
-                $"Fuerte {chosen.HeavyName}  ·  Especial {chosen.SpecialName}  ·  Recuperación {chosen.RecoveryName}  ·  Super {chosen.SuperName}", small, Muted);
+            Fill(new Rect(104, 432, 852, 46), Card);
+            Fill(new Rect(104, 432, 4, 46), chosen.Accent);
+            Label(new Rect(116, 434, 836, 22), $"{chosen.Name.ToUpperInvariant()}  ·  {chosen.Role}   —   {chosen.Strength}  Débil: {chosen.Weakness}", tiny, Paper);
+            Label(new Rect(116, 455, 836, 22),
+                $"Combo {chosen.JabHits} golpes  ·  Fuerte {chosen.HeavyName}  ·  Especial {chosen.SpecialName}  ·  Recuperación {chosen.RecoveryName}  ·  Super {chosen.SuperName}", tiny, Muted);
 
             // 02 · court
-            Label(new Rect(104, 410, 700, 28), "02  CANCHA", body, Muted);
+            Label(new Rect(104, 484, 700, 26), "02  CANCHA", body, Muted);
             int arenas = match.ArenaCount;
             bool twoRows = arenas > 4; // eight arenas: two rows of four, the description of the selected one beside the heading
             if (twoRows)
-                Label(new Rect(260, 412, 696, 24), BrawlArena.DescriptionOf(match.ArenaIndex, match.UsesStageArt(match.ArenaIndex) || match.IsSideView), small, Muted);
+                Label(new Rect(260, 486, 696, 24), BrawlArena.DescriptionOf(match.ArenaIndex, match.UsesStageArt(match.ArenaIndex) || match.IsSideView), small, Muted);
             for (int i = 0; i < arenas; i++)
             {
-                Rect rect = twoRows ? new Rect(104 + (i % 4) * 214, 444 + (i / 4) * 42, 206, 38) : new Rect(104 + i * 214, 444, 206, 78);
+                Rect rect = twoRows ? new Rect(104 + (i % 4) * 214, 514 + (i / 4) * 38, 206, 34) : new Rect(104 + i * 214, 514, 206, 70);
                 bool selected = match.ArenaIndex == i;
                 Fill(rect, selected ? new Color(Cyan.r * .16f, Cyan.g * .16f, Cyan.b * .16f, 1f) : Card);
                 Fill(new Rect(rect.x, rect.y, 4, rect.height), selected ? Cyan : Muted * .5f);
@@ -304,41 +306,38 @@ namespace CancelBrawl.Beta
                 int arena = i;
                 if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) match.ArenaIndex = arena;
                 Nav("arena-" + i, rect, () => match.ArenaIndex = arena);
-                Label(new Rect(rect.x + 14, rect.y + (twoRows ? 7 : 10), rect.width - 22, 24), BrawlArena.NameOf(i, match.UsesStageArt(i) || match.IsSideView).ToUpperInvariant(), small, selected ? Cyan : Paper);
-                if (!twoRows) Label(new Rect(rect.x + 14, rect.y + 34, rect.width - 22, 40), BrawlArena.DescriptionOf(i, match.UsesStageArt(i)), tiny, Muted);
+                Label(new Rect(rect.x + 14, rect.y + (twoRows ? 5 : 10), rect.width - 22, 24), BrawlArena.NameOf(i, match.UsesStageArt(i) || match.IsSideView).ToUpperInvariant(), small, selected ? Cyan : Paper);
+                if (!twoRows) Label(new Rect(rect.x + 14, rect.y + 34, rect.width - 22, 36), BrawlArena.DescriptionOf(i, match.UsesStageArt(i)), tiny, Muted);
             }
 
             // 03 · rivals
-            Label(new Rect(104, 540, 852, 28), "03  RIVALES  ·  elegir: personaje  ·  clic derecho o ← →: aspecto", body, Muted);
+            Label(new Rect(104, 594, 852, 26), "03  RIVALES  ·  elegir o ← →: cambiar personaje", body, Muted);
             for (int i = 1; i <= 4; i++)
             {
                 int choice = i;
-                Rect countRect = new Rect(104 + (i - 1) * 56, 578, 48, 46);
+                Rect countRect = new Rect(104 + (i - 1) * 56, 624, 48, 46);
                 if (Button(countRect, i.ToString(), match.OpponentCount == i ? Cyan : Muted)) match.OpponentCount = choice;
                 Nav("rivals-" + i, countRect, () => match.OpponentCount = choice);
             }
             int pads = match.LocalCoop ? Mathf.Min(Mathf.Max(0, match.ConnectedPads - (match.P1UsesGamepad ? 1 : 0)), 4) : 0;
             for (int slot = 1; slot <= match.OpponentCount; slot++)
             {
-                Rect chip = new Rect(338 + (slot - 1) * 156, 578, 148, 46);
-                BrawlKit kit = BrawlRoster.Get(match.SlotCharacters[slot]);
+                Rect chip = new Rect(338 + (slot - 1) * 156, 624, 148, 46);
+                int character = match.SlotCharacters[slot];
+                BrawlKit kit = BrawlRoster.Get(character);
                 Fill(chip, Card);
                 Fill(new Rect(chip.x, chip.yMax - 3, chip.width, 3), kit.Accent);
+                int chipSlot = slot;
                 Event click = Event.current;
                 if (click.type == EventType.MouseDown && click.button == 1 && chip.Contains(click.mousePosition))
-                { match.CycleSkin(slot); click.Use(); }
-                int chipSlot = slot;
+                { match.CycleCharacter(chipSlot, -1); click.Use(); }
                 if (GUI.Button(chip, GUIContent.none, GUIStyle.none)) match.CycleCharacter(chipSlot);
-                Nav("rival-" + slot, chip, () => match.CycleCharacter(chipSlot), d => match.CycleSkin(chipSlot));
-                int character = match.SlotCharacters[slot];
-                Label(new Rect(chip.x + 8, chip.y + 4, chip.width * .5f - 8, 20), $"P{slot + 1}  ·  {(slot <= pads ? "MANDO" : "IA")}", tiny, Muted);
-                if (BrawlRoster.SkinCount(character) > 1)
-                    Label(new Rect(chip.x + chip.width * .5f, chip.y + 4, chip.width * .5f - 6, 20),
-                        $"aspecto {BrawlRoster.WrapSkin(character, match.SlotSkins[slot]) + 1}/{BrawlRoster.SkinCount(character)}", tiny, Muted, TextAnchor.UpperRight);
-                Portrait(new Rect(chip.xMax - 30, chip.y + 20, 24, 24), character, match.SlotSkins[slot], kit.Accent);
-                Label(new Rect(chip.x + 8, chip.y + 21, chip.width - 42, 22), match.CharacterName(character), small, Paper);
+                Nav("rival-" + slot, chip, () => match.CycleCharacter(chipSlot), d => match.CycleCharacter(chipSlot, d));
+                Label(new Rect(chip.x + 8, chip.y + 4, chip.width - 42, 20), $"P{slot + 1}  ·  {(slot <= pads ? "MANDO" : "IA")}", tiny, Muted);
+                Portrait(new Rect(chip.xMax - 34, chip.y + 6, 30, 30), character, 0, kit.Accent);
+                Label(new Rect(chip.x + 8, chip.y + 21, chip.width - 44, 22), match.CharacterName(character), small, Paper);
             }
-            Rect coopRect = new Rect(104, 642, 852, 50), p1Rect = new Rect(104, 702, 320, 36);
+            Rect coopRect = new Rect(104, 680, 852, 40), p1Rect = new Rect(104, 728, 320, 32);
             if (Button(coopRect,
                     match.LocalCoop ? "MANDOS LOCALES ACTIVOS  ·  elegir para jugar solo" :
                         "JUGAR SOLO CONTRA IA  ·  elegir para sumar mandos", new Color(.69f, .75f, .86f)))
@@ -351,8 +350,8 @@ namespace CancelBrawl.Beta
             GUI.enabled = menuEnabled;
             string padInfo = $"Mandos: {match.ConnectedPads}.  " + (match.LocalCoop && match.P1UsesGamepad ? "Dos mandos como mínimo para versus." : "Conecta mandos antes de empezar.");
             if (match.RejectedPads > 0) padInfo += $"  {match.RejectedPads} mando(s) sobrante(s) no participan: máximo 5 jugadores.";
-            Label(new Rect(438, 702, 518, 42), padInfo, small, match.RejectedPads > 0 ? Pink : Muted);
-            Label(new Rect(104, 748, 852, 40), $"{match.Settings.startingStocks} vidas  ·  {Mathf.RoundToInt(match.Settings.matchSeconds / 60)} minutos  ·  mayor daño = mayor empuje  ·  partida libre sin rating", small, Muted);
+            Label(new Rect(438, 726, 518, 40), padInfo, small, match.RejectedPads > 0 ? Pink : Muted);
+            Label(new Rect(104, 768, 852, 30), $"{match.Settings.startingStocks} vidas  ·  {Mathf.RoundToInt(match.Settings.matchSeconds / 60)} minutos  ·  mayor daño = mayor empuje  ·  partida libre sin rating", small, Muted);
 
             GUI.enabled = match.CanStartMatch;
             Rect startRect = new Rect(80, 818, 900, 62);
@@ -363,31 +362,20 @@ namespace CancelBrawl.Beta
             DrawOptions(new Rect(1010, 682, 510, 198));
         }
 
+        /// <summary>Select card: big portrait, name and role; the selected one glows in its colour. One model per character.</summary>
         private void CharacterCard(Rect rect, BrawlKit kit, bool selected, int index)
         {
-            Fill(rect, selected ? new Color(kit.Accent.r * .18f, kit.Accent.g * .18f, kit.Accent.b * .18f, 1f) : Card);
-            Fill(new Rect(rect.x, rect.y, 4, rect.height), selected ? kit.Accent : Muted * .5f);
-            // Clicking the selected card again cycles its look.
-            Action choose = () => { if (match.SelectedCharacter == index) match.CycleSkin(0); else match.SelectedCharacter = index; };
+            Color accent = kit.Accent;
+            Fill(rect, selected ? new Color(accent.r * .22f, accent.g * .22f, accent.b * .22f, 1f) : Card);
+            Fill(new Rect(rect.x, rect.yMax - (selected ? 5 : 3), rect.width, selected ? 5 : 3), selected ? accent : accent * .45f);
+            if (selected) Border(rect, 2, accent);
+            Action choose = () => match.SelectedCharacter = index;
             if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) choose();
             Nav("char-" + index, rect, choose);
-            int skins = BrawlRoster.SkinCount(index);
-            string look = selected
-                ? $"{BrawlRoster.SkinName(index, match.SlotSkins[0])}  {match.SlotSkins[0] + 1}/{skins}" + (skins > 1 ? "  ›" : "")
-                : skins > 1 ? $"{skins} aspectos" : "";
-            if (rect.height < 60)
-            {
-                // Compact card: name, then the look when selected (the role otherwise); portrait on the right.
-                Label(new Rect(rect.x + 13, rect.y + 3, rect.width - 60, 22), match.CharacterName(index).ToUpperInvariant(), small, selected ? kit.Accent : Paper);
-                Portrait(new Rect(rect.xMax - 42, rect.y + 4, 36, 36), index, selected ? match.SlotSkins[0] : 0, selected ? kit.Accent : Muted * .6f);
-                Label(new Rect(rect.x + 13, rect.y + 23, rect.width - 60, 20), selected ? look : kit.Role, tiny, selected ? Paper : Muted);
-                return;
-            }
-            Label(new Rect(rect.x + 13, rect.y + 12, rect.width - 18, 26), match.CharacterName(index).ToUpperInvariant(), small, selected ? kit.Accent : Paper);
-            // Portrait of the look that would be played (the chosen one on the selected card).
-            Portrait(new Rect(rect.xMax - 52, rect.y + 38, 44, 44), index, selected ? match.SlotSkins[0] : 0, selected ? kit.Accent : Muted * .6f);
-            Label(new Rect(rect.x + 13, rect.y + 38, rect.width - 70, 24), kit.Role, tiny, Muted);
-            Label(new Rect(rect.x + 13, rect.y + 62, rect.width - 70, 24), look, tiny, selected ? Paper : Muted);
+            float size = Mathf.Min(54, rect.width - 12);
+            Portrait(new Rect(rect.x + (rect.width - size) * .5f, rect.y + 5, size, size), index, 0, selected ? accent : Muted * .6f);
+            Label(new Rect(rect.x + 4, rect.y + size + 6, rect.width - 8, 20), match.CharacterName(index).ToUpperInvariant(), tiny, selected ? accent : Paper, TextAnchor.UpperCenter);
+            Label(new Rect(rect.x + 4, rect.y + size + 22, rect.width - 8, 18), kit.Skins.Length == 0 ? "modelo provisional" : kit.Role, tiny, Muted, TextAnchor.UpperCenter);
         }
 
         private void DrawOptions(Rect rect)
@@ -543,7 +531,7 @@ namespace CancelBrawl.Beta
                 match.IsSideView
                     ? $"{KeyLabel(BrawlAction.MoveLeft)}/{KeyLabel(BrawlAction.MoveRight)} mover · {KeyLabel(BrawlAction.MoveUp)}/{KeyLabel(BrawlAction.MoveDown)} + golpe: arriba/abajo · {KeyLabel(BrawlAction.Jump)} doble salto · " +
                       $"{KeyLabel(BrawlAction.MoveDown)}+{KeyLabel(BrawlAction.Jump)} bajar · {KeyLabel(BrawlAction.Basic)}/{KeyLabel(BrawlAction.Heavy)} básico/fuerte · {KeyLabel(BrawlAction.Special)} poder · " +
-                      $"{KeyLabel(BrawlAction.Recovery)} recuperar · {KeyLabel(BrawlAction.Dodge)} esquiva · {KeyLabel(BrawlAction.Super)} super"
+                      $"{KeyLabel(BrawlAction.Recovery)} recuperar · {KeyLabel(BrawlAction.Dodge)} esquiva (quieto o rodando) · borde: se agarra solo · {KeyLabel(BrawlAction.Super)} super"
                     : $"{MoveLabel()} mover   ·   RATÓN orientar   ·   {KeyLabel(BrawlAction.Jump)} doble salto   ·   {KeyLabel(BrawlAction.Basic)} / {KeyLabel(BrawlAction.Heavy)} básico / fuerte   ·   " +
                       $"{KeyLabel(BrawlAction.Special)} especial   ·   {KeyLabel(BrawlAction.Recovery)} recuperar   ·   {KeyLabel(BrawlAction.Dodge)} esquiva   ·   {KeyLabel(BrawlAction.Super)} super   ·   {KeyLabel(BrawlAction.FastFall)} caer",
                 small, Paper, TextAnchor.MiddleCenter);
@@ -618,15 +606,28 @@ namespace CancelBrawl.Beta
             BrawlFighter[] fighters = match.Fighters == null ? Array.Empty<BrawlFighter>() :
                 (BrawlFighter[])match.Fighters.Clone();
             Array.Sort(fighters, (a, b) => (a == null ? 99 : a.Place).CompareTo(b == null ? 99 : b.Place));
+            // Winner spotlight: big portrait in the winner's colour and their victory line.
+            if (fighters.Length > 0 && fighters[0] != null)
+            {
+                BrawlFighter winner = fighters[0];
+                Color tint = PlayerTint(winner);
+                Rect spot = new Rect(1150, 92, 150, 150);
+                Fill(new Rect(spot.x - 6, spot.y - 6, spot.width + 12, spot.height + 12), new Color(tint.r * .3f, tint.g * .3f, tint.b * .3f, 1));
+                Portrait(spot, winner.CharacterIndex, winner.SkinIndex, tint);
+                Label(new Rect(700, 146, 440, 40), "GANA " + match.CharacterName(winner.CharacterIndex).ToUpperInvariant(), heading, tint, TextAnchor.UpperRight);
+                Label(new Rect(700, 190, 440, 40), "«" + BrawlVoices.Text(VoiceLine.Win, winner.CharacterIndex) + "»", small, Paper, TextAnchor.UpperRight);
+            }
             float y = 280;
             foreach (BrawlFighter fighter in fighters)
             {
                 if (fighter == null) continue;
                 Color accent = fighter.Place == 1 ? Cyan : Muted;
                 Fill(new Rect(300, y, 1000, 72), Card);
+                Fill(new Rect(300, y, 5, 72), PlayerTint(fighter));
                 Label(new Rect(320, y + 14, 82, 44), $"#{fighter.Place}", heading, accent);
-                Label(new Rect(411, y + 10, 440, 30), $"P{fighter.PlayerIndex + 1}  {match.CharacterName(fighter.CharacterIndex)}", heading, PlayerTint(fighter));
-                Label(new Rect(415, y + 44, 440, 20), fighter.IsBot ? "RIVAL IA" : "JUGADOR LOCAL", small, Muted);
+                Portrait(new Rect(400, y + 8, 56, 56), fighter.CharacterIndex, fighter.SkinIndex, PlayerTint(fighter));
+                Label(new Rect(470, y + 10, 400, 30), $"P{fighter.PlayerIndex + 1}  {match.CharacterName(fighter.CharacterIndex)}", heading, PlayerTint(fighter));
+                Label(new Rect(474, y + 44, 400, 20), fighter.IsBot ? "RIVAL IA" : "JUGADOR LOCAL", small, Muted);
                 Label(new Rect(850, y + 10, 430, 28), $"{fighter.Stocks} vidas  ·  {Mathf.RoundToInt(fighter.Damage)}%", body, Paper, TextAnchor.MiddleRight);
                 Label(new Rect(850, y + 42, 430, 22),
                     $"{fighter.KOs} KO  ·  {fighter.SelfDestructs} caídas propias  ·  {Mathf.RoundToInt(fighter.TotalDamageDealt)} daño", small, Muted, TextAnchor.MiddleRight);

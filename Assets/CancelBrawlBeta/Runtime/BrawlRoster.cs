@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace CancelBrawl.Beta
 {
-    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter, Probation, Card }
-    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep, TwoBursts, DoubleWave }
+    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter, Probation, Card, Note, Restricted, Decoy, Restore }
+    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep, TwoBursts, DoubleWave, Ring, Corridor, Flashes, Thrust }
 
     /// <summary>Data that turns an archetype into a fighting kit (GDD §7–8). New fighters add an entry here.</summary>
     public sealed class BrawlKit
@@ -23,8 +23,17 @@ namespace CancelBrawl.Beta
         public float SuperDamageOffset, SuperWindup = .85f, SuperActive = .16f, SuperRange = 6, SuperHeight = 2.5f;
         public float SuperPush = 13, SuperLift = 9;
         public float RecoveryHorizontal = 4, RecoveryVertical = 1, RecoveryAirControl = 1, RecoveryHover;
-        /// <summary>Model folders in Art/Characters this fighter can wear; the first is the default look.</summary>
+        /// <summary>Model folder in Art/Characters (one model per character; empty = provisional primitive figure).</summary>
         public string[] Skins = new string[0];
+        /// <summary>Own neutral combo: number of hits, damage per hit, start-up, and the finisher's extra damage and launch.</summary>
+        public int JabHits = 3;
+        public float JabDamage = 5, JabWindup = .08f, JabRecovery = .16f, JabFinisherBonus = 2, JabFinisherPush = 6, JabFinisherLift = 5;
+        /// <summary>Weight class used by the jab links: light hits push this much (lower = rival stays closer for the next hit).</summary>
+        public float JabPush = 3.6f, JabLift = 3.4f;
+        /// <summary>Pitch multiplier for this fighter's swings and impacts, so every character sounds different.</summary>
+        public float SoundPitch = 1;
+        /// <summary>Painted icon of the special (BrawlPowerSprites id) for bursts and markers.</summary>
+        public string SpecialIcon = "Flash";
     }
 
     public static class BrawlRoster
@@ -33,7 +42,7 @@ namespace CancelBrawl.Beta
         {
             new BrawlKit
             {
-                Name = "Don Decreto", Skins = new[] { "The_Dapper_Tycoon", "Victoria_Vexley" },
+                Name = "Don Decreto", Skins = new[] { "The_Dapper_Tycoon" }, JabHits = 3, JabDamage = 5.5f, JabWindup = .09f, JabFinisherBonus = 3, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .88f, SpecialIcon = "Decreto",
                 Role = "Control frontal", Accent = new Color(.22f, .93f, .93f),
                 Strength = "Interrumpe rutas y disputa pasarelas.", Weakness = "Sus fuertes fallidos dejan exposición.",
                 HeavyName = "Sellazo", SpecialName = "Decreto exprés", RecoveryName = "Subida en las encuestas", SuperName = "Mayoría absoluta",
@@ -45,7 +54,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Lola Loop", Skins = new[] { "Pink_Pop_Princess", "Ruby_Starlight", "Neon_Rebel" },
+                Name = "Lola Loop", Skins = new[] { "Pink_Pop_Princess" }, JabHits = 4, JabDamage = 3.5f, JabWindup = .06f, JabRecovery = .12f, JabFinisherBonus = 2.5f, JabFinisherPush = 5, JabFinisherLift = 6.5f, JabPush = 2.8f, SoundPitch = 1.22f, SpecialIcon = "Etiqueta",
                 Role = "Movilidad y presión aérea", Accent = new Color(1f, .33f, .65f),
                 Strength = "Cambia ángulos y persigue lanzamientos.", Weakness = "Menor resistencia al empuje.",
                 HeavyName = "Barrido frontal", SpecialName = "Ola de hate", RecoveryName = "Tendencia ascendente", SuperName = "Viralización masiva",
@@ -59,7 +68,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Coach Tóxico", Skins = new[] { "Turbo_Max", "Commander_Vex" },
+                Name = "Coach Tóxico", Skins = new[] { "Turbo_Max" }, JabHits = 3, JabDamage = 6, JabWindup = .1f, JabRecovery = .18f, JabFinisherBonus = 4, JabFinisherPush = 8.5f, JabFinisherLift = 5.5f, SoundPitch = .8f, SpecialIcon = "Pesa",
                 Role = "Pelea cercana", Accent = new Color(1f, .62f, .18f),
                 Strength = "Golpes de área corta y gran lanzamiento.", Weakness = "Necesita acercarse y comprometer su posición.",
                 HeavyName = "Repetición cargada", SpecialName = "Serie al fallo", RecoveryName = "Día de pierna", SuperName = "Preentreno nuclear",
@@ -73,7 +82,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Cripto King", Skins = new[] { "Smirking_Tycoon", "The_Regal_Duelist" },
+                Name = "Cripto King", Skins = new[] { "Smirking_Tycoon" }, JabHits = 2, JabDamage = 5, JabWindup = .08f, JabFinisherBonus = 3, JabFinisherPush = 6.5f, JabFinisherLift = 6, SoundPitch = 1.05f, SpecialIcon = "Token",
                 Role = "Proyectiles y zonas", Accent = new Color(1f, .82f, .25f),
                 Strength = "Obliga a cambiar de ruta y controla accesos.", Weakness = "Responde peor a la presión cercana.",
                 HeavyName = "Flecha de mercado", SpecialName = "Token rebote", RecoveryName = "A la luna", SuperName = "Burbuja especulativa",
@@ -87,7 +96,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Tío Antena", Skins = new[] { "Tin_Foil_Fred", "Neon_Mischief" },
+                Name = "Tío Antena", Skins = new[] { "Tin_Foil_Fred" }, JabHits = 3, JabDamage = 4.5f, JabWindup = .1f, JabFinisherBonus = 2, JabFinisherPush = 4, JabFinisherLift = 8, SoundPitch = 1.12f, SpecialIcon = "Senal",
                 Role = "Trampas y desvíos", Accent = new Color(.55f, 1f, .45f),
                 Strength = "Prepara rutas incómodas y ataques angulados.", Weakness = "Sus dispositivos son visibles y requieren preparación.",
                 HeavyName = "Antena dirigida", SpecialName = "Interferencia", RecoveryName = "Me están llevando", SuperName = "La señal definitiva",
@@ -99,11 +108,10 @@ namespace CancelBrawl.Beta
                 SuperPush = 12.5f, SuperLift = 9,
                 RecoveryHorizontal = 5, RecoveryVertical = .75f, RecoveryAirControl = 1, RecoveryHover = .55f
             },
-            // GDD 2.0 §8.2 (D05): the first two future kits, chosen because they reuse traps and straight projectiles.
-            // No production model yet: they play with the provisional primitive figure until their art is approved.
+            // GDD 2.0 §8.2 (D05): future kits. Each uploaded model is its own character (no alternative outfits).
             new BrawlKit
             {
-                Name = "Vera Cláusula",
+                Name = "Vera Cláusula", Skins = new[] { "Victoria_Vexley" }, JabHits = 3, JabDamage = 5, JabWindup = .09f, JabFinisherBonus = 3, JabFinisherPush = 7.5f, JabFinisherLift = 3.5f, SoundPitch = 1.15f, SpecialIcon = "Formularios",
                 Role = "Castigo y control de espacio", Accent = new Color(.72f, .5f, 1f),
                 Strength = "Ocupa pasos estrechos y castiga entradas predecibles.", Weakness = "Reacciona poco en el aire y pierde presión lejos de su marca.",
                 HeavyName = "Reestructuración", SpecialName = "Periodo de prueba", RecoveryName = "Promoción horizontal", SuperName = "Salida por acuerdo",
@@ -117,7 +125,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Rolo Directo",
+                Name = "Rolo Directo", JabHits = 2, JabDamage = 5.5f, JabWindup = .08f, JabFinisherBonus = 2, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .92f, SpecialIcon = "Tarjeta",
                 Role = "Zoning lineal", Accent = new Color(.35f, .55f, 1f),
                 Strength = "Controla pasarelas y castiga aproximaciones rectas.", Weakness = "Muy lateral: el rodeo y la altura lo superan.",
                 HeavyName = "Corte publicitario", SpecialName = "Última hora", RecoveryName = "Conexión en directo", SuperName = "Debate amañado",
@@ -128,10 +136,96 @@ namespace CancelBrawl.Beta
                 Super = SuperStyle.DoubleWave, SuperDamageOffset = 0, SuperWindup = .8f, SuperActive = .75f, SuperRange = 7f, SuperHeight = 2.4f,
                 SuperPush = 12.5f, SuperLift = 9,
                 RecoveryHorizontal = 6, RecoveryVertical = .95f, RecoveryAirControl = .3f
+            },
+            new BrawlKit
+            {
+                Name = "Gloria Bis", Skins = new[] { "Ruby_Starlight" }, JabHits = 3, JabDamage = 4.5f, JabWindup = .1f, JabRecovery = .2f, JabFinisherBonus = 3.5f, JabFinisherPush = 6.5f, JabFinisherLift = 6.5f, SoundPitch = 1.3f, SpecialIcon = "Nota",
+                Role = "Alcance y ritmo", Accent = new Color(1f, .42f, .32f),
+                Strength = "Disuade agrupaciones y castiga acercamientos frontales.", Weakness = "Anticipación larga y espalda descubierta.",
+                HeavyName = "Gira de despedida", SpecialName = "Nota sostenida", RecoveryName = "Último bis", SuperName = "Ovación obligatoria",
+                Resistance = 1f, BasicRange = 2.3f, BasicCone = .1f,
+                HeavyDamageOffset = 1, HeavyPushScale = 1.1f, HeavyWindup = .4f, HeavyRange = 3.1f,
+                Special = SpecialStyle.Note, SpecialDamageOffset = -2, SpecialWindup = .24f, SpecialActive = .32f, SpecialRecovery = .34f,
+                SpecialPush = 8, SpecialLift = 4.5f, SpecialRange = 3.4f, SpecialPreferredRange = new Vector2(1.5f, 3.6f),
+                Super = SuperStyle.Ring, SuperDamageOffset = -1, SuperWindup = .85f, SuperActive = .45f, SuperRange = 7f, SuperHeight = 1.1f,
+                SuperPush = 13, SuperLift = 9.5f,
+                RecoveryHorizontal = 2.5f, RecoveryVertical = 1.12f, RecoveryAirControl = .4f
+            },
+            new BrawlKit
+            {
+                Name = "El Moderador", Skins = new[] { "Commander_Vex" }, JabHits = 2, JabDamage = 6, JabWindup = .11f, JabRecovery = .2f, JabFinisherBonus = 4, JabFinisherPush = 8, JabFinisherLift = 3.5f, SoundPitch = .75f, SpecialIcon = "Prohibido",
+                Role = "Negación de rutas", Accent = new Color(.95f, .22f, .26f),
+                Strength = "Obliga a elegir ruta y castiga la indecisión.", Weakness = "Lento y torpe ante cambios rápidos de altura.",
+                HeavyName = "Fuera de contexto", SpecialName = "Área restringida", RecoveryName = "Revisión superior", SuperName = "Archivo definitivo",
+                Resistance = 1.1f, BasicRange = 2.1f,
+                HeavyDamageOffset = 2, HeavyPushScale = 1.2f, HeavyWindup = .42f, HeavyRange = 3f,
+                Special = SpecialStyle.Restricted, SpecialDamageOffset = 0, SpecialWindup = .3f, SpecialActive = .05f, SpecialRecovery = .3f,
+                SpecialPush = 9, SpecialLift = 7, SpecialRange = 1.4f, SpecialPreferredRange = new Vector2(2, 5.5f),
+                Super = SuperStyle.Corridor, SuperDamageOffset = 1, SuperWindup = .95f, SuperActive = .2f, SuperRange = 8f, SuperHeight = 1.9f,
+                SuperPush = 13.5f, SuperLift = 9,
+                RecoveryHorizontal = 3, RecoveryVertical = 1f, RecoveryAirControl = .45f
+            },
+            new BrawlKit
+            {
+                Name = "Gala Causa", Skins = new[] { "Neon_Rebel" }, JabHits = 4, JabDamage = 3.5f, JabWindup = .06f, JabRecovery = .13f, JabFinisherBonus = 2, JabFinisherPush = 5.5f, JabFinisherLift = 5.5f, JabPush = 2.8f, SoundPitch = 1.18f, SpecialIcon = "Foto",
+                Role = "Movilidad y señuelos", Accent = new Color(.3f, .9f, .78f),
+                Strength = "Provoca fallos y cambia de ángulo mientras prepara espacio.", Weakness = "Peso bajo y poco cierre directo.",
+                HeavyName = "Comunicado definitivo", SpecialName = "Foto de archivo", RecoveryName = "Elevación del discurso", SuperName = "Presencia total",
+                Resistance = .9f, BasicRange = 2f,
+                HeavyDamageOffset = 0, HeavyPushScale = 1f, HeavyWindup = .3f, HeavyRange = 3f,
+                Special = SpecialStyle.Decoy, SpecialDamageOffset = -3, SpecialWindup = .2f, SpecialActive = .05f, SpecialRecovery = .26f,
+                SpecialPush = 6, SpecialLift = 7.5f, SpecialPreferredRange = new Vector2(1.5f, 4),
+                Super = SuperStyle.Flashes, SuperDamageOffset = -1, SuperWindup = .7f, SuperActive = .8f, SuperRange = 6.6f, SuperHeight = 2.4f,
+                SuperPush = 12, SuperLift = 10,
+                RecoveryHorizontal = 7, RecoveryVertical = .9f, RecoveryAirControl = 1.05f
+            },
+            new BrawlKit
+            {
+                Name = "Don Íñigo del Ayer", Skins = new[] { "The_Regal_Duelist" }, JabHits = 3, JabDamage = 4.5f, JabWindup = .07f, JabRecovery = .14f, JabFinisherBonus = 3.5f, JabFinisherPush = 7.5f, JabFinisherLift = 4.5f, SoundPitch = .96f, SpecialIcon = "Estocada",
+                Role = "Espaciado con arma", Accent = new Color(.88f, .62f, .22f),
+                Strength = "Controla un ángulo y castiga ataques fuera de rango.", Weakness = "Sufre a quien lo rodea y se recupera mal en horizontal.",
+                HeavyName = "Exijo satisfacción", SpecialName = "Paso de salón", RecoveryName = "Linaje ascendente", SuperName = "Cuestión de linaje",
+                Resistance = .98f, BasicRange = 2.6f, BasicCone = .45f,
+                HeavyDamageOffset = 2, HeavyPushScale = 1.25f, HeavyWindup = .36f, HeavyRange = 3.8f,
+                Special = SpecialStyle.Dash, SpecialDamageOffset = 1, SpecialWindup = .16f, SpecialActive = .3f, SpecialRecovery = .36f,
+                SpecialPush = 9, SpecialLift = 5.5f, SpecialRange = 2.3f, LungeSpeed = 11, SpecialPreferredRange = new Vector2(2, 5),
+                Super = SuperStyle.Thrust, SuperDamageOffset = 2, SuperWindup = .9f, SuperActive = .2f, SuperRange = 9.5f, SuperHeight = 1.3f,
+                SuperPush = 15, SuperLift = 8,
+                RecoveryHorizontal = 1.6f, RecoveryVertical = 1.15f, RecoveryAirControl = .3f
+            },
+            new BrawlKit
+            {
+                Name = "Null", Skins = new[] { "Neon_Mischief" }, JabHits = 4, JabDamage = 3.2f, JabWindup = .05f, JabRecovery = .11f, JabFinisherBonus = 2, JabFinisherPush = 5, JabFinisherLift = 6, JabPush = 2.6f, SoundPitch = 1.4f, SpecialIcon = "Restaurar",
+                Role = "Reposicionamiento técnico", Accent = new Color(.78f, 1f, .18f),
+                Strength = "Rutas preparadas y engaño posicional.", Weakness = "Peso bajo y poco poder directo.",
+                HeavyName = "Error fatal", SpecialName = "Punto de restauración", RecoveryName = "Escalada de privilegios", SuperName = "Reinicio del relato",
+                Resistance = .88f, BasicRange = 1.85f,
+                HeavyDamageOffset = 1, HeavyPushScale = 1.15f, HeavyWindup = .34f, HeavyRange = 2.6f,
+                Special = SpecialStyle.Restore, SpecialDamageOffset = 0, SpecialWindup = .12f, SpecialActive = .05f, SpecialRecovery = .2f,
+                SpecialPush = 0, SpecialLift = 0, SpecialPreferredRange = new Vector2(99, 99),
+                Super = SuperStyle.Bubble, SuperDamageOffset = 1, SuperWindup = 1f, SuperActive = .15f, SuperRange = 2.4f, SuperHeight = 2.4f,
+                SuperPush = 13.5f, SuperLift = 11,
+                RecoveryHorizontal = 9, RecoveryVertical = .8f, RecoveryAirControl = .7f
             }
         };
 
+        /// <summary>Order of the character select grid: GDD design IDs (CH01…CH13); the fighter without a model goes last.</summary>
+        public static readonly int[] SelectOrder = { 0, 1, 3, 5, 7, 8, 4, 2, 9, 10, 11, 6 };
+
         public static int Count => Kits.Length;
+        /// <summary>Position of a character in <see cref="SelectOrder"/> (characters missing from it go at the end).</summary>
+        public static int OrderOf(int character)
+        {
+            int at = System.Array.IndexOf(SelectOrder, character);
+            return at >= 0 ? at : SelectOrder.Length + character;
+        }
+        /// <summary>The character <paramref name="steps"/> places away in the select order, wrapping around.</summary>
+        public static int Step(int character, int steps)
+        {
+            int n = SelectOrder.Length, at = System.Array.IndexOf(SelectOrder, character);
+            if (at < 0) at = 0;
+            return SelectOrder[(((at + steps) % n) + n) % n];
+        }
         public static BrawlKit Get(int index) => Kits[((index % Kits.Length) + Kits.Length) % Kits.Length];
         public static int SkinCount(int character) => Mathf.Max(1, Get(character).Skins.Length);
         public static int WrapSkin(int character, int skin) { int n = SkinCount(character); return ((skin % n) + n) % n; }

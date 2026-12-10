@@ -45,6 +45,14 @@ namespace CancelBrawl.Beta
             return removed;
         }
         public float HitRadius => radius + Tolerance;
+
+        /// <summary>Removes the pending zones with this name cast by one fighter (El Moderador keeps only one area).</summary>
+        public static void ClearOwner(BrawlFighter owner, string name)
+        {
+            for (int i = Active.Count - 1; i >= 0; i--)
+                if (Active[i] is BrawlZone zone && zone.Owner == owner && zone.name == name)
+                { zone.gameObject.SetActive(false); Destroy(zone.gameObject); }
+        }
         public float Height => height;
         public float Remaining => Mathf.Max(0, delay - elapsed);
 
@@ -89,6 +97,10 @@ namespace CancelBrawl.Beta
                 if (inside) token.Hit(fighter, flat.sqrMagnitude > .01f ? flat.normalized : Owner.Facing);
             }
             if (BrawlImpactFx.Instance) BrawlImpactFx.Instance.Impact(transform.position + Vector3.up * .6f, Owner.PlayerColor, ImpactTier.Super, Vector3.up);
+            bool special = name == BrawlFighter.RestrictedLabel;
+            BrawlPowerSprites.Burst(special ? "Prohibido" : BrawlPowerSprites.ForSuper(Owner.Kit.Super), transform.position + Vector3.up * (sphere ? 0 : .9f),
+                special ? .8f : 1.1f, Owner.PlayerColor, special ? 2 : 5, 3.2f, .65f);
+            if (special) { BrawlFeedback.Sound("hit-heavy"); Destroy(gameObject); return; }
             BrawlAudio.Play("super", Owner.CharacterIndex, Owner.PlayerIndex);
             match.Shake(.35f);
             Destroy(gameObject);
@@ -107,7 +119,11 @@ namespace CancelBrawl.Beta
         public const float BelowReach = .4f, AboveReach = 1.3f;
         /// <summary>Probation rectangle: half width, arming time (the warning), lifetime.</summary>
         public const float ProbationHalfWidth = 1.2f, ProbationArmTime = .45f, ProbationLifetime = 8f;
-        private float age;
+        private float age, halfWidth = ProbationHalfWidth, lifetime = ProbationLifetime, armTime = ProbationArmTime;
+        /// <summary>Gala Causa's cutout: a narrow, short-lived probation-style trap.</summary>
+        public const float DecoyHalfWidth = .7f, DecoyArmTime = .3f, DecoyLifetime = 4.5f;
+        public bool Decoy { get; private set; }
+        public float HalfWidth => halfWidth;
         private Transform pulse;
         private Renderer stack;
         private Color ownerColor;
@@ -115,8 +131,8 @@ namespace CancelBrawl.Beta
         public bool Probation { get; private set; }
         public bool Destructible => Probation;
         public bool Broken { get; private set; }
-        public override float Radius => Probation ? ProbationHalfWidth : TriggerRadius;
-        public bool Armed => age >= (Probation ? ProbationArmTime : ArmTime);
+        public override float Radius => Probation ? halfWidth : TriggerRadius;
+        public bool Armed => age >= (Probation ? armTime : ArmTime);
 
         public static BrawlTrap CreateProbation(BrawlMatch owner, BrawlAttackToken activation, Vector3 floor)
         {
@@ -139,6 +155,40 @@ namespace CancelBrawl.Beta
                 post.transform.localScale = new Vector3(.08f, .6f, .08f);
                 post.GetComponent<Renderer>().sharedMaterial = BrawlFeedback.Material(trap.ownerColor);
             }
+            var icon = BrawlPowerSprites.Attach(obj.transform, "Formularios", .7f, trap.ownerColor, 0, .06f);
+            if (icon) icon.localPosition = new Vector3(0, .85f, -.3f);
+            return trap;
+        }
+
+        /// <summary>
+        /// Gala Causa's "Foto de archivo" (GDD 2.0 §8.10): a destructible cutout. A weak projectile that reaches it is
+        /// stopped (and breaks it); once armed, the first rival that walks into it gets a single flash pop.
+        /// </summary>
+        public static BrawlTrap CreateDecoy(BrawlMatch owner, BrawlAttackToken activation, Vector3 floor)
+        {
+            var obj = new GameObject("Foto de archivo");
+            obj.transform.position = floor;
+            var trap = obj.AddComponent<BrawlTrap>();
+            trap.match = owner; trap.token = activation; trap.Probation = true; trap.Decoy = true;
+            trap.halfWidth = DecoyHalfWidth; trap.armTime = DecoyArmTime; trap.lifetime = DecoyLifetime;
+            trap.ownerColor = activation.Source.PlayerColor;
+            var board = GameObject.CreatePrimitive(PrimitiveType.Cube); board.name = "Recorte";
+            Object.Destroy(board.GetComponent<Collider>());
+            board.transform.SetParent(obj.transform, false); board.transform.localPosition = Vector3.up * .85f;
+            board.transform.localScale = new Vector3(DecoyHalfWidth * 1.6f, 1.6f, .06f);
+            trap.stack = board.GetComponent<Renderer>(); trap.stack.sharedMaterial = BrawlFeedback.Material(new Color(.55f, .56f, .6f));
+            var frame = GameObject.CreatePrimitive(PrimitiveType.Cube); frame.name = "Marco";
+            Object.Destroy(frame.GetComponent<Collider>());
+            frame.transform.SetParent(obj.transform, false); frame.transform.localPosition = new Vector3(0, .85f, .04f);
+            frame.transform.localScale = new Vector3(DecoyHalfWidth * 1.8f, 1.8f, .03f);
+            frame.GetComponent<Renderer>().sharedMaterial = BrawlFeedback.Material(new Color(.95f, .95f, .97f));
+            var stand = GameObject.CreatePrimitive(PrimitiveType.Cube); stand.name = "Soporte";
+            Object.Destroy(stand.GetComponent<Collider>());
+            stand.transform.SetParent(obj.transform, false); stand.transform.localPosition = new Vector3(0, .05f, 0);
+            stand.transform.localScale = new Vector3(DecoyHalfWidth * 2, .1f, .4f);
+            stand.GetComponent<Renderer>().sharedMaterial = BrawlFeedback.Material(trap.ownerColor);
+            var photo = BrawlPowerSprites.Attach(obj.transform, "Foto", 1.45f, trap.ownerColor);
+            if (photo) photo.localPosition = new Vector3(0, .85f, -.12f);
             return trap;
         }
 
@@ -160,7 +210,7 @@ namespace CancelBrawl.Beta
                 {
                     Vector2 at = new Vector2(trap.transform.position.x, trap.transform.position.y);
                     // Nearest point of the stack to the attacker, so a swing at its edge counts.
-                    at.x = Mathf.Clamp(root.x, at.x - ProbationHalfWidth, at.x + ProbationHalfWidth);
+                    at.x = Mathf.Clamp(root.x, at.x - trap.halfWidth, at.x + trap.halfWidth);
                     if (BrawlMoveData.Overlaps(box, root, facingSign, at)) trap.Break();
                 }
         }
@@ -172,7 +222,7 @@ namespace CancelBrawl.Beta
                 if (Active[i] is BrawlTrap trap && trap.Destructible && trap.Owner != source)
                 {
                     Vector3 d = point - trap.transform.position;
-                    if (Mathf.Abs(d.x) <= ProbationHalfWidth + reach * .5f && d.y > -.2f && d.y < 1.2f && Mathf.Abs(d.z) < 1.5f) { trap.Break(); return true; }
+                    if (Mathf.Abs(d.x) <= trap.halfWidth + reach * .5f && d.y > -.2f && d.y < (trap.Decoy ? 1.8f : 1.2f) && Mathf.Abs(d.z) < 1.5f) { trap.Break(); return true; }
                 }
             return false;
         }
@@ -195,6 +245,8 @@ namespace CancelBrawl.Beta
             BrawlFeedback.Circle(obj.transform, TriggerRadius, color, Quaternion.identity, .05f, .04f);
             trap.pulse = new GameObject("Pulso").transform; trap.pulse.SetParent(obj.transform, false);
             BrawlFeedback.Circle(trap.pulse, 1, color, Quaternion.identity, .03f, .05f);
+            var signal = BrawlPowerSprites.Attach(obj.transform, "Senal", .55f, color, 0, .05f);
+            if (signal) signal.localPosition = new Vector3(0, 1.45f, -.2f);
             return trap;
         }
 
@@ -204,7 +256,7 @@ namespace CancelBrawl.Beta
             if (match.Phase != MatchPhase.Playing) return;
             age += Time.fixedDeltaTime;
             if (pulse) pulse.localScale = Vector3.one * (TriggerRadius * Mathf.Repeat(age * 1.4f, 1f));
-            if (age >= (Probation ? ProbationLifetime : Lifetime)) { Destroy(gameObject); return; }
+            if (age >= (Probation ? lifetime : Lifetime)) { Destroy(gameObject); return; }
             if (!Armed) return;
             if (Probation) { ProbationStep(); return; }
             foreach (var fighter in match.Fighters)
@@ -227,8 +279,8 @@ namespace CancelBrawl.Beta
             {
                 if (!Valid(fighter, Owner)) continue;
                 Vector3 d = fighter.transform.position - transform.position;
-                bool inside = (match.IsSideView ? Mathf.Abs(d.x) - BrawlMoveData.HurtboxHalfWidth <= ProbationHalfWidth
-                                                : Vector3.ProjectOnPlane(d, Vector3.up).magnitude <= ProbationHalfWidth + .3f)
+                bool inside = (match.IsSideView ? Mathf.Abs(d.x) - BrawlMoveData.HurtboxHalfWidth <= halfWidth
+                                                : Vector3.ProjectOnPlane(d, Vector3.up).magnitude <= halfWidth + .3f)
                               && d.y > -BelowReach && d.y < AboveReach;
                 if (!inside) continue;
                 // The burst pushes away from the middle of the rectangle: one single burst, then the trap is spent.

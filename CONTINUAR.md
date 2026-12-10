@@ -4,6 +4,15 @@
 
 **Empezar por `CHECKLIST_2p5D.md`**, que ahora sigue las 63 tareas del **GDD 2.0** (`Docs/Produccion_2026-11-22/FUNADOS_GDD_2.0.docx`, vigente desde el 22/11/2026). Los apartados 0.5.1/0.5.0/0.4.1 siguientes son historial.
 
+## Relevo 0.8.0 (un modelo por personaje, plataformas, poderes, música, interfaz)
+
+- Decisión del usuario (09/12/2026): **no correr suites ni pruebas** hasta que diga que todo está implementado; solo compilar.
+- 12 personajes, uno por modelo (sin atuendos): ver `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`. Orden de selección en `BrawlRoster.SelectOrder`.
+- Combo propio por kit (`BrawlKit.Jab*`), sonido propio (`SoundPitch`, `BrawlAudio.Pitched`), ícono del especial (`SpecialIcon`).
+- Plataformas: borde, caída indefensa, DI, pausa de impacto por daño, esquiva en el sitio, retraso al aterrizar (`BrawlFighter`).
+- Íconos de poderes en `BrawlPowerSprites`; música de 16 compases, 18 pistas (`BrawlMusic.AltStart`, `ResultsTrack`).
+- Al correr las suites: revisar comprobaciones que asumían 7 personajes, 3 golpes de combo o atuendos (Menu, KitMatrix, Anim, Read, Music, Hud).
+
 ## Relevo 0.7.8 (Vera Cláusula y Rolo Directo, D05)
 
 - Versión 0.7.8. Recuento sin cambios: 53/63. La casilla D05 sigue abierta (faltan seis kits).

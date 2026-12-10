@@ -245,6 +245,21 @@ namespace CancelBrawl.Beta
 
         public static void Play(string kind) => Play(kind, -1, -1);
 
+        /// <summary>Effect name played at a character's own pitch: <c>swing~122</c> is the swing at 1.22×.</summary>
+        public static string Pitched(string kind, float pitch)
+        {
+            int cents = Mathf.RoundToInt(Mathf.Clamp(pitch, .5f, 2f) * 100);
+            return cents == 100 ? kind : kind + "~" + cents;
+        }
+
+        private static string StripPitch(string kind, out float pitch)
+        {
+            pitch = 1; int tilde = kind.IndexOf('~');
+            if (tilde < 0) return kind;
+            if (int.TryParse(kind.Substring(tilde + 1), out int cents)) pitch = cents / 100f;
+            return kind.Substring(0, tilde);
+        }
+
         /// <summary>With a speaker (<paramref name="character"/> ≥ 0), the KO and super lines are that character's, subtitled.</summary>
         public static void Play(string kind, int character, int player)
         {
@@ -287,16 +302,17 @@ namespace CancelBrawl.Beta
         /// <summary>Layered effects from <see cref="BrawlSfxSynth"/>; <c>hit</c> is the light hit. Null for the older beeps.</summary>
         private static AudioClip BuildLayered(string kind)
         {
-            string name = kind == "hit" ? "hit-light" : kind;
+            string name = StripPitch(kind == "hit" ? "hit-light" : kind, out float own);
             int step = 0, hash = name.IndexOf('#');
             if (hash > 0) { int.TryParse(name.Substring(hash + 1), out step); name = name.Substring(0, hash); }
             if (!BrawlSfxSynth.Handles(name)) return null;
-            float[] data = BrawlSfxSynth.Build(name, ComboPitch(step));
+            float[] data = BrawlSfxSynth.Build(name, ComboPitch(step) * own);
             var clip = AudioClip.Create(kind, data.Length, 1, BrawlSfxSynth.Rate, false); clip.SetData(data, 0); return clip;
         }
 
-        private static AudioClip BuildEffect(string kind)
+        private static AudioClip BuildEffect(string named)
         {
+            string kind = StripPitch(named, out float own);
             float frequency = kind == "jump" ? 530 : kind == "hit" ? 120 : kind == "ko" ? 85 : kind == "ready" ? 880 :
                 kind == "super" ? 180 : kind == "warning" ? 420 : kind == "bounce" ? 700 : kind == "trap" ? 300 : 230;
             float duration = kind == "ko" ? .4f : kind == "warning" ? .25f : kind == "bounce" ? .06f : .12f;
@@ -304,9 +320,9 @@ namespace CancelBrawl.Beta
             for (int i = 0; i < count; i++)
             {
                 float t = i / 22050f; float u = (float)i / count;
-                data[i] = Mathf.Sin(t * frequency * (kind == "jump" ? 1 + u : 1 - u * .35f) * Mathf.PI * 2) * (1 - u) * Mathf.Min(1, u * 25) * .6f;
+                data[i] = Mathf.Sin(t * frequency * own * (kind == "jump" ? 1 + u : 1 - u * .35f) * Mathf.PI * 2) * (1 - u) * Mathf.Min(1, u * 25) * .6f;
             }
-            var clip = AudioClip.Create(kind, count, 1, 22050, false); clip.SetData(data, 0); return clip;
+            var clip = AudioClip.Create(named, count, 1, 22050, false); clip.SetData(data, 0); return clip;
         }
 
         /// <summary>Short soft click: menu focus, confirm and pause.</summary>

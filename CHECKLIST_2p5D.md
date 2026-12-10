@@ -4,7 +4,7 @@ Fuente: **GDD 2.0 (combate lateral 2.5D), sección 15** — `Docs/Produccion_202
 
 `[x]` = implementado con evidencia técnica (pruebas automáticas de la versión indicada), **no** aceptado con personas. `[ ]` = pendiente. **⧗** = implementado en 0.6.0, pero su verificación automática en 2.5D aún no se ha ejecutado: no se marca hasta que pasen las suites. No equiparar cantidad de pruebas con casillas cerradas.
 
-Recuento: **53 de 63** marcadas (20 del GDD 2.0 + 33 desde 0.6.0). Ninguna en ⧗. Evidencia vigente 0.7.7 (`Evidence/Production-0.7.7`): 23 suites, ver `Evidence/Production-0.7.7/suites.txt`. La 0.7.8 añade dos kits y tiene evidencia parcial: 14 suites en `Evidence/Production-0.7.8/suites.txt`; faltan las de rendimiento y arenas.
+Recuento: **53 de 63** marcadas (20 del GDD 2.0 + 33 desde 0.6.0). Ninguna en ⧗. Evidencia vigente 0.7.7 (`Evidence/Production-0.7.7`): 23 suites, ver `Evidence/Production-0.7.7/suites.txt`. La 0.7.8 añade dos kits y tiene evidencia parcial: 14 suites en `Evidence/Production-0.7.8/suites.txt`; faltan las de rendimiento y arenas. La 0.8.0 (12 personajes, borde, música e interfaz) solo se compiló: las suites se correrán al final, cuando el usuario lo indique.
 
 ## Instrucciones para el siguiente agente
 
@@ -149,7 +149,8 @@ Recuento: **53 de 63** marcadas (20 del GDD 2.0 + 33 desde 0.6.0). Ninguna en �
 ## Expansión (después de la vertical slice)
 
 - [ ] Ocho kits restantes, de dos en dos (D05)
-  - 0.7.8, primer par: **Vera Cláusula** (rectángulo de prueba destructible y doble ráfaga suelo/media altura) y **Rolo Directo** (tarjetas rectas, máximo dos, y debate con dos oleadas). Ficha en `Docs/Produccion_2026-12-07/Kits_Vera_Rolo.md`. Son jugables con la figura provisional: falta su arte (requiere aprobar el coste de Meshy) y calibrarlos con personas. Se adelantaron al paso «Aceptar los cinco kits con personas» a petición del usuario. Faltan seis kits.
+  - 0.7.8, primer par: **Vera Cláusula** (rectángulo de prueba destructible y doble ráfaga suelo/media altura) y **Rolo Directo** (tarjetas rectas, máximo dos, y debate con dos oleadas). Ficha en `Docs/Produccion_2026-12-07/Kits_Vera_Rolo.md`. Son jugables con la figura provisional: falta su arte (requiere aprobar el coste de Meshy) y calibrarlos con personas. Se adelantaron al paso «Aceptar los cinco kits con personas» a petición del usuario.
+  - 0.8.0: cada modelo subido pasa a ser un personaje propio (sin atuendos). Nuevos kits **Gloria Bis**, **El Moderador**, **Gala Causa**, **Don Íñigo del Ayer** y **Null**; Vera usa Victoria_Vexley. 12 personajes jugables, combos propios por personaje. Falta Don Monopolio (sin modelo) y calibrar con personas. Sin suites por decisión del usuario. Detalle en `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`.
 - [ ] Juego local completo de 13 personajes y 8 arenas (CIERRE-460 a 467)
 - [ ] Investigación online con puerta de viabilidad (D06)
 

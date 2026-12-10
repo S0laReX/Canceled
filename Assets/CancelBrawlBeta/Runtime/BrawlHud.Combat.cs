@@ -175,6 +175,7 @@ namespace CancelBrawl.Beta
             if (stocks == 0) Label(new Rect(column, rect.y + 40, columnWidth, 20), $"PUESTO {fighter.Place}", tiny, Paper);
             bool missing = (match.MissingDeviceMask & (1 << fighter.PlayerIndex)) != 0;
             string status = missing ? "SIN MANDO" : fighter.Eliminated ? "" : fighter.IsRespawning ? "VOLVIENDO" :
+                fighter.Hanging ? "EN EL BORDE" : fighter.Helpless ? "SIN RECUPERACIÓN" :
                 match.IsTraining && fighter.PlayerIndex == 1 ? "OBJETIVO" : fighter.IsBot ? "IA" : "HUMANO";
             if (status.Length > 0) Label(new Rect(column, rect.y + 66, columnWidth, 20), status, tiny, missing ? Pink : Muted);
             // «Escándalo» bar.
@@ -183,7 +184,10 @@ namespace CancelBrawl.Beta
             Label(new Rect(rect.x + rect.width * .4f, rect.y + 92, rect.width * .6f - 12, 16),
                 ready ? "SUPER LISTO" : Mathf.FloorToInt(fighter.Meter) + "", tiny, ready ? Pink : Muted, TextAnchor.UpperRight);
             Fill(new Rect(rect.x + 12, rect.y + 110, rect.width - 24, 6), Track);
-            Fill(new Rect(rect.x + 12, rect.y + 110, (rect.width - 24) * Mathf.Clamp01(fighter.Meter / 100f), 6), ready ? Pink : accent);
+            // A ready super pulses so it reads at a glance.
+            Color bar = ready ? Color.Lerp(Pink, Paper, .5f + .5f * Mathf.Sin(Time.unscaledTime * 9)) : accent;
+            Fill(new Rect(rect.x + 12, rect.y + 110, (rect.width - 24) * Mathf.Clamp01(fighter.Meter / 100f), 6), bar);
+            if (ready) Border(new Rect(rect.x + 10, rect.y + 108, rect.width - 20, 10), 1, bar);
         }
 
         /// <summary>Combo counter beside the attacker (under its badge), for every fighter with a live combo.</summary>

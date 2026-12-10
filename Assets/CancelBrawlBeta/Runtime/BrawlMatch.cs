@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.7.8";
+        public const string ProductionVersion = "0.8.0";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -40,17 +40,20 @@ namespace CancelBrawl.Beta
             set
             {
                 int character = ((value % BrawlRoster.Count) + BrawlRoster.Count) % BrawlRoster.Count;
-                // Rivals rotate through the rest of the roster so a five-player match shows the whole cast.
-                for (int i = 0; i < MaxPlayers; i++) SlotCharacters[i] = (character + i) % BrawlRoster.Count;
+                // Rivals follow P1 in the select order, so a five-player match shows a spread of the cast.
+                for (int i = 0; i < MaxPlayers; i++) SlotCharacters[i] = BrawlRoster.Step(character, i);
                 for (int i = 0; i < MaxPlayers; i++) SlotSkins[i] = 0;
             }
         }
         /// <summary>Look chosen for every slot (index into the kit's Skins). Repeated fighters get distinct looks at match start.</summary>
         public int[] SlotSkins { get; } = { 0, 0, 0, 0, 0 };
 
-        public void CycleCharacter(int slot)
+        public void CycleCharacter(int slot) => CycleCharacter(slot, 1);
+
+        /// <summary>Next (or previous) character for a rival slot, in the order of the select grid.</summary>
+        public void CycleCharacter(int slot, int direction)
         {
-            SlotCharacters[slot] = (SlotCharacters[slot] + 1) % BrawlRoster.Count;
+            SlotCharacters[slot] = BrawlRoster.Step(SlotCharacters[slot], direction < 0 ? -1 : 1);
             SlotSkins[slot] = 0;
         }
 
@@ -264,7 +267,8 @@ namespace CancelBrawl.Beta
             ArenaIndex = Mathf.Clamp(ArenaIndex, 0, ArenaCount - 1);
             BuildArena(ArenaIndex);
             if (BrawlBackgroundGrade.Enabled) BrawlBackgroundGrade.Apply(Arena, groupCamera.View); else BrawlBackgroundGrade.Off(); // GDD §9, at load only
-            BrawlAudio.PlayMusic(BrawlMusic.ArenaTrack(ArenaIndex)); BrawlSubtitles.Clear();
+            // Each arena has two themes; a round picks one, so consecutive rounds vary.
+            BrawlAudio.PlayMusic(BrawlMusic.ArenaTrack(ArenaIndex, AutomatedTest ? 0 : UnityEngine.Random.Range(0, 2))); BrawlSubtitles.Clear();
             int count = IsTraining ? 2 : Mathf.Clamp(OpponentCount + 1, 2, MaxPlayers);
             Fighters = new BrawlFighter[count];
             var targets = new Transform[count];
@@ -676,7 +680,7 @@ namespace CancelBrawl.Beta
             if (survivors <= 1)
             {
                 if (last != null) last.Place = 1;
-                Phase = MatchPhase.Results; ClearInputs(); SayWinner();
+                Phase = MatchPhase.Results; ClearInputs(); SayWinner(); BrawlAudio.PlayMusic(BrawlMusic.ResultsTrack);
             }
         }
 
@@ -689,7 +693,7 @@ namespace CancelBrawl.Beta
             {
                 alive[i].Place = i > 0 && alive[i].Stocks == alive[i - 1].Stocks && Mathf.Abs(alive[i].Damage - alive[i - 1].Damage) < .0001f ? alive[i - 1].Place : i + 1;
             }
-            Phase = MatchPhase.Results; ClearInputs(); SayWinner();
+            Phase = MatchPhase.Results; ClearInputs(); SayWinner(); BrawlAudio.PlayMusic(BrawlMusic.ResultsTrack);
         }
 
         /// <summary>GDD §10: the winner's line (and subtitle) over the results screen.</summary>
