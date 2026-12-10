@@ -14,7 +14,7 @@ Ya no hay atuendos alternativos: cada modelo subido es un personaje con su combo
 | 3 | Cripto King (CH03) | Smirking_Tycoon | 2 golpes | Token rebote | Burbuja especulativa |
 | 4 | Tío Antena (CH07) | Tin_Foil_Fred | 3 golpes, lanza arriba | Interferencia (emisor) | La señal definitiva |
 | 5 | Vera Cláusula (CH04) | Victoria_Vexley | 3 golpes | Periodo de prueba | Salida por acuerdo |
-| 6 | Rolo Directo (CH11) | (sin modelo, figura provisional) | 2 golpes | Última hora (tarjetas) | Debate amañado |
+| 6 | Rolo Directo (CH11) | Rolo_Directo (0.8.1) | 2 golpes | Última hora (tarjetas) | Debate amañado |
 | 7 | Gloria Bis (CH05) | Ruby_Starlight | 3 golpes lentos | Nota sostenida (cono corto) | Ovación obligatoria (anillo bajo que se expande en 3 pasos; se esquiva con altura) |
 | 8 | El Moderador (CH06) | Commander_Vex | 2 golpes pesados | Área restringida (zona pequeña que pulsa una vez; una activa) | Archivo definitivo (corredor frontal barrido una vez) |
 | 9 | Gala Causa (CH09) | Neon_Rebel | 4 golpes rápidos | Foto de archivo (recorte destructible que para proyectiles; un destello al primer rival) | Presencia total (3 flashes en orden con huecos) |
@@ -23,7 +23,8 @@ Ya no hay atuendos alternativos: cada modelo subido es un personaje con su combo
 
 - La pantalla de selección muestra 12 tarjetas en dos filas de seis, en el orden del GDD (CH01→CH13); Rolo va al final por no tener modelo.
 - Los rivales se eligen en ese mismo orden (← → o clic derecho para retroceder).
-- Don Monopolio (CH10) no tiene modelo y no se implementó.
+- 0.8.1: **Don Monopolio (CH10)**, ranura 12, modelo Don_Monopolio. Combo de 2 golpes muy pesados; especial *Oferta irrechazable* (moneda pesada en arco corto, una activa); super *Compra del entorno* (sector frontal ancho con aviso largo de 1,2 s; detrás de él es seguro); recuperación lenta con planeo (paraguas); resistencia 1,28. Rolo Directo recibe su modelo. Son 13 personajes, todos con modelo.
+- Modelos de Rolo y Don Monopolio generados en Meshy desde texto (meshy-t2.5, 30 créditos). Están de pie y en pose T para el esqueleto del juego; el asiento móvil de Don Monopolio del GDD no se incluyó para no romper el esqueleto.
 
 ## Jugabilidad de plataformas de lucha
 
@@ -59,5 +60,4 @@ Golpes al aire, saltos, esquivas y recuperaciones suenan con el tono de cada per
 ## Pendiente
 
 - Suites (al final, cuando el usuario lo indique). Las comprobaciones que esperaban 7 personajes o los atuendos pueden necesitar ajuste entonces.
-- Modelo para Rolo Directo y Don Monopolio (Meshy requiere aprobar el coste).
 - Calibración con personas.

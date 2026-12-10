@@ -506,6 +506,7 @@ namespace CancelBrawl.Beta
                 case SuperStyle.Corridor:
                 case SuperStyle.Flashes:
                 case SuperStyle.Thrust:
+                case SuperStyle.Contracts:
                     // Announced bands: every band is shown now and fires from where the super was cast.
                     BrawlWaves.Create(match, attackToken, position, Facing, BrawlWaves.For(Kit, attack.Windup, attack.Active)); break;
             }
@@ -517,7 +518,7 @@ namespace CancelBrawl.Beta
         public const int MaxCards = 2;
         public const string CardLabel = "Tarjeta";
         public const float SideSafeRadius = 1.4f;
-        public const string RestrictedLabel = "Área restringida";
+        public const string RestrictedLabel = "Área restringida", CoinLabel = "Moneda";
         /// <summary>Null's restore point: how long it waits for the second press.</summary>
         public const float RestoreSeconds = 6f;
         private GameObject restoreMarker;
@@ -651,6 +652,13 @@ namespace CancelBrawl.Beta
                         BrawlFeedback.Sound("trap"); break;
                     case SpecialStyle.Restore:
                         UseRestorePoint(); break;
+                    case SpecialStyle.Coin:
+                    {
+                        // One heavy coin in a short arc: a new one replaces the previous.
+                        foreach (var old in BrawlProjectile.Of(this, CoinLabel)) Destroy(old.gameObject);
+                        BrawlProjectile.Create(match, attackToken, muzzle + Vector3.up * .3f, Facing, PlayerColor, CoinLabel, new Vector3(.5f, .5f, .5f), 8f, 1.6f, 0, 6.5f);
+                        OwnSound("swing"); break;
+                    }
                     case SpecialStyle.Card:
                     {
                         // At most two cards: a third replaces the oldest.

@@ -16,6 +16,9 @@ MonoBehaviour:
   - id: Commander_Vex
     model: {fileID: 919132149155446097, guid: ff6207fe6198fcf4faf8e8d2d9fea7d8, type: 3}
     albedo: {fileID: 2800000, guid: 9437f79d7b16428469c24b66791327fb, type: 3}
+  - id: Don_Monopolio
+    model: {fileID: 919132149155446097, guid: 60451c63eea06c4478226dfe2efa5243, type: 3}
+    albedo: {fileID: 2800000, guid: 84acdb2dfecd9a941a2642567f719509, type: 3}
   - id: Neon_Mischief
     model: {fileID: 919132149155446097, guid: 62050f9f43e179a45a3c00ce2e1361dc, type: 3}
     albedo: {fileID: 2800000, guid: 94eefc6d07f03a94ea2aead45f39f1be, type: 3}
@@ -25,6 +28,9 @@ MonoBehaviour:
   - id: Pink_Pop_Princess
     model: {fileID: 919132149155446097, guid: 8dd0e5de17ffe0a4e91933d8dc5c5082, type: 3}
     albedo: {fileID: 2800000, guid: d2c315f7a758d6742868514c3ef883fa, type: 3}
+  - id: Rolo_Directo
+    model: {fileID: 919132149155446097, guid: e830893ffe5c24740b00d51b460449bf, type: 3}
+    albedo: {fileID: 2800000, guid: 6a147499b484f34478deb13943408421, type: 3}
   - id: Ruby_Starlight
     model: {fileID: 919132149155446097, guid: c6a3f889b45017b4e9cf85370297f45e, type: 3}
     albedo: {fileID: 2800000, guid: e82682e0cc7dc6a4b9a29f4e49789369, type: 3}

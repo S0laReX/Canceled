@@ -18,7 +18,7 @@ namespace CancelBrawl.Beta
         public static readonly string[] Ids =
         {
             "Decreto", "Etiqueta", "Token", "Tarjeta", "Nota", "Prohibido", "Flash", "Estocada", "Panel", "Foto",
-            "Formularios", "Restaurar", "Burbuja", "Senal", "Sello", "Pesa"
+            "Formularios", "Restaurar", "Burbuja", "Senal", "Sello", "Pesa", "Moneda"
         };
 
         public static Sprite Get(string id)
@@ -56,6 +56,7 @@ namespace CancelBrawl.Beta
                 case "Etiqueta": return "Etiqueta";
                 case "Token": return "Token";
                 case "Tarjeta": return "Tarjeta";
+                case "Moneda": return "Moneda";
                 default: return null;
             }
         }
@@ -76,6 +77,7 @@ namespace CancelBrawl.Beta
                 case SuperStyle.Corridor: return "Panel";
                 case SuperStyle.Flashes: return "Flash";
                 case SuperStyle.Thrust: return "Estocada";
+                case SuperStyle.Contracts: return "Decreto";
                 default: return "Flash";
             }
         }
@@ -202,6 +204,10 @@ namespace CancelBrawl.Beta
                 case "Sello":
                     c.RoundRect(44, 70, 84, 112, 10, new Color(.55f, .35f, .2f));
                     c.Rect(30, 44, 98, 70, new Color(.4f, .25f, .15f)); c.Rect(22, 26, 106, 44, Red);
+                    break;
+                case "Moneda":
+                    c.Circle(64, 64, 54, GoldDark); c.Circle(64, 64, 47, Gold); c.Ring(64, 64, 40, 3, GoldDark);
+                    c.Rect(58, 30, 70, 98, GoldDark); c.Rect(42, 70, 86, 80, GoldDark); c.Rect(42, 48, 86, 58, GoldDark);
                     break;
                 case "Pesa":
                     c.Rect(20, 58, 108, 70, Steel);

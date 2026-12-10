@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace CancelBrawl.Beta
 {
-    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter, Probation, Card, Note, Restricted, Decoy, Restore }
-    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep, TwoBursts, DoubleWave, Ring, Corridor, Flashes, Thrust }
+    public enum SpecialStyle { Plate, TagBurst, Dash, BounceToken, Emitter, Probation, Card, Note, Restricted, Decoy, Restore, Coin }
+    public enum SuperStyle { Fan, Zone, GroundWave, Bubble, SafeSweep, TwoBursts, DoubleWave, Ring, Corridor, Flashes, Thrust, Contracts }
 
     /// <summary>Data that turns an archetype into a fighting kit (GDD §7–8). New fighters add an entry here.</summary>
     public sealed class BrawlKit
@@ -125,7 +125,7 @@ namespace CancelBrawl.Beta
             },
             new BrawlKit
             {
-                Name = "Rolo Directo", JabHits = 2, JabDamage = 5.5f, JabWindup = .08f, JabFinisherBonus = 2, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .92f, SpecialIcon = "Tarjeta",
+                Name = "Rolo Directo", Skins = new[] { "Rolo_Directo" }, JabHits = 2, JabDamage = 5.5f, JabWindup = .08f, JabFinisherBonus = 2, JabFinisherPush = 7, JabFinisherLift = 4, SoundPitch = .92f, SpecialIcon = "Tarjeta",
                 Role = "Zoning lineal", Accent = new Color(.35f, .55f, 1f),
                 Strength = "Controla pasarelas y castiga aproximaciones rectas.", Weakness = "Muy lateral: el rodeo y la altura lo superan.",
                 HeavyName = "Corte publicitario", SpecialName = "Última hora", RecoveryName = "Conexión en directo", SuperName = "Debate amañado",
@@ -206,11 +206,25 @@ namespace CancelBrawl.Beta
                 Super = SuperStyle.Bubble, SuperDamageOffset = 1, SuperWindup = 1f, SuperActive = .15f, SuperRange = 2.4f, SuperHeight = 2.4f,
                 SuperPush = 13.5f, SuperLift = 11,
                 RecoveryHorizontal = 9, RecoveryVertical = .8f, RecoveryAirControl = .7f
+            },
+            new BrawlKit
+            {
+                Name = "Don Monopolio", Skins = new[] { "Don_Monopolio" }, JabHits = 2, JabDamage = 6.5f, JabWindup = .12f, JabRecovery = .22f, JabFinisherBonus = 4.5f, JabFinisherPush = 9, JabFinisherLift = 4, JabPush = 4, SoundPitch = .7f, SpecialIcon = "Moneda",
+                Role = "Peso pesado lento", Accent = new Color(.25f, .7f, .35f),
+                Strength = "Resiste mucho y castiga la mala distancia.", Weakness = "Grande, lento en vertical y con recuperación expuesta.",
+                HeavyName = "Adquisición hostil", SpecialName = "Oferta irrechazable", RecoveryName = "Rescate privado", SuperName = "Compra del entorno",
+                Resistance = 1.28f, BasicRange = 2.2f,
+                HeavyDamageOffset = 4, HeavyPushScale = 1.35f, HeavyWindup = .46f, HeavyRange = 3.1f,
+                Special = SpecialStyle.Coin, SpecialDamageOffset = 3, SpecialWindup = .3f, SpecialActive = .05f, SpecialRecovery = .38f,
+                SpecialPush = 9.5f, SpecialLift = 6, SpecialPreferredRange = new Vector2(3, 7),
+                Super = SuperStyle.Contracts, SuperDamageOffset = 3, SuperWindup = 1.2f, SuperActive = .2f, SuperRange = 7.5f, SuperHeight = 3.4f,
+                SuperPush = 15, SuperLift = 9.5f,
+                RecoveryHorizontal = 2.2f, RecoveryVertical = .82f, RecoveryAirControl = .5f, RecoveryHover = .8f
             }
         };
 
-        /// <summary>Order of the character select grid: GDD design IDs (CH01…CH13); the fighter without a model goes last.</summary>
-        public static readonly int[] SelectOrder = { 0, 1, 3, 5, 7, 8, 4, 2, 9, 10, 11, 6 };
+        /// <summary>Order of the character select grid: GDD design IDs (CH01…CH13).</summary>
+        public static readonly int[] SelectOrder = { 0, 1, 3, 5, 7, 8, 4, 2, 9, 12, 6, 10, 11 };
 
         public static int Count => Kits.Length;
         /// <summary>Position of a character in <see cref="SelectOrder"/> (characters missing from it go at the end).</summary>

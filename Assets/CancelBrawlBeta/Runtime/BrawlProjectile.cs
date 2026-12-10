@@ -12,7 +12,10 @@ namespace CancelBrawl.Beta
         private BrawlMatch match;
         private BrawlAttackToken token;
         private Vector3 direction;
-        private float remaining, speed;
+        private float remaining, speed, arc;
+        private Vector3 arcVelocity;
+        /// <summary>Gravity applied to arcing projectiles (Don Monopolio's coin).</summary>
+        public const float ArcGravity = 22f;
         public int BouncesLeft { get; private set; }
         public BrawlFighter Source => token?.Source;
         /// <summary>Live projectiles, oldest first (Rolo Directo keeps at most two cards).</summary>
@@ -29,7 +32,7 @@ namespace CancelBrawl.Beta
         }
 
         public static BrawlProjectile Create(BrawlMatch owner, BrawlAttackToken activation, Vector3 position, Vector3 forward, Color color,
-            string label, Vector3 scale, float speed = 12, float lifetime = 1.15f, int bounces = 0)
+            string label, Vector3 scale, float speed = 12, float lifetime = 1.15f, int bounces = 0, float arc = 0)
         {
             var obj = GameObject.CreatePrimitive(bounces > 0 ? PrimitiveType.Cylinder : PrimitiveType.Cube); obj.name = label;
             var collider = obj.GetComponent<Collider>(); collider.enabled = false; Destroy(collider);
@@ -43,13 +46,14 @@ namespace CancelBrawl.Beta
             {
                 Destroy(obj.GetComponent<MeshRenderer>()); Destroy(obj.GetComponent<MeshFilter>());
                 obj.transform.localScale = Vector3.one;
-                float size = label == "Decreto" ? .95f : label == "Etiqueta" ? .55f : .65f;
-                float spin = label == "Token" ? 300 : label == "Tarjeta" ? (forward.x < 0 ? 520 : -520) : 0;
+                float size = label == "Decreto" ? .95f : label == "Etiqueta" ? .55f : label == "Moneda" ? .8f : .65f;
+                float spin = label == "Token" || label == "Moneda" ? 300 : label == "Tarjeta" ? (forward.x < 0 ? 520 : -520) : 0;
                 BrawlPowerSprites.Attach(obj.transform, icon, size, color, spin, label == "Decreto" ? .05f : 0);
             }
             var projectile = obj.AddComponent<BrawlProjectile>();
             projectile.match = owner; projectile.token = activation; projectile.direction = forward.normalized;
             projectile.speed = speed; projectile.remaining = lifetime; projectile.BouncesLeft = bounces;
+            projectile.arc = arc; projectile.arcVelocity = forward.normalized * speed + Vector3.up * arc;
             return projectile;
         }
 
@@ -60,6 +64,11 @@ namespace CancelBrawl.Beta
             // A cast omits initial overlaps: a projectile born against a wall must still stop.
             if (Physics.CheckSphere(transform.position, Radius, 1, QueryTriggerInteraction.Ignore))
             { BrawlFeedback.Burst(transform.position, token.Source.PlayerColor, 3); Destroy(gameObject); return; }
+            if (arc > 0)
+            {
+                arcVelocity.y -= ArcGravity * Time.fixedDeltaTime;
+                direction = arcVelocity.normalized; speed = arcVelocity.magnitude;
+            }
             float distance = speed * Time.fixedDeltaTime;
             Vector3 next = transform.position + direction * distance;
             if (Physics.SphereCast(transform.position, Radius, direction, out RaycastHit hit, distance, 1, QueryTriggerInteraction.Ignore))

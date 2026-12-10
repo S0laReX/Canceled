@@ -150,7 +150,7 @@ Recuento: **53 de 63** marcadas (20 del GDD 2.0 + 33 desde 0.6.0). Ninguna en �
 
 - [ ] Ocho kits restantes, de dos en dos (D05)
   - 0.7.8, primer par: **Vera Cláusula** (rectángulo de prueba destructible y doble ráfaga suelo/media altura) y **Rolo Directo** (tarjetas rectas, máximo dos, y debate con dos oleadas). Ficha en `Docs/Produccion_2026-12-07/Kits_Vera_Rolo.md`. Son jugables con la figura provisional: falta su arte (requiere aprobar el coste de Meshy) y calibrarlos con personas. Se adelantaron al paso «Aceptar los cinco kits con personas» a petición del usuario.
-  - 0.8.0: cada modelo subido pasa a ser un personaje propio (sin atuendos). Nuevos kits **Gloria Bis**, **El Moderador**, **Gala Causa**, **Don Íñigo del Ayer** y **Null**; Vera usa Victoria_Vexley. 12 personajes jugables, combos propios por personaje. Falta Don Monopolio (sin modelo) y calibrar con personas. Sin suites por decisión del usuario. Detalle en `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`.
+  - 0.8.0: cada modelo subido pasa a ser un personaje propio (sin atuendos). Nuevos kits **Gloria Bis**, **El Moderador**, **Gala Causa**, **Don Íñigo del Ayer** y **Null**; Vera usa Victoria_Vexley. 12 personajes jugables, combos propios por personaje. 0.8.1: Don Monopolio y modelo de Rolo generados en Meshy; **13 personajes, todos con modelo**. Falta calibrar con personas. Sin suites por decisión del usuario. Detalle en `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`.
 - [ ] Juego local completo de 13 personajes y 8 arenas (CIERRE-460 a 467)
 - [ ] Investigación online con puerta de viabilidad (D06)
 

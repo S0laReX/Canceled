@@ -7,6 +7,7 @@
 ## Relevo 0.8.0 (un modelo por personaje, plataformas, poderes, música, interfaz)
 
 - Decisión del usuario (09/12/2026): **no correr suites ni pruebas** hasta que diga que todo está implementado; solo compilar.
+- 0.8.1: Don Monopolio (ranura 12, moneda en arco `BrawlProjectile` arc, super `SuperStyle.Contracts`) y modelo de Rolo; 13 personajes.
 - 12 personajes, uno por modelo (sin atuendos): ver `Docs/Produccion_2026-12-09/Cambios_0.8.0.md`. Orden de selección en `BrawlRoster.SelectOrder`.
 - Combo propio por kit (`BrawlKit.Jab*`), sonido propio (`SoundPitch`, `BrawlAudio.Pitched`), ícono del especial (`SpecialIcon`).
 - Plataformas: borde, caída indefensa, DI, pausa de impacto por daño, esquiva en el sitio, retraso al aterrizar (`BrawlFighter`).

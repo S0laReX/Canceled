@@ -41,7 +41,7 @@ namespace CancelBrawl.Beta
 
         /// <summary>Supers resolved by announced bands.</summary>
         public static bool Uses(SuperStyle style) => style == SuperStyle.TwoBursts || style == SuperStyle.DoubleWave
-            || style == SuperStyle.Ring || style == SuperStyle.Corridor || style == SuperStyle.Flashes || style == SuperStyle.Thrust;
+            || style == SuperStyle.Ring || style == SuperStyle.Corridor || style == SuperStyle.Flashes || style == SuperStyle.Thrust || style == SuperStyle.Contracts;
 
         public static Band[] For(BrawlKit kit, float windup, float active)
         {
@@ -67,6 +67,9 @@ namespace CancelBrawl.Beta
                         new Band { At = windup + active * .5f, Near = r * .46f, Far = r * .68f, Bottom = -.4f, Top = h, Name = "Flash 2" },
                         new Band { At = windup + active, Near = r * .78f, Far = r, Bottom = -.4f, Top = h, Name = "Flash 3" },
                     };
+                case SuperStyle.Contracts:
+                    // Don Monopolio: a wide sector in front, long warning, contracts rain once; behind him is safe.
+                    return new[] { new Band { At = windup, Near = .7f, Far = r, Bottom = -.4f, Top = h, Name = "Compra del entorno" } };
                 case SuperStyle.Thrust:
                     // Don Íñigo: one long, low thrust; jumping over it or standing behind him is safe.
                     return new[] { new Band { At = windup, Near = .5f, Far = r, Bottom = -.4f, Top = h, Name = "Cuestión de linaje" } };

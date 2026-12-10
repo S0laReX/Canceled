@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         private struct Profile { public float Pitch, Formant, Syllable, Vibrato; }
 
         // BrawlRoster order: Don Decreto, Lola Loop, Coach Tóxico, Cripto King, Tío Antena, Vera Cláusula, Rolo Directo,
-        // Gloria Bis, El Moderador, Gala Causa, Don Íñigo del Ayer, Null.
+        // Gloria Bis, El Moderador, Gala Causa, Don Íñigo del Ayer, Null, Don Monopolio.
         private static readonly Profile[] Profiles =
         {
             new Profile { Pitch = 104, Formant = .9f, Syllable = .115f, Vibrato = .015f },
@@ -36,6 +36,7 @@ namespace CancelBrawl.Beta
             new Profile { Pitch = 224, Formant = 1.14f, Syllable = .072f, Vibrato = .018f },
             new Profile { Pitch = 112, Formant = .95f, Syllable = .1f, Vibrato = .035f },
             new Profile { Pitch = 168, Formant = 1.05f, Syllable = .058f, Vibrato = .01f },
+            new Profile { Pitch = 78, Formant = .84f, Syllable = .14f, Vibrato = .05f },
         };
 
         private static readonly string[] KoLines =
@@ -44,7 +45,7 @@ namespace CancelBrawl.Beta
             "¡Vendo, vendo, vendo!", "¡Me cortaron la señal!",
             "¡Esto quedará en tu expediente!", "¡Volvemos después de la pausa!",
             "¡Nadie aplaude mi salida!", "¡Contenido no disponible!", "¡Esto no era para la foto!",
-            "¡Qué vulgaridad, la gravedad!", "¡Error cuatrocientos cuatro!",
+            "¡Qué vulgaridad, la gravedad!", "¡Error cuatrocientos cuatro!", "¡Llamen a mis abogados!",
         };
         private static readonly string[] WinLines =
         {
@@ -52,7 +53,7 @@ namespace CancelBrawl.Beta
             "Compren mientras está barato.", "Yo ya lo sabía.",
             "Gracias por su colaboración.", "Y eso es todo por hoy.",
             "Otra más, que el público lo pide.", "Debate cerrado.", "Ya lo subí con su etiqueta.",
-            "Satisfacción obtenida.", "Sistema restaurado.",
+            "Satisfacción obtenida.", "Sistema restaurado.", "Esta arena ya es mía.",
         };
 
         public static int CharacterCount => Profiles.Length;
