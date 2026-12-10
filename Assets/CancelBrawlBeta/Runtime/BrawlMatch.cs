@@ -7,7 +7,7 @@ namespace CancelBrawl.Beta
 {
     /// <summary>Runs before projectiles and zones so a whole physics step shares one hit window (SYS-045).</summary>
     [DefaultExecutionOrder(-100)]
-    public sealed class BrawlMatch : MonoBehaviour
+    public sealed partial class BrawlMatch : MonoBehaviour
     {
         public const int MaxPlayers = 5;
         public const string Version = "0.3.0";
@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.8.9";
+        public const string ProductionVersion = "0.9.0";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -219,6 +219,8 @@ namespace CancelBrawl.Beta
 
         public void StartMatch()
         {
+            if (IsOnline || BrawlOnline.InRoom) { BrawlOnline.RequestStart(); return; }
+            if (BrawlOnline.PanelOpen && Phase == MatchPhase.Menu) return;
             if (!CanStartMatch) return;
             IsTraining = false;
             BeginRound();
@@ -239,7 +241,7 @@ namespace CancelBrawl.Beta
 
         public void StartTraining()
         {
-            if (!CanStartTraining) return;
+            if (IsOnline || BrawlOnline.InRoom || !CanStartTraining) return;
             IsTraining = true;
             BeginRound();
         }
@@ -273,7 +275,7 @@ namespace CancelBrawl.Beta
             Fighters = new BrawlFighter[count];
             var targets = new Transform[count];
             Vector3[] spawns = Arena.SpawnPoints;
-            Devices.Configure(count, LocalCoop, P1UsesGamepad, IsTraining);
+            Devices.Configure(count, !IsOnline && LocalCoop, P1UsesGamepad, IsTraining);
             DevicePause = false;
             for (int i = 0; i < count; i++)
             {
@@ -281,7 +283,7 @@ namespace CancelBrawl.Beta
                 fighterObject.transform.position = spawns[i % spawns.Length];
                 var fighter = fighterObject.AddComponent<BrawlFighter>();
                 resolvedSkins[i] = ResolveSkin(i, count);
-                fighter.Configure(this, settings, i, SlotCharacters[i], resolvedSkins[i], !IsTraining && !Devices.IsHuman(i), BrawlHudPalette.Player(i, ColorBlindPalette));
+                fighter.Configure(this, settings, i, SlotCharacters[i], resolvedSkins[i], SlotIsBot(i), BrawlHudPalette.Player(i, ColorBlindPalette));
                 Fighters[i] = fighter; targets[i] = fighter.transform;
             }
             RemainingTime = settings.matchSeconds; CountdownRemaining = 3; SimTime = 0;
@@ -305,6 +307,7 @@ namespace CancelBrawl.Beta
             BrawlAudio.Poll();
             if (RemapListening) { PollRemap(); return; }
             if (AutomatedTest) return;
+            if (UpdateOnline()) return;
             var keys = Keyboard.current;
             bool pause = keys != null && keys.escapeKey.wasPressedThisFrame;
             foreach (var pad in Gamepad.all)
@@ -314,6 +317,7 @@ namespace CancelBrawl.Beta
             }
             // Enter/A in menus belong to the focused control (BrawlHud navigation, SYS-070); Start is a shortcut to play.
             if (Phase == MatchPhase.Menu && BrawlCredits.Open) { if (pause) BrawlCredits.Close(); return; }
+            if (Phase == MatchPhase.Menu && BrawlOnline.PanelOpen) { if (keys != null && keys.escapeKey.wasPressedThisFrame) BrawlOnline.PanelOpen = false; return; }
             if (Phase == MatchPhase.Menu || Phase == MatchPhase.Results) { if (pause && !(keys != null && keys.escapeKey.wasPressedThisFrame)) StartMatch(); return; }
             if (pause && (Phase == MatchPhase.Playing || Phase == MatchPhase.Paused || Phase == MatchPhase.Countdown)) { TogglePause(); return; }
             if (Phase != MatchPhase.Playing) return;
@@ -601,6 +605,7 @@ namespace CancelBrawl.Beta
         private void FixedUpdate()
         {
             PollDevices();
+            if (Role == NetRole.Client) { ClientStep(); return; }
             if (Phase == MatchPhase.Countdown)
             {
                 CountdownRemaining -= Time.fixedDeltaTime;
@@ -672,9 +677,7 @@ namespace CancelBrawl.Beta
                     continue;
                 }
                 BrawlFighter credited = fighter.LoseStock();
-                string who = "P" + (fighter.PlayerIndex + 1);
-                string by = credited != null ? "P" + (credited.PlayerIndex + 1) + " EXPULSA A " + who : who + " CAE SOLO";
-                Announce(by + (fighter.Eliminated ? "  ·  FUERA DE LA PARTIDA" : "  ·  PIERDE UNA VIDA"), 2);
+                AnnounceKo(fighter, credited);
                 Shake(.45f);
                 if (fighter.Eliminated) finalLosses.Add(fighter);
             }
@@ -714,6 +717,7 @@ namespace CancelBrawl.Beta
 
         public void TogglePause()
         {
+            if (IsOnline) return; // the room keeps playing; Esc twice leaves it
             if (Phase == MatchPhase.Playing || Phase == MatchPhase.Countdown)
             { resumePhase = Phase; Phase = MatchPhase.Paused; ClearInputs(); BrawlAudio.Play("ui-pause"); }
             else if (Phase == MatchPhase.Paused && MissingDeviceMask == 0)
@@ -723,7 +727,7 @@ namespace CancelBrawl.Beta
         public void PollDevices()
         {
             if (Phase != MatchPhase.Playing && Phase != MatchPhase.Countdown && Phase != MatchPhase.Paused) return;
-            if (MissingDeviceMask == 0) return;
+            if (IsOnline || MissingDeviceMask == 0) return;
             DevicePause = true;
             if (Phase != MatchPhase.Paused) { resumePhase = Phase; Phase = MatchPhase.Paused; }
             ClearInputs();

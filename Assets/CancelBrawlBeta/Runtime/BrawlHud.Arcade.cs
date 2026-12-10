@@ -129,6 +129,9 @@ namespace CancelBrawl.Beta
             Rect credits = new Rect(1350, 77, 170, 36);
             if (SmallButton(credits, "CRÉDITOS", ArcadeCream)) BrawlCredits.Show();
             Nav("credits", credits, BrawlCredits.Show);
+            Rect online = new Rect(1170, 77, 170, 36);
+            if (SmallButton(online, "EN LÍNEA", Cyan)) OpenOnline();
+            Nav("online", online, OpenOnline);
             Label(new Rect(80, 166, 900, 28), "01 / ELIGE TU POLÉMICA", arcadeHeading, Paper);
             bool enabled = GUI.enabled;
             GUI.enabled = match.CanStartTraining;
@@ -313,12 +316,13 @@ namespace CancelBrawl.Beta
                 Label(new Rect(95, y + 8, 70, 52), "#" + fighter.Place, arcadeHeading, fighter.Place == 1 ? ArcadeYellow : Paper);
                 Portrait(new Rect(174, y + 7, 59, 59), fighter.CharacterIndex, fighter.SkinIndex, accent);
                 Label(new Rect(247, y + 7, 380, 34), $"P{fighter.PlayerIndex + 1} / {match.CharacterName(fighter.CharacterIndex).ToUpperInvariant()}", arcadeHeading, Paper);
-                Label(new Rect(250, y + 44, 350, 24), fighter.IsBot ? "RIVAL IA" : "JUGADOR LOCAL", small, accent);
+                Label(new Rect(250, y + 44, 350, 24), match.IsOnline ? (BrawlOnline.Kinds[fighter.PlayerIndex] == NetSlotKind.Bot ? "RIVAL IA" : fighter.PlayerIndex == match.LocalSlot ? "TÚ" : "JUGADOR EN LÍNEA") : fighter.IsBot ? "RIVAL IA" : "JUGADOR LOCAL", small, accent);
                 Label(new Rect(635, y + 8, 302, 25), $"{fighter.Stocks} vidas · {Mathf.RoundToInt(fighter.Damage)}%", small, Paper, TextAnchor.MiddleRight);
                 Label(new Rect(635, y + 40, 302, 24), $"{fighter.KOs} KO · {fighter.SelfDestructs} caídas · {Mathf.RoundToInt(fighter.TotalDamageDealt)} daño", tiny, Muted, TextAnchor.MiddleRight);
                 y += 86;
             }
             Rect rematch = new Rect(64, 727, 520, 70), back = new Rect(610, 727, 420, 70);
+            if (match.IsOnline) { DrawOnlineResultsButtons(rematch, back); return; }
             if (Button(rematch, "¡REVANCHA!  /  ENTER · A", ArcadeRed)) match.StartMatch();
             Nav("rematch", rematch, match.StartMatch);
             if (Button(back, "CAMBIAR LUCHADOR O CANCHA", Paper)) match.ReturnToMenu();

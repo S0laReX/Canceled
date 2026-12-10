@@ -253,6 +253,7 @@ namespace CancelBrawl.Beta
         // ───────────────────────── Menu ─────────────────────────
         private void DrawMenu()
         {
+            if (match.IsProduction && ShowOnline) { DrawOnline(); return; }
             if (match.IsProduction) { DrawArcadeMenu(); return; }
             if (!portraitsWarmed) { Portraits.Prewarm(); portraitsWarmed = true; }
             Fill(new Rect(80, 46, 65, 5), Cyan);

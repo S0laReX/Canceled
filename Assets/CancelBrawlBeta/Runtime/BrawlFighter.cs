@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CancelBrawl.Beta
 {
     [RequireComponent(typeof(CharacterController))]
-    public sealed class BrawlFighter : MonoBehaviour
+    public sealed partial class BrawlFighter : MonoBehaviour
     {
         public BrawlKit Kit { get; private set; }
         public string DisplayName => Kit.Name;
@@ -463,7 +463,7 @@ namespace CancelBrawl.Beta
                 }
             }
             if (kind == AttackKind.Basic || kind == AttackKind.Heavy) AssistFacing(attack.Range);
-            attackTime = 0; attacking = true; activeStarted = false; attackToken = new BrawlAttackToken(this, attack);
+            attackTime = 0; attacking = true; activeStarted = false; attackToken = new BrawlAttackToken(this, attack); AttackSerial++;
             Vector3 position = transform.position;
             if (match.IsSideView && AttackVertical != 0 && (kind == AttackKind.Basic || kind == AttackKind.Heavy))
                 BrawlFeedback.Burst(position + Vector3.up * (AttackVertical > 0 ? 1.6f : .25f), PlayerColor, 5);
