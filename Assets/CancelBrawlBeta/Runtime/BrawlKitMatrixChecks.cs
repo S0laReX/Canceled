@@ -6,13 +6,28 @@ namespace CancelBrawl.Beta
 {
     /// <summary>
     /// GDD 2.0 §6/§8.1 acceptance matrix (2.5D, CombatLab): special, recovery and super of every kit when it hits,
-    /// misses, is interrupted, is paused, is used from a platform and from the stage edge. 18 cases per kit (seven kits).
+    /// misses, is interrupted, is paused, is used from a platform and from the stage edge. 18 cases per kit (every kit of the roster).
     /// </summary>
     public static class BrawlKitMatrixChecks
     {
         private const float PlatformY = 2.65f, Edge = 7.4f;
-        private static readonly float[] SpecialReach = { 3, 3, 3, 3, 1.6f, 3, 3 };
-        private static readonly float[] SuperReach = { 3, 3.6f, 3, 3, 3, 3, 3 };
+        /// <summary>Distance at which the kit's special reliably connects in the lab (shared with the side power checks).</summary>
+        public static float SpecialReach(int kit)
+        {
+            switch (BrawlRoster.Get(kit).Special)
+            {
+                case SpecialStyle.Emitter: return 1.6f;
+                case SpecialStyle.Decoy: return 1.4f;      // the rival stands where the cut-out lands
+                case SpecialStyle.Restricted: return 3.2f; // centre of the restricted area
+                case SpecialStyle.Coin: return 5.5f;       // the coin's arc comes down to chest height here
+                default: return 3;
+            }
+        }
+
+        private static float SuperReach(int kit) => kit == 1 ? 3.6f : 3;
+
+        /// <summary>Specials that never damage on their own (Null's restore point moves the caster back instead).</summary>
+        public static bool SpecialDealsDamage(int kit) => BrawlRoster.Get(kit).Special != SpecialStyle.Restore;
 
         public static IEnumerator Run(BrawlMatch match, Action<bool, string> check, string output)
         {
@@ -23,10 +38,25 @@ namespace CancelBrawl.Beta
                 for (int kit = 0; kit < BrawlRoster.Count; kit++)
                 {
                     string name = match.CharacterName(kit);
+                    if (!SpecialDealsDamage(kit))
+                    {
+                        // Restore point: the first use marks the spot, the second brings the caster back to it.
+                        yield return Setup(match, kit, new Vector3(-2, .05f, 0), new Vector3(6, .05f, 0));
+                        Cast(match, false, Vector2.right); yield return new WaitForSeconds(Duration(match, kit, false));
+                        for (float t = 0; t < .6f; t += Time.fixedDeltaTime) { Caster(match).Submit(new BrawlCommand { Move = Vector2.right }); yield return new WaitForFixedUpdate(); }
+                        Caster(match).ClearInput(); yield return new WaitForSeconds(.2f);
+                        float moved = Caster(match).transform.position.x;
+                        Cast(match, false, Vector2.right); yield return new WaitForSeconds(Duration(match, kit, false));
+                        check(moved > -1 && Mathf.Abs(Caster(match).transform.position.x + 2) < .3f && Target(match).Damage == 0,
+                            $"{name} · especial · punto de restauración: el segundo uso devuelve al punto marcado sin dañar");
+                    }
                     foreach (bool super in new[] { false, true })
                     {
+                        if (!super && !SpecialDealsDamage(kit)) continue;
                         string ability = super ? "super" : "especial";
-                        float reach = super ? SuperReach[kit] : SpecialReach[kit];
+                        float reach = super ? SuperReach(kit) : SpecialReach(kit);
+                        bool coin = !super && BrawlRoster.Get(kit).Special == SpecialStyle.Coin;
+                        bool decoy = !super && BrawlRoster.Get(kit).Special == SpecialStyle.Decoy;
                         float wait = Duration(match, kit, super);
                         var result = new bool[1];
 
@@ -58,9 +88,10 @@ namespace CancelBrawl.Beta
                         check(frozen && Target(match).Damage > 0, $"{name} · {ability} · pausa: se congela y al reanudar conecta");
 
                         // From a raised platform, against a rival on the same platform.
-                        yield return Setup(match, kit, new Vector3(3.3f, PlatformY, 0), new Vector3(5.9f, PlatformY, 0));
+                        // The coin arcs over a rival on the same platform: from the platform it lands on one below, to the left.
+                        yield return Setup(match, kit, new Vector3(3.3f, PlatformY, 0), coin ? new Vector3(-4.4f, .05f, 0) : new Vector3(decoy ? 3.3f + reach : 5.9f, PlatformY, 0));
                         bool standing = Caster(match).Grounded && Caster(match).transform.position.y > 2.4f;
-                        Cast(match, super, Vector2.right);
+                        Cast(match, super, coin ? Vector2.left : Vector2.right);
                         // A strong hit from a platform can ring the target out; CombatLab then resets its damage, so keep the peak.
                         peak = 0;
                         for (float t = 0; t < wait; t += Time.fixedDeltaTime) { yield return new WaitForFixedUpdate(); peak = Mathf.Max(peak, Target(match).Damage); }

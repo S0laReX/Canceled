@@ -48,8 +48,17 @@ namespace CancelBrawl.Beta
                 check(hud.FocusId == "arena-1", "Cruceta mueve el foco a la cancha de la derecha");
                 yield return Press(pad, GamepadButton.South);
                 check(match.ArenaIndex == 1, "A elige la cancha enfocada");
-                // Above the second arena: its column in the lowest row of fighter cards (two rows of four once there are more than five).
-                int above = BrawlRoster.Count > 5 ? 1 + 4 * ((BrawlRoster.Count - 1 - 1) / 4) : 1;
+                // Above the second arena: the fighter card of the lowest row whose centre is closest to it (the layout changes with the roster).
+                int above = -1;
+                Rect arenaRect = hud.FocusRect("arena-1") ?? default; float lowest = float.MinValue, nearest = float.MaxValue;
+                foreach (string id in hud.FocusableIds) if (id.StartsWith("char-")) lowest = Mathf.Max(lowest, (hud.FocusRect(id) ?? default).center.y);
+                foreach (string id in hud.FocusableIds)
+                {
+                    if (!id.StartsWith("char-")) continue;
+                    Rect card = hud.FocusRect(id) ?? default;
+                    float dx = Mathf.Abs(card.center.x - arenaRect.center.x);
+                    if (Mathf.Abs(card.center.y - lowest) < 1 && dx < nearest) { nearest = dx; above = int.Parse(id.Substring(5)); }
+                }
                 yield return Tap(keys, Key.UpArrow);
                 check(hud.FocusId == "char-" + above, $"Flecha arriba lleva al luchador alineado encima (char-{above})");
                 yield return Tap(keys, Key.Enter);

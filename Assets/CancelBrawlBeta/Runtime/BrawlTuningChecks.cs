@@ -128,7 +128,8 @@ namespace CancelBrawl.Beta
                     north.Submit(new BrawlCommand { Aim = match.IsSideView ? Vector2.left : Vector2.down, Basic = true });
                     yield return new WaitForSeconds(.45f);
                     south.ClearInput(); north.ClearInput();
-                    traded[round] = Mathf.Abs(south.Damage - settings.basicDamage) < .01f && Mathf.Abs(north.Damage - settings.basicDamage) < .01f &&
+                    float jab = settings.Attack(AttackKind.Basic, south.CharacterIndex, 0).Damage; // mirror match: both throw the first hit of the same jab
+                    traded[round] = Mathf.Abs(south.Damage - jab) < .01f && Mathf.Abs(north.Damage - jab) < .01f &&
                                     south.LastAttacker == north && north.LastAttacker == south;
                 }
                 check(traded[0], "Intercambio simultáneo: ambos reciben el golpe (P1 al sur)");

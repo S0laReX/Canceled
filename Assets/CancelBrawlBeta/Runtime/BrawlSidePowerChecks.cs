@@ -100,8 +100,9 @@ namespace CancelBrawl.Beta
             check(UnityEngine.Object.FindObjectsByType<BrawlSideTelegraph>().Length==0,"Volver al menú elimina todos los avisos laterales");
             for(int kit=2;kit<BrawlRoster.Count;kit++)
             {
-                yield return Setup(match,kit,kit==4 ? 1.6f : 3);
-                match.Fighters[0].Submit(new BrawlCommand {Special=true,Aim=Vector2.right}); yield return new WaitForSeconds(.9f);
+                if(!BrawlKitMatrixChecks.SpecialDealsDamage(kit)) continue; // Null's restore point: covered by the kit matrix
+                yield return Setup(match,kit,BrawlKitMatrixChecks.SpecialReach(kit));
+                match.Fighters[0].Submit(new BrawlCommand {Special=true,Aim=Vector2.right}); yield return new WaitForSeconds(1.2f);
                 check(match.Fighters[1].Damage>0 && Mathf.Abs(match.Fighters[1].Velocity.z)<.001f,
                     BrawlRoster.Get(kit).Name+": especial conservado conecta sobre el plano lateral");
             }

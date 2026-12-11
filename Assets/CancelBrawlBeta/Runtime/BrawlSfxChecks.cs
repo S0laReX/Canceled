@@ -106,7 +106,7 @@ namespace CancelBrawl.Beta
                 fx.ResetStats();
                 match.Fighters[0].Submit(new BrawlCommand { Dodge = true, Move = Vector2.right });
                 yield return new WaitForSeconds(.15f);
-                bool dodgeSound = BrawlAudio.LastKind == "dodge";
+                bool dodgeSound = BrawlAudio.LastKind.StartsWith("dodge"); // the fighter's pitch is appended ("dodge~88")
                 check(fx.PuffsEmitted > 0 && (muted || dodgeSound), $"Esquiva {tag}: {(muted ? "queda la señal visual" : "suena «dodge» y se ve")}");
                 if (!muted) report.played.Add(BrawlAudio.LastKind);
 
@@ -116,7 +116,7 @@ namespace CancelBrawl.Beta
                 fx.ResetStats();
                 match.Fighters[0].Submit(new BrawlCommand { Recovery = true, Move = Vector2.up, Aim = Vector2.up });
                 yield return new WaitForSeconds(.15f);
-                bool recoverySound = BrawlAudio.LastKind == "recovery";
+                bool recoverySound = BrawlAudio.LastKind.StartsWith("recovery");
                 check(fx.PuffsEmitted > 0 && (muted || recoverySound), $"Recuperación {tag}: {(muted ? "queda la señal visual" : "suena «recovery» y se ve")}");
                 if (!muted) report.played.Add(BrawlAudio.LastKind);
 

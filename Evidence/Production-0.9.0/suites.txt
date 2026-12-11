@@ -1,0 +1,17 @@
+FUNADOS 0.9.0: 23 suites (11/12/2026)
+
+Primera pasada: 12 pasan y 11 fallan. Casi todos los fallos venían de pruebas con expectativas anteriores a la 0.8.0, que trajo 13 luchadores, el jab de cada kit, la caída indefensa, el tono en el nombre del sonido y los clips de Mixamo.
+Pruebas actualizadas y segunda pasada de las que fallaban:
+
+Pasan:
+  Power 68/68, Recovery 16/16, SideControls 157/157, Controls 125/125, Sfx 18/18, Anim 15/15
+  (y de la primera pasada: Moves, Camera, Coyote, Arena, Audio, Ui, Hud, Perf, SoakShort, ArenaStress, Fx, Toon)
+
+Fallan por hallazgos reales (no por la prueba):
+  Kits 228/229 y Side: Don Monopolio no atraviesa una plataforma desde 1,45 m por debajo con su recuperación
+    (vertical 0,82; coherente con su debilidad «lento en vertical»).
+    En Side quedaba además el fallo de Gala en plataforma, corregido después y comprobado solo en Kits.
+  Full 227/228: en Núcleo Cripto (beta antigua con vista cenital) la IA no hace daño en 9 s; en la 0.7.8 sí lo hacía.
+  Music 32/33: tres parejas de voces con tonos a menos del 8 %: 75/79 Hz, 99/106 Hz y 214/225 Hz.
+  Read (no repetida): legibilidad de luchadores sobre el fondo en Azotea Influencer, Torre Corporativa y, con tritanopía,
+    Cripto King y Don Monopolio en Palacio del Privilegio (44 %, mínimo 60 %).

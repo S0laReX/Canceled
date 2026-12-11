@@ -27,6 +27,8 @@ namespace CancelBrawl.Beta
         public string FocusId => focusId;
         public IReadOnlyList<string> FocusableIds { get { var ids = new List<string>(); foreach (var item in navItems) ids.Add(item.Id); return ids; } }
         public void Focus(string id) => focusId = id;
+        /// <summary>Screen rect of a focusable control in the last drawn frame (automated checks), or null.</summary>
+        public Rect? FocusRect(string id) { foreach (var item in navItems) if (item.Id == id) return item.Rect; return null; }
 
         /// <summary>Registers the control drawn at <paramref name="rect"/>. Disabled controls are not focusable.</summary>
         private void Nav(string id, Rect rect, Action activate, Action<int> adjust = null)

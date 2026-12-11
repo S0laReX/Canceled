@@ -123,12 +123,14 @@ namespace CancelBrawl.Beta
                 camera.cullingMask = 1 << Layer; camera.targetTexture = texture; camera.enabled = false;
 
                 var states = States(kit.Special);
+                float restScale = visual.ModelHeightScale; // each model is scaled to its own height; the squash is relative to it
                 var signatures = new Dictionary<string, Quaternion[]>();
                 for (int i = 0; i < states.Count; i++)
                 {
                     Pose(visual, states[i]);
                     signatures[states[i].Name] = Signature(visual);
-                    if (states[i].Land) landSquash &= visual.ModelHeightScale < .95f;
+                    // Models with Mixamo clips land with the "aterrizar" clip; the procedural rig squashes the body instead.
+                    if (states[i].Land) landSquash &= visual.UsesClips ? visual.CurrentClip == "aterrizar" : visual.ModelHeightScale < restScale * .95f;
                     yield return null; // let the skinned mesh update before the shot
                     camera.Render();
                     var previous = RenderTexture.active; RenderTexture.active = texture;
@@ -173,7 +175,7 @@ namespace CancelBrawl.Beta
                 $"Los {rigged} kits con arte usan su modelo con rig (no el provisional)" +
                 (pendingArt.Count > 0 ? $"; sin arte todavía, con la figura provisional: {string.Join(", ", pendingArt)}" : ""));
             check(allPosed, $"Los {columns - 2} estados de perfil se separan del reposo (≥15° en algún hueso) en los {rigged} kits con rig");
-            check(landSquash, "El aterrizaje aplasta el cuerpo (altura <95 %)");
+            check(landSquash, "El aterrizaje se nota: clip «aterrizar» en los modelos con clips, o el cuerpo se aplasta (altura <95 %)");
             check(allDistinct, "Estados vecinos se distinguen: carrera/frenado, salto/segundo salto, hitstun/lanzamiento, golpe/aéreo, salto/caída, caída/recuperación, carga/liberación, reposo/giro");
             check(allAnticipate, $"Cada ataque muestra su anticipación: la pose de carga difiere ≥20° del golpe (siete ataques, {rigged} kits con rig)");
             yield return null;

@@ -79,7 +79,7 @@ namespace CancelBrawl.Beta
             p1.RespawnAt(new Vector3(-5, .05f, -2), false); p2.RespawnAt(new Vector3(-5, .05f, -.55f), false);
             p1.Submit(new BrawlCommand { Aim = Vector2.up, Basic = true });
             yield return new WaitForSeconds(.45f); p1.ClearInput();
-            Check(Mathf.Abs(p2.Damage - match.Settings.basicDamage) < .01f, "Básico conecta una vez por activación");
+            Check(Mathf.Abs(p2.Damage - match.Settings.Attack(AttackKind.Basic, p1.CharacterIndex, 0).Damage) < .01f, "Básico conecta una vez por activación (primer golpe del jab de su kit)");
             Check(Mathf.Abs(p1.Meter - 8) < .01f, "Cadena conectada carga 8 puntos");
             p2.RespawnAt(new Vector3(-5, .05f, -.55f), false);
             var spec = match.Settings.Attack(AttackKind.Special, 0, 0);
@@ -184,7 +184,7 @@ namespace CancelBrawl.Beta
                 && Mathf.Abs(range - (a.CurrentAttackSpec.Range + .3f)) < .001f && height == a.CurrentAttackSpec.Height,
                 "Visualizador comparte alcance y tolerancia vertical del golpe real");
             a.ClearInput(); yield return new WaitForSeconds(.3f);
-            Check(b.Damage == match.Settings.basicDamage, "Golpe en laboratorio conecta una sola vez sobre el objetivo");
+            Check(Mathf.Abs(b.Damage - match.Settings.Attack(AttackKind.Basic, a.CharacterIndex, 0).Damage) < .01f, "Golpe en laboratorio conecta una sola vez sobre el objetivo");
             match.SetTrainingDamage(125); match.ResetTraining();
             yield return new WaitForSeconds(.2f);
             a = match.Fighters[0]; b = match.Fighters[1];
@@ -225,7 +225,9 @@ namespace CancelBrawl.Beta
                 yield return new WaitForSeconds(3.1f);
                 BrawlFighter a = match.Fighters[0], b = match.Fighters[1];
                 Vector3 origin = new Vector3(-9, .05f, -2);
-                float reach = kit.Special == SpecialStyle.Dash ? 2.4f : kit.Special == SpecialStyle.Emitter ? 4.5f : 4f;
+                if (!BrawlKitMatrixChecks.SpecialDealsDamage(k)) { match.ReturnToMenu(); continue; } // Null's restore point: checked by the kit matrix
+                float reach = kit.Special == SpecialStyle.Dash ? 2.4f : kit.Special == SpecialStyle.Emitter ? 4.5f : kit.Special == SpecialStyle.Note ? 3f
+                    : kit.Special == SpecialStyle.Decoy || kit.Special == SpecialStyle.Coin ? BrawlKitMatrixChecks.SpecialReach(k) : 4f;
                 Place(a, origin); Place(b, origin + Vector3.right * reach);
                 yield return new WaitForSeconds(.15f);
                 float before = b.Damage;
@@ -240,7 +242,7 @@ namespace CancelBrawl.Beta
                 }
                 else
                 {
-                    yield return new WaitForSeconds(.9f);
+                    yield return new WaitForSeconds(1.2f);
                     Check(b.Damage > before, kit.Name + ": " + kit.SpecialName + " conecta");
                 }
                 Check(Mathf.Abs(a.Meter - 12) < .01f, kit.Name + ": especial conectado carga 12 puntos");
@@ -324,8 +326,8 @@ namespace CancelBrawl.Beta
                     foreach (var fighter in match.Fighters) { modeled &= fighter.SkinName != "Provisional"; looks.Add(fighter.SkinName); }
                     Check(modeled, "Los cinco luchadores usan su modelo animado (" + string.Join(", ", looks) + ")");
                     var skinned = match.Fighters[0].GetComponentInChildren<SkinnedMeshRenderer>();
-                    Check(skinned != null && skinned.bones.Length == BrawlAutoRig.BoneCount && skinned.sharedMesh.boneWeights.Length > 0,
-                        "El modelo de P1 tiene esqueleto generado con pesos");
+                    Check(skinned != null && skinned.bones.Length > 0 && skinned.sharedMesh.boneWeights.Length > 0,
+                        "El modelo de P1 tiene esqueleto con pesos (rig de Mixamo)");
                 }
                 // The kiosk that hides a fighter only exists in the beta greybox of this court.
                 if (arena == 1 && !match.Arena.UsesStageArt)

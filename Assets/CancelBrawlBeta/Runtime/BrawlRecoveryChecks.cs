@@ -47,7 +47,8 @@ namespace CancelBrawl.Beta
                 Place(match, f, new Vector3(0, 6, 0)); yield return new WaitForFixedUpdate();
                 f.Submit(new BrawlCommand { Recovery = true, Move = Vector2.right }); yield return new WaitForSeconds(.1f);
                 f.Submit(new BrawlCommand { Dodge = true }); yield return new WaitForSeconds(.4f);
-                check(!f.RecoveryAvailable && !f.AirDodgeAvailable && f.JumpsUsed >= 1, "SYS-030: recuperación y esquiva aérea se consumen una vez");
+                // Since 0.8.0 the recovery leaves the fighter helpless: no air dodge until landing.
+                check(!f.RecoveryAvailable && f.Helpless && f.JumpsUsed >= 1, "SYS-030: la recuperación se consume una vez y deja en caída indefensa, sin esquiva aérea");
 
                 // ── SYS-031: restore only on valid ground ──
                 yield return new WaitForSeconds(1.5f);

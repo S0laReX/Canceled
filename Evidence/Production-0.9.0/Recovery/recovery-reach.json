@@ -1,0 +1,98 @@
+{
+    "version": "0.9.0",
+    "edgeLeft": -7.95001220703125,
+    "edgeRight": 7.95001220703125,
+    "kits": [
+        {
+            "kit": "Don Promesio",
+            "rightLevel": 8.8125,
+            "leftLevel": 8.8125,
+            "rightBelow": 9.9375,
+            "leftBelow": 9.9375
+        },
+        {
+            "kit": "Lola Viral",
+            "rightLevel": 11.8125,
+            "leftLevel": 11.8125,
+            "rightBelow": 11.0625,
+            "leftBelow": 11.0625
+        },
+        {
+            "kit": "Coach Tóxico",
+            "rightLevel": 9.9375,
+            "leftLevel": 9.9375,
+            "rightBelow": 9.375,
+            "leftBelow": 9.375
+        },
+        {
+            "kit": "Cripto King",
+            "rightLevel": 11.25,
+            "leftLevel": 11.25,
+            "rightBelow": 8.625,
+            "leftBelow": 8.625
+        },
+        {
+            "kit": "Tío Antena",
+            "rightLevel": 11.8125,
+            "leftLevel": 11.8125,
+            "rightBelow": 11.8125,
+            "leftBelow": 11.8125
+        },
+        {
+            "kit": "Vera Cláusula",
+            "rightLevel": 11.25,
+            "leftLevel": 11.25,
+            "rightBelow": 8.4375,
+            "leftBelow": 8.4375
+        },
+        {
+            "kit": "Rolo Directo",
+            "rightLevel": 8.625,
+            "leftLevel": 8.625,
+            "rightBelow": 9.9375,
+            "leftBelow": 9.9375
+        },
+        {
+            "kit": "Gloria Bis",
+            "rightLevel": 9.9375,
+            "leftLevel": 9.9375,
+            "rightBelow": 9.375,
+            "leftBelow": 9.375
+        },
+        {
+            "kit": "El Moderador",
+            "rightLevel": 9.75,
+            "leftLevel": 9.75,
+            "rightBelow": 9.1875,
+            "leftBelow": 9.1875
+        },
+        {
+            "kit": "Gala Causa",
+            "rightLevel": 11.0625,
+            "leftLevel": 11.0625,
+            "rightBelow": 10.3125,
+            "leftBelow": 10.3125
+        },
+        {
+            "kit": "Don Íñigo del Ayer",
+            "rightLevel": 9.1875,
+            "leftLevel": 9.1875,
+            "rightBelow": 6.9375,
+            "leftBelow": 6.9375
+        },
+        {
+            "kit": "Null",
+            "rightLevel": 11.8125,
+            "leftLevel": 11.8125,
+            "rightBelow": 11.625,
+            "leftBelow": 11.625
+        },
+        {
+            "kit": "Don Monopolio",
+            "rightLevel": 11.4375,
+            "leftLevel": 11.4375,
+            "rightBelow": 11.0625,
+            "leftBelow": 11.0625
+        }
+    ]
+}

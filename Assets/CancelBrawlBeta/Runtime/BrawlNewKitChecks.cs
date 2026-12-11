@@ -16,7 +16,11 @@ namespace CancelBrawl.Beta
 
         private static IEnumerator Setup(BrawlMatch match, int character, float casterX, float targetX)
         {
-            match.SelectedCharacter = character; match.ArenaIndex = 0; match.StartTraining(); match.ShowCombatVolumes = false;
+            // Vera's lab rival is Rolo (his card is the projectile that breaks her rectangle): pick it, the default rival changed with the roster.
+            match.SelectedCharacter = character; match.ArenaIndex = 0;
+            int rival = character == Vera ? Rolo : Vera;
+            for (int i = 0; i < BrawlRoster.Count && match.SlotCharacters[1] != rival; i++) match.CycleCharacter(1);
+            match.StartTraining(); match.ShowCombatVolumes = false;
             yield return null;
             match.Fighters[0].ResetPractice(new Vector3(casterX, .05f, 0), 0);
             match.Fighters[1].ResetPractice(new Vector3(targetX, .05f, 0), 0);
