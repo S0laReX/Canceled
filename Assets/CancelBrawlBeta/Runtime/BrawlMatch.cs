@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.9.0";
+        public const string ProductionVersion = "0.9.1";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -307,6 +307,7 @@ namespace CancelBrawl.Beta
             UpdateHaptics();
             BrawlAudio.Poll();
             if (RemapListening) { PollRemap(); return; }
+            if (!AutomatedTest && Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) ToggleFullscreen();
             if (AutomatedTest) return;
             if (UpdateOnline()) return;
             var keys = Keyboard.current;
@@ -714,6 +715,19 @@ namespace CancelBrawl.Beta
 
         /// <summary>Subtitles for character lines (PANTALLA option, saved).</summary>
         public bool Subtitles => BrawlSubtitles.Enabled;
+        public bool Fullscreen => Screen.fullScreenMode != FullScreenMode.Windowed;
+
+        /// <summary>Borderless fullscreen at the monitor's resolution, or back to a 1280×720 window. Unity saves the mode.</summary>
+        public void ToggleFullscreen()
+        {
+            if (Fullscreen) Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+            else
+            {
+                var native = Screen.currentResolution;
+                Screen.SetResolution(native.width, native.height, FullScreenMode.FullScreenWindow);
+            }
+        }
+
         public void SetSubtitles(bool on) { BrawlSubtitles.Enabled = on; if (!on) BrawlSubtitles.Clear(); SaveOptions(); }
 
         public void TogglePause()

@@ -450,9 +450,13 @@ namespace CancelBrawl.Beta
                 match.SetAccessibility(match.HighContrast, !match.ColorBlindPalette);
             Nav("display-colorblind", colourRect, () => match.SetAccessibility(match.HighContrast, !match.ColorBlindPalette));
             y += row;
-            Label(new Rect(x, y, width, 30),
-                $"Pantalla {Screen.width}×{Screen.height} · texto mínimo {Mathf.RoundToInt(SmallestTextPixels)} px reales · " +
-                "paleta para daltonismo probada con protanopía, deuteranopía y tritanopía.", tiny, Muted);
+            // Fullscreen toggle (also F11 and Alt+Enter); Unity remembers the mode between runs.
+            Rect fullscreenRect = new Rect(x, y, half, row - 4);
+            if (SmallButton(fullscreenRect, "PANTALLA COMPLETA: " + (match.Fullscreen ? "SÍ" : "NO"), match.Fullscreen ? Cyan : Muted)) match.ToggleFullscreen();
+            Nav("display-fullscreen", fullscreenRect, match.ToggleFullscreen);
+            // The panel is 198 px tall: the info line shares this last row instead of adding one.
+            Label(new Rect(x + half + 8, y, width - half - 8, row - 4),
+                $"{Screen.width}×{Screen.height} · texto mín. {Mathf.RoundToInt(SmallestTextPixels)} px · también F11 o Alt+Enter", tiny, Muted);
         }
 
         /// <summary>SYS-026: stick deadzones, response curve and vibration; the d-pad stays a digital alternative.</summary>

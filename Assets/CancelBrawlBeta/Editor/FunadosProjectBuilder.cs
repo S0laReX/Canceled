@@ -88,6 +88,8 @@ namespace CancelBrawl.Beta.Editor
             BetaProjectBuilder.ConfigureProject();
             EnsureScenes();
             PlayerSettings.productName = "FUNADOS";
+            // Production opens in borderless fullscreen (the beta builder above sets a window); tests pass -screen-fullscreen 0.
+            PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.bundleVersion = BrawlMatch.ProductionVersion;
             string buildFolder = "Builds/Funados/" + BrawlMatch.ProductionVersion + "/Windows";
             Directory.CreateDirectory(buildFolder);
