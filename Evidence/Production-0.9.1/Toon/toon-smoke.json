@@ -1,0 +1,85 @@
+{
+    "shaderFound": true,
+    "fighterRenderers": 5,
+    "toonRenderers": 5,
+    "rows": [
+        {
+            "character": "Don Decreto",
+            "skin": 0,
+            "edgeLuminance": 0.04666278138756752,
+            "innerLuminance": 0.3334876000881195
+        },
+        {
+            "character": "Lola Loop",
+            "skin": 0,
+            "edgeLuminance": 0.06046447902917862,
+            "innerLuminance": 0.5145507454872131
+        },
+        {
+            "character": "Coach Tóxico",
+            "skin": 0,
+            "edgeLuminance": 0.0675542876124382,
+            "innerLuminance": 0.3824727237224579
+        },
+        {
+            "character": "Cripto King",
+            "skin": 0,
+            "edgeLuminance": 0.04259294271469116,
+            "innerLuminance": 0.23499782383441926
+        },
+        {
+            "character": "Tío Antena",
+            "skin": 0,
+            "edgeLuminance": 0.08434947580099106,
+            "innerLuminance": 0.39186954498291018
+        },
+        {
+            "character": "Vera Cláusula",
+            "skin": 0,
+            "edgeLuminance": 0.047478847205638888,
+            "innerLuminance": 0.22928623855113984
+        },
+        {
+            "character": "Rolo Directo",
+            "skin": 0,
+            "edgeLuminance": 0.04259294271469116,
+            "innerLuminance": 0.34146690368652346
+        },
+        {
+            "character": "Gloria Bis",
+            "skin": 0,
+            "edgeLuminance": 0.04259294271469116,
+            "innerLuminance": 0.2999688386917114
+        },
+        {
+            "character": "El Moderador",
+            "skin": 0,
+            "edgeLuminance": 0.04694151133298874,
+            "innerLuminance": 0.16742633283138276
+        },
+        {
+            "character": "Gala Causa",
+            "skin": 0,
+            "edgeLuminance": 0.04916175454854965,
+            "innerLuminance": 0.3160538375377655
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "skin": 0,
+            "edgeLuminance": 0.05820673704147339,
+            "innerLuminance": 0.30722007155418398
+        },
+        {
+            "character": "Null",
+            "skin": 0,
+            "edgeLuminance": 0.06071964651346207,
+            "innerLuminance": 0.26613956689834597
+        },
+        {
+            "character": "Don Monopolio",
+            "skin": 0,
+            "edgeLuminance": 0.05095896124839783,
+            "innerLuminance": 0.29010334610939028
+        }
+    ]
+}

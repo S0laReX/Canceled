@@ -343,6 +343,8 @@ namespace CancelBrawl.Beta
                 foreach (var fighter in match.Fighters) { dealt += fighter.TotalDamageDealt; selfFalls += fighter.SelfDestructs; kos += fighter.KOs; }
                 Check(dealt > 0 && match.Phase != MatchPhase.Menu, name + ": la IA navega y combate durante 9 s");
                 report.notes.Add($"{name}: IA 9 s → daño {dealt:0}, KO {kos}, caídas propias {selfFalls}");
+                foreach (var fighter in match.Fighters)
+                    report.notes.Add($"{name}: P{fighter.PlayerIndex + 1} {fighter.Kit.Name} en {fighter.transform.position:F1}, suelo {fighter.Grounded}, daño hecho {fighter.TotalDamageDealt:0}");
                 yield return new WaitForEndOfFrame();
                 ScreenCapture.CaptureScreenshot(Path.Combine(output, "arena-" + arena + ".png"));
                 yield return null;

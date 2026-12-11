@@ -1,0 +1,112 @@
+Mono path[0] = 'D:/Funados/.claude/worktrees/strange-darwin-43afe2/Builds/Funados/0.9.1/Windows/FUNADOS_Data/Managed'
+Mono config path = 'D:/Funados/.claude/worktrees/strange-darwin-43afe2/Builds/Funados/0.9.1/Windows/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.5.7f1 (017862109af0)
+[Subsystems] Discovering subsystems at path D:/Funados/.claude/worktrees/strange-darwin-43afe2/Builds/Funados/0.9.1/Windows/FUNADOS_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28e1)
+    Vendor:   NVIDIA
+    VRAM:     5920 MB
+    Driver:   32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.038 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.276000 ms
+FUNADOS_OPTIONS cargadas estado=Loaded ruta=C:/Users/SANTIAGO/AppData/LocalLow/Cancel Brawl/FUNADOS\funados-options.json
+SIDE_CHECK_PASS Producción usa reglas laterales 2.5D
+FUNADOS_PERF tirón Azotea Influencer: 15:59:30.835 juego 13.38 s: 52 ms, sin GC, 1 KO y 14 supers hasta aquí; último KO hace 3.55 s, última reaparición hace 1.53 s, 0 reapareciendo, cámara 5.5
+FUNADOS_PERF Azotea Influencer: 60.0 fps (1 % bajo 54.4), frame máx. 51.8 ms, CPU 4.05/5.17/16.10 ms, GPU 2.84/5.07/34.33 ms, carga 0.008 s, menú 0.017 s, KO 2, supers 69
+SIDE_CHECK_PASS Azotea Influencer: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (2 KO, 69 supers, efectos completos)
+SIDE_CHECK_PASS Azotea Influencer: 60.0 FPS medios (≥58), 1 % bajo 54.4 (≥45); frame mediana 16.67 ms, p95 16.67 ms
+SIDE_CHECK_PASS Azotea Influencer: FrameTimingManager mide CPU y GPU en la build (3598 muestras de CPU, 3597 de GPU)
+SIDE_CHECK_PASS Azotea Influencer: CPU principal mediana 4.05 ms, p95 5.17 ms (<13.5), pico 16.10 ms; hilo de render p95 2.06 ms
+SIDE_CHECK_PASS Azotea Influencer: GPU mediana 2.84 ms, p95 5.07 ms (<13.5), pico 34.33 ms
+SIDE_CHECK_PASS Azotea Influencer: pico de frame 51.8 ms (<100); 3 frames >20 ms y 1 >33 ms de 3598
+SIDE_CHECK_PASS Azotea Influencer: carga de arena con cinco luchadores 8 ms (<2 s), primer frame 17 ms; vuelta al menú 17 ms (<0.5 s)
+SIDE_CHECK_PASS Azotea Influencer: memoria gestionada pico 5.7 MB (<256), nativa Unity 294 MB, proceso 1244 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Torre Corporativa: 60.0 fps (1 % bajo 58.6), frame máx. 20.0 ms, CPU 4.05/5.13/10.78 ms, GPU 3.64/5.49/10.79 ms, carga 0.008 s, menú 0.028 s, KO 2, supers 69
+SIDE_CHECK_PASS Torre Corporativa: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (2 KO, 69 supers, efectos completos)
+SIDE_CHECK_PASS Torre Corporativa: 60.0 FPS medios (≥58), 1 % bajo 58.6 (≥45); frame mediana 16.67 ms, p95 16.67 ms
+SIDE_CHECK_PASS Torre Corporativa: FrameTimingManager mide CPU y GPU en la build (3599 muestras de CPU, 3599 de GPU)
+SIDE_CHECK_PASS Torre Corporativa: CPU principal mediana 4.05 ms, p95 5.13 ms (<13.5), pico 10.78 ms; hilo de render p95 2.09 ms
+SIDE_CHECK_PASS Torre Corporativa: GPU mediana 3.64 ms, p95 5.49 ms (<13.5), pico 10.79 ms
+SIDE_CHECK_PASS Torre Corporativa: pico de frame 20.0 ms (<100); 1 frames >20 ms y 0 >33 ms de 3599
+SIDE_CHECK_PASS Torre Corporativa: carga de arena con cinco luchadores 8 ms (<2 s), primer frame 14 ms; vuelta al menú 28 ms (<0.5 s)
+SIDE_CHECK_PASS Torre Corporativa: memoria gestionada pico 6.0 MB (<256), nativa Unity 288 MB, proceso 1227 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Estudio de Debate: 60.0 fps (1 % bajo 57.8), frame máx. 21.4 ms, CPU 3.99/5.05/19.21 ms, GPU 3.89/5.60/10.34 ms, carga 0.018 s, menú 0.018 s, KO 2, supers 68
+SIDE_CHECK_PASS Estudio de Debate: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (2 KO, 68 supers, efectos completos)
+SIDE_CHECK_PASS Estudio de Debate: 60.0 FPS medios (≥58), 1 % bajo 57.8 (≥45); frame mediana 16.67 ms, p95 16.68 ms
+SIDE_CHECK_PASS Estudio de Debate: FrameTimingManager mide CPU y GPU en la build (3599 muestras de CPU, 3598 de GPU)
+SIDE_CHECK_PASS Estudio de Debate: CPU principal mediana 3.99 ms, p95 5.05 ms (<13.5), pico 19.21 ms; hilo de render p95 2.02 ms
+SIDE_CHECK_PASS Estudio de Debate: GPU mediana 3.89 ms, p95 5.60 ms (<13.5), pico 10.34 ms
+SIDE_CHECK_PASS Estudio de Debate: pico de frame 21.4 ms (<100); 1 frames >20 ms y 0 >33 ms de 3599
+SIDE_CHECK_PASS Estudio de Debate: carga de arena con cinco luchadores 18 ms (<2 s), primer frame 19 ms; vuelta al menú 18 ms (<0.5 s)
+SIDE_CHECK_PASS Estudio de Debate: memoria gestionada pico 6.3 MB (<256), nativa Unity 303 MB, proceso 1240 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Plaza Colonial: 60.0 fps (1 % bajo 59.0), frame máx. 21.1 ms, CPU 4.27/5.58/11.24 ms, GPU 3.77/5.21/10.30 ms, carga 0.009 s, menú 0.016 s, KO 1, supers 67
+SIDE_CHECK_PASS Plaza Colonial: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (1 KO, 67 supers, efectos completos)
+SIDE_CHECK_PASS Plaza Colonial: 60.0 FPS medios (≥58), 1 % bajo 59.0 (≥45); frame mediana 16.67 ms, p95 16.67 ms
+SIDE_CHECK_PASS Plaza Colonial: FrameTimingManager mide CPU y GPU en la build (3600 muestras de CPU, 3600 de GPU)
+SIDE_CHECK_PASS Plaza Colonial: CPU principal mediana 4.27 ms, p95 5.58 ms (<13.5), pico 11.24 ms; hilo de render p95 2.28 ms
+SIDE_CHECK_PASS Plaza Colonial: GPU mediana 3.77 ms, p95 5.21 ms (<13.5), pico 10.30 ms
+SIDE_CHECK_PASS Plaza Colonial: pico de frame 21.1 ms (<100); 1 frames >20 ms y 0 >33 ms de 3600
+SIDE_CHECK_PASS Plaza Colonial: carga de arena con cinco luchadores 9 ms (<2 s), primer frame 17 ms; vuelta al menú 16 ms (<0.5 s)
+SIDE_CHECK_PASS Plaza Colonial: memoria gestionada pico 6.3 MB (<256), nativa Unity 304 MB, proceso 1248 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Mall del Ego: 60.0 fps (1 % bajo 59.1), frame máx. 19.3 ms, CPU 4.23/5.55/8.45 ms, GPU 2.89/4.25/9.21 ms, carga 0.008 s, menú 0.023 s, KO 3, supers 68
+SIDE_CHECK_PASS Mall del Ego: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (3 KO, 68 supers, efectos completos)
+SIDE_CHECK_PASS Mall del Ego: 60.0 FPS medios (≥58), 1 % bajo 59.1 (≥45); frame mediana 16.67 ms, p95 16.68 ms
+SIDE_CHECK_PASS Mall del Ego: FrameTimingManager mide CPU y GPU en la build (3600 muestras de CPU, 3600 de GPU)
+SIDE_CHECK_PASS Mall del Ego: CPU principal mediana 4.23 ms, p95 5.55 ms (<13.5), pico 8.45 ms; hilo de render p95 2.14 ms
+SIDE_CHECK_PASS Mall del Ego: GPU mediana 2.89 ms, p95 4.25 ms (<13.5), pico 9.21 ms
+SIDE_CHECK_PASS Mall del Ego: pico de frame 19.3 ms (<100); 0 frames >20 ms y 0 >33 ms de 3600
+SIDE_CHECK_PASS Mall del Ego: carga de arena con cinco luchadores 8 ms (<2 s), primer frame 17 ms; vuelta al menú 23 ms (<0.5 s)
+SIDE_CHECK_PASS Mall del Ego: memoria gestionada pico 6.9 MB (<256), nativa Unity 305 MB, proceso 1249 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Cumbre de la Liquidez: 60.0 fps (1 % bajo 59.6), frame máx. 16.9 ms, CPU 4.20/5.55/9.49 ms, GPU 2.76/4.62/9.52 ms, carga 0.010 s, menú 0.021 s, KO 3, supers 65
+SIDE_CHECK_PASS Cumbre de la Liquidez: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (3 KO, 65 supers, efectos completos)
+SIDE_CHECK_PASS Cumbre de la Liquidez: 60.0 FPS medios (≥58), 1 % bajo 59.6 (≥45); frame mediana 16.67 ms, p95 16.68 ms
+SIDE_CHECK_PASS Cumbre de la Liquidez: FrameTimingManager mide CPU y GPU en la build (3600 muestras de CPU, 3600 de GPU)
+SIDE_CHECK_PASS Cumbre de la Liquidez: CPU principal mediana 4.20 ms, p95 5.55 ms (<13.5), pico 9.49 ms; hilo de render p95 2.15 ms
+SIDE_CHECK_PASS Cumbre de la Liquidez: GPU mediana 2.76 ms, p95 4.62 ms (<13.5), pico 9.52 ms
+SIDE_CHECK_PASS Cumbre de la Liquidez: pico de frame 16.9 ms (<100); 0 frames >20 ms y 0 >33 ms de 3600
+SIDE_CHECK_PASS Cumbre de la Liquidez: carga de arena con cinco luchadores 10 ms (<2 s), primer frame 17 ms; vuelta al menú 21 ms (<0.5 s)
+SIDE_CHECK_PASS Cumbre de la Liquidez: memoria gestionada pico 6.6 MB (<256), nativa Unity 305 MB, proceso 1250 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Palacio del Privilegio: 60.0 fps (1 % bajo 58.7), frame máx. 19.5 ms, CPU 4.00/5.17/9.32 ms, GPU 2.78/4.33/8.71 ms, carga 0.009 s, menú 0.020 s, KO 6, supers 62
+SIDE_CHECK_PASS Palacio del Privilegio: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (6 KO, 62 supers, efectos completos)
+SIDE_CHECK_PASS Palacio del Privilegio: 60.0 FPS medios (≥58), 1 % bajo 58.7 (≥45); frame mediana 16.67 ms, p95 16.68 ms
+SIDE_CHECK_PASS Palacio del Privilegio: FrameTimingManager mide CPU y GPU en la build (3599 muestras de CPU, 3599 de GPU)
+SIDE_CHECK_PASS Palacio del Privilegio: CPU principal mediana 4.00 ms, p95 5.17 ms (<13.5), pico 9.32 ms; hilo de render p95 2.04 ms
+SIDE_CHECK_PASS Palacio del Privilegio: GPU mediana 2.78 ms, p95 4.33 ms (<13.5), pico 8.71 ms
+SIDE_CHECK_PASS Palacio del Privilegio: pico de frame 19.5 ms (<100); 0 frames >20 ms y 0 >33 ms de 3599
+SIDE_CHECK_PASS Palacio del Privilegio: carga de arena con cinco luchadores 9 ms (<2 s), primer frame 17 ms; vuelta al menú 20 ms (<0.5 s)
+SIDE_CHECK_PASS Palacio del Privilegio: memoria gestionada pico 6.7 MB (<256), nativa Unity 306 MB, proceso 1250 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF Centro de Cumplimiento: 60.0 fps (1 % bajo 59.2), frame máx. 17.1 ms, CPU 3.98/5.00/10.42 ms, GPU 2.65/4.07/9.03 ms, carga 0.010 s, menú 0.019 s, KO 3, supers 66
+SIDE_CHECK_PASS Centro de Cumplimiento: 5 luchadores bot a velocidad real 60 s, simulación 60.0 Hz (3 KO, 66 supers, efectos completos)
+SIDE_CHECK_PASS Centro de Cumplimiento: 60.0 FPS medios (≥58), 1 % bajo 59.2 (≥45); frame mediana 16.67 ms, p95 16.67 ms
+SIDE_CHECK_PASS Centro de Cumplimiento: FrameTimingManager mide CPU y GPU en la build (3600 muestras de CPU, 3600 de GPU)
+SIDE_CHECK_PASS Centro de Cumplimiento: CPU principal mediana 3.98 ms, p95 5.00 ms (<13.5), pico 10.42 ms; hilo de render p95 1.91 ms
+SIDE_CHECK_PASS Centro de Cumplimiento: GPU mediana 2.65 ms, p95 4.07 ms (<13.5), pico 9.03 ms
+SIDE_CHECK_PASS Centro de Cumplimiento: pico de frame 17.1 ms (<100); 0 frames >20 ms y 0 >33 ms de 3600
+SIDE_CHECK_PASS Centro de Cumplimiento: carga de arena con cinco luchadores 10 ms (<2 s), primer frame 17 ms; vuelta al menú 19 ms (<0.5 s)
+SIDE_CHECK_PASS Centro de Cumplimiento: memoria gestionada pico 6.6 MB (<256), nativa Unity 306 MB, proceso 1246 MB (<2048); asignación GC mediana 0.0 KB/frame
+FUNADOS_PERF ciclos de arena: objetos 5532 → 5532 → 5532 → 5532 → 5532; crecimiento ninguno
+SIDE_CHECK_PASS Cambiar de arena no deja objetos atrás: 5 ciclos por las 8 arenas, 0 objetos de Unity tras 3 ciclos (ninguno)
+SIDE_CHECK_PASS Rendimiento medido en las 8 arenas sin acelerar el tiempo y con efectos completos: 60.0 FPS medios, 1 % bajo 58.2, CPU p95 5.33 ms, GPU p95 5.00 ms (NVIDIA GeForce RTX 4050 Laptop GPU)
+SIDE_RESULT True checks=67 failures=0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

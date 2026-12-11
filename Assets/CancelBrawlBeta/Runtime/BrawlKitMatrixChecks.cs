@@ -142,7 +142,8 @@ namespace CancelBrawl.Beta
                     under.ResetPractice(new Vector3(4.8f, 1.2f, 0), 0); // airborne right below the platform
                     float highest = under.transform.position.y; bool above = false;
                     under.Submit(new BrawlCommand { Recovery = true });
-                    for (float t = 0; t < 1.6f; t += Time.fixedDeltaTime)
+                    // Hover kits (Don Monopolio) float longer before landing: wait for the landing, not a fixed 1.6 s.
+                    for (float t = 0; t < 3f && !(above && under.Grounded); t += Time.fixedDeltaTime)
                     {
                         yield return new WaitForFixedUpdate();
                         float x = under.transform.position.x;

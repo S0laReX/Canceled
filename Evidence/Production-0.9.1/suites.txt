@@ -1,0 +1,10 @@
+FUNADOS 0.9.1: 23 suites (11/12/2026), build con pantalla completa y los arreglos de los 4 hallazgos de la 0.9.0.
+
+Pasan las 23, sin fallos:
+  Full 229/229 (-beta-smoke; la IA ya hace daño en Núcleo Cripto)
+  Music 34/34 (tonos de voz recalibrados)
+  Read 26/26 (Azotea, Torre, Palacio y Centro legibles, también con tritanopía)
+  Kits 230/230 y Side 645/645 (Don Monopolio y la plataforma)
+  Power 68/68, Recovery 16/16, SideControls 157/157, Controls 125/125, Sfx 18/18, Anim 15/15,
+  Moves 21/21, Camera 27/27, Arena 91/91, Audio 25/25, Ui 31/31, Hud 18/18, Perf 67/67, Fx 33/33,
+  Toon 9/9, Coyote 5/5, SoakShort 6/6 (120 s), ArenaStress 49/49 (3041 s)

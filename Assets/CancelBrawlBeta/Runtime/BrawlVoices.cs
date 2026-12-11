@@ -24,19 +24,19 @@ namespace CancelBrawl.Beta
         // Gloria Bis, El Moderador, Gala Causa, Don Íñigo del Ayer, Null, Don Monopolio.
         private static readonly Profile[] Profiles =
         {
-            new Profile { Pitch = 104, Formant = .9f, Syllable = .115f, Vibrato = .015f },
-            new Profile { Pitch = 238, Formant = 1.16f, Syllable = .078f, Vibrato = .02f },
-            new Profile { Pitch = 128, Formant = .98f, Syllable = .088f, Vibrato = .01f },
-            new Profile { Pitch = 146, Formant = 1.03f, Syllable = .07f, Vibrato = .012f },
-            new Profile { Pitch = 178, Formant = 1.07f, Syllable = .097f, Vibrato = .06f },
-            new Profile { Pitch = 205, Formant = 1.12f, Syllable = .105f, Vibrato = .008f },
-            new Profile { Pitch = 92, Formant = .93f, Syllable = .066f, Vibrato = .025f },
-            new Profile { Pitch = 262, Formant = 1.2f, Syllable = .12f, Vibrato = .07f },
-            new Profile { Pitch = 84, Formant = .86f, Syllable = .13f, Vibrato = .004f },
-            new Profile { Pitch = 224, Formant = 1.14f, Syllable = .072f, Vibrato = .018f },
-            new Profile { Pitch = 112, Formant = .95f, Syllable = .1f, Vibrato = .035f },
-            new Profile { Pitch = 168, Formant = 1.05f, Syllable = .058f, Vibrato = .01f },
-            new Profile { Pitch = 78, Formant = .84f, Syllable = .14f, Vibrato = .05f },
+            new Profile { Pitch = 109, Formant = .9f, Syllable = .115f, Vibrato = .015f },
+            new Profile { Pitch = 243, Formant = 1.16f, Syllable = .078f, Vibrato = .02f },
+            new Profile { Pitch = 134, Formant = .98f, Syllable = .088f, Vibrato = .01f },
+            new Profile { Pitch = 144, Formant = 1.03f, Syllable = .07f, Vibrato = .012f },
+            new Profile { Pitch = 172, Formant = 1.07f, Syllable = .097f, Vibrato = .06f },
+            new Profile { Pitch = 199, Formant = 1.12f, Syllable = .105f, Vibrato = .008f },
+            new Profile { Pitch = 100, Formant = .93f, Syllable = .066f, Vibrato = .025f },
+            new Profile { Pitch = 269, Formant = 1.2f, Syllable = .12f, Vibrato = .07f },
+            new Profile { Pitch = 90, Formant = .86f, Syllable = .13f, Vibrato = .004f },
+            new Profile { Pitch = 225, Formant = 1.14f, Syllable = .072f, Vibrato = .018f },
+            new Profile { Pitch = 122, Formant = .95f, Syllable = .1f, Vibrato = .035f },
+            new Profile { Pitch = 161, Formant = 1.05f, Syllable = .058f, Vibrato = .01f },
+            new Profile { Pitch = 80, Formant = .84f, Syllable = .14f, Vibrato = .05f },
         };
 
         private static readonly string[] KoLines =

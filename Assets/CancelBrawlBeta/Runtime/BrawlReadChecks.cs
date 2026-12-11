@@ -98,10 +98,15 @@ namespace CancelBrawl.Beta
                 // Five slots per match: group 0 starts at character 0 (every look, one round per skin); later groups start
                 // at characters 5, 10… so every fighter is measured (one round: their earlier companions are already covered).
                 int groups = (BrawlRoster.Count + BrawlMatch.MaxPlayers - 1) / BrawlMatch.MaxPlayers;
+                // Group 0 keeps the menu's own five (select order from character 0); later groups take everyone not seen yet.
+                var order = new List<int>();
+                for (int i = 0; i < BrawlMatch.MaxPlayers; i++) order.Add(BrawlRoster.Step(0, i));
+                for (int c = 0; c < BrawlRoster.Count; c++) if (!order.Contains(c)) order.Add(c);
                 for (int group = 0; group < groups; group++)
                 for (int round = 0; round < (group == 0 ? rounds : 1); round++)
                 {
-                    match.OpponentCount = BrawlMatch.MaxPlayers - 1; match.ArenaIndex = arena; match.SelectedCharacter = group * BrawlMatch.MaxPlayers;
+                    match.OpponentCount = BrawlMatch.MaxPlayers - 1; match.ArenaIndex = arena; match.SelectedCharacter = 0;
+                    for (int slot = 0; slot < BrawlMatch.MaxPlayers; slot++) match.SlotCharacters[slot] = order[(group * BrawlMatch.MaxPlayers + slot) % order.Count];
                     for (int slot = 0; slot < BrawlMatch.MaxPlayers; slot++) match.SlotSkins[slot] = BrawlRoster.WrapSkin(match.SlotCharacters[slot], round);
                     match.StartMatch();
                     yield return null;

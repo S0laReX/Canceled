@@ -226,9 +226,9 @@ namespace CancelBrawl.Beta
                 case 5: floor = new Color(.34f, .36f, .4f); accentA = new Color(.85f, .76f, .42f); accentB = new Color(.5f, .8f, .64f);
                         key = new Color(.9f, .96f, 1f); ambient = new Color(.4f, .44f, .48f); Backdrop = new Color(.3f, .32f, .36f); walls = new Color(.24f, .26f, .3f); break;
                 case 6: floor = new Color(.32f, .26f, .22f); accentA = new Color(.8f, .66f, .42f); accentB = new Color(.62f, .42f, .5f);
-                        key = new Color(1f, .92f, .8f); ambient = new Color(.48f, .43f, .4f); Backdrop = new Color(.19f, .19f, .16f); walls = new Color(.15f, .15f, .12f); break;
+                        key = new Color(1f, .92f, .8f); ambient = new Color(.48f, .43f, .4f); Backdrop = new Color(.3f, .28f, .26f); walls = new Color(.25f, .23f, .21f); break; // mid stone: dark coats (Cripto King) stay readable, also with tritanopia
                 case 7: floor = new Color(.3f, .32f, .33f); accentA = new Color(.55f, .7f, .78f); accentB = new Color(.78f, .74f, .6f);
-                        key = new Color(.96f, .98f, 1f); ambient = new Color(.5f, .52f, .54f); Backdrop = new Color(.31f, .33f, .35f); walls = new Color(.25f, .27f, .29f); break;
+                        key = new Color(.96f, .98f, 1f); ambient = new Color(.5f, .52f, .54f); Backdrop = new Color(.36f, .38f, .4f); walls = new Color(.3f, .32f, .34f); break;
                 default: floor = new Color(.12f, .17f, .27f); accentA = new Color(.2f, .9f, 1); accentB = new Color(1, .3f, .6f);
                         key = Color.white; ambient = new Color(.5f, .55f, .65f); Backdrop = DefaultBackdrop; break;
             }
@@ -310,7 +310,7 @@ namespace CancelBrawl.Beta
                         Box(root, "Service window", new Vector3(x, 3f, 9f), new Vector3(4.6f, 3.4f, .4f), dark, false);
                         Box(root, "Window number", new Vector3(x, 5.1f, 8.75f), new Vector3(1.2f, .45f, .05f), i % 2 == 0 ? cyan : pink, false);
                     }
-                    Box(root, "Archive cabinet", new Vector3(0, layout.CenterTop * .5f - .2f, 1.4f), new Vector3(layout.CenterHalf * 1.6f, layout.CenterTop - .4f, .6f), Material("Cabinet", new Color(.42f, .44f, .46f)), false);
+                    Box(root, "Archive cabinet", new Vector3(0, layout.CenterTop * .5f - .2f, 1.4f), new Vector3(layout.CenterHalf * 1.6f, layout.CenterTop - .4f, .6f), Material("Cabinet", new Color(.56f, .58f, .6f)), false); // light enough that its shaded face stays apart from dark coats
                     foreach (int side in new[] { -1, 1 })
                         Box(root, "Giant folder", new Vector3(side * 13f, 2.5f, 7f), new Vector3(2.4f, 5f, .6f), pink, false);
                     break;

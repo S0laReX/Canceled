@@ -990,10 +990,12 @@ namespace CancelBrawl.Beta
             Vector3 position = transform.position;
             Vector3 safe = match.Arena.SafePoint(position);
             bool overVoid = !Physics.Raycast(position + Vector3.up * .3f, Vector3.down, 25, 1, QueryTriggerInteraction.Ignore);
+            if (Grounded) gapGoal = null;
             if (!Grounded && overVoid)
             {
-                // Return to the court: double jump first, then the kit recovery while falling.
-                Vector3 home = Vector3.ProjectOnPlane(safe - position, Vector3.up).normalized;
+                // Return to the court: double jump first, then the kit recovery while falling. A deliberate gap jump keeps
+                // heading for the floor it aimed at instead of turning back to the nearest spawn mid-air.
+                Vector3 home = Vector3.ProjectOnPlane((gapGoal ?? safe) - position, Vector3.up).normalized;
                 result.Move = match.WorldToCamera(home); result.Aim = result.Move;
                 if (jumps < 2 && velocity.y < 1) result.Jump = true;
                 else if (!recoveryUsed && velocity.y < 0) result.Recovery = true;
@@ -1015,10 +1017,13 @@ namespace CancelBrawl.Beta
 
             if (Grounded && !FloorAt(position + desire * 1.2f, position.y, out _))
             {
-                bool landing = false;
-                foreach (float reach in new[] { 2.5f, 3.5f, 4.5f })
-                    if (FloorAt(position + desire * reach, position.y, out float top) && top <= position.y + 1.6f) { landing = true; break; }
-                if (landing && distance > 2.5f) result.Jump = true;
+                bool landing = false; Vector3 landingPoint = position;
+                // Top-down courts (Núcleo Cripto) have 4–5 m gaps measured from 1.2 m before the edge: look further, the
+                // double jump covers it. The side view keeps the short probe its stages were tuned for.
+                foreach (float reach in match.IsSideView ? SideJumpReach : TopJumpReach)
+                    if (FloorAt(position + desire * reach, position.y, out float top) && top <= position.y + 1.6f)
+                    { landing = true; landingPoint = position + desire * (reach + .6f); break; }
+                if (landing && distance > 2.5f) { result.Jump = true; gapGoal = landingPoint; }
                 else
                 {
                     // No safe landing: route through the spawn point nearest to the target instead of walking off.
@@ -1049,6 +1054,9 @@ namespace CancelBrawl.Beta
                 result.Move.y = delta.y > 0 ? 1 : (!Grounded ? -1 : 0);
             return result;
         }
+
+        private Vector3? gapGoal;
+        private static readonly float[] SideJumpReach = { 2.5f, 3.5f, 4.5f }, TopJumpReach = { 2.5f, 3.5f, 4.5f, 5.5f, 6.5f };
 
         private static bool FloorAt(Vector3 point, float referenceY, out float top)
         {
