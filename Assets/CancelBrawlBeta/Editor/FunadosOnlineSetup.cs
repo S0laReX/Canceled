@@ -72,7 +72,19 @@ namespace CancelBrawl.Beta.Editor
         public static void EnsurePrefab(bool verbose)
         {
 #if FUNADOS_ONLINE
-            if (File.Exists(PrefabAsset)) { if (verbose) Debug.Log("FUNADOS_ONLINE: prefab de red presente."); return; }
+            if (File.Exists(PrefabAsset))
+            {
+                // Fusion bakes the prefab on import; one created before the weaved scripts existed keeps an empty bake.
+                var existing = AssetDatabase.LoadAssetAtPath<Fusion.NetworkObject>(PrefabAsset);
+                if (existing && (existing.NetworkedBehaviours == null || existing.NetworkedBehaviours.Length == 0))
+                {
+                    AssetDatabase.ImportAsset(PrefabAsset, ImportAssetOptions.ForceUpdate);
+                    existing = AssetDatabase.LoadAssetAtPath<Fusion.NetworkObject>(PrefabAsset);
+                    Debug.Log("FUNADOS_ONLINE: prefab de red horneado de nuevo; comportamientos=" + (existing ? existing.NetworkedBehaviours.Length : -1));
+                }
+                else if (verbose) Debug.Log("FUNADOS_ONLINE: prefab de red presente y horneado.");
+                return;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(PrefabAsset));
             var go = new GameObject("BrawlNetMatch");
             go.AddComponent<Fusion.NetworkObject>();

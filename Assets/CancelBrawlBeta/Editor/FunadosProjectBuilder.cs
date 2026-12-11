@@ -82,6 +82,7 @@ namespace CancelBrawl.Beta.Editor
         [MenuItem("FUNADOS/Generar Windows")]
         public static void BuildWindows()
         {
+            FunadosOnlineSetup.EnsurePrefab(false); // online builds: the host's network prefab must be baked
             EnsureScenes();
             // The original beta builder owns runtime shader inclusion; configure then restore production's scene list.
             BetaProjectBuilder.ConfigureProject();
