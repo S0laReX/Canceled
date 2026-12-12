@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.9.3";
+        public const string ProductionVersion = "0.9.4";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -675,6 +675,7 @@ namespace CancelBrawl.Beta
                 if (IsTraining)
                 {
                     // A lab fall never exhausts stocks or ends the session.
+                    if (AutomatedTest) Debug.Log($"FUNADOS_LAB_RINGOUT P{fighter.PlayerIndex + 1} at {fighter.transform.position} damage {fighter.Damage:0.0}");
                     fighter.ResetPractice(Arena.SpawnPoints[0] + (fighter.PlayerIndex == 1 ? (IsSideView ? Vector3.right : Vector3.forward) * 1.6f : Vector3.zero),
                         fighter.PlayerIndex == 1 ? TrainingDamage : 0);
                     continue;

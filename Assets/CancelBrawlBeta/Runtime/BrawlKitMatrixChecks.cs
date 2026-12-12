@@ -58,12 +58,12 @@ namespace CancelBrawl.Beta
                         bool coin = !super && BrawlRoster.Get(kit).Special == SpecialStyle.Coin;
                         bool decoy = !super && BrawlRoster.Get(kit).Special == SpecialStyle.Decoy;
                         float wait = Duration(match, kit, super);
-                        var result = new bool[1];
+                        var result = new bool[1]; var hitPeak = new float[1];
 
                         // Hit.
                         yield return Setup(match, kit, new Vector3(-reach / 2, .05f, 0), new Vector3(reach / 2, .05f, 0));
-                        Cast(match, super, Vector2.right); yield return new WaitForSeconds(wait);
-                        check(Target(match).Damage > 0 && !Caster(match).IsAttacking && (!super || Caster(match).Meter == 0), $"{name} · {ability} · acierto: conecta, termina y consume lo que debe");
+                        Cast(match, super, Vector2.right); yield return WatchDamage(match, wait, hitPeak);
+                        check(hitPeak[0] > 0 && !Caster(match).IsAttacking && (!super || Caster(match).Meter == 0), $"{name} · {ability} · acierto: conecta, termina y consume lo que debe");
 
                         // Miss: rival behind and out of reach.
                         yield return Setup(match, kit, new Vector3(3, .05f, 0), new Vector3(-7, .05f, 0));
@@ -84,8 +84,8 @@ namespace CancelBrawl.Beta
                         Cast(match, super, Vector2.right); yield return new WaitForSeconds(.05f);
                         match.TogglePause(); yield return new WaitForSeconds(.5f);
                         bool frozen = match.Phase == MatchPhase.Paused && Target(match).Damage == 0 && Caster(match).IsAttacking;
-                        match.TogglePause(); yield return new WaitForSeconds(wait);
-                        check(frozen && Target(match).Damage > 0, $"{name} · {ability} · pausa: se congela y al reanudar conecta");
+                        match.TogglePause(); yield return WatchDamage(match, wait, hitPeak);
+                        check(frozen && hitPeak[0] > 0, $"{name} · {ability} · pausa: se congela y al reanudar conecta");
 
                         // From a raised platform, against a rival on the same platform.
                         // The coin arcs over a rival on the same platform: from the platform it lands on one below, to the left.
@@ -162,6 +162,15 @@ namespace CancelBrawl.Beta
         private static float peak;
         private static BrawlFighter Caster(BrawlMatch match) => match.Fighters[0];
         private static BrawlFighter Target(BrawlMatch match) => match.Fighters[1];
+
+        /// <summary>Waits and keeps the target's highest damage: a strong super can push the dummy, which never
+        /// recovers, off the stage edge, and the lab respawn resets its damage before the wait ends.</summary>
+        private static IEnumerator WatchDamage(BrawlMatch match, float seconds, float[] peak)
+        {
+            peak[0] = 0;
+            for (float t = 0; t < seconds; t += Time.deltaTime) { peak[0] = Mathf.Max(peak[0], Target(match).Damage); yield return null; }
+            peak[0] = Mathf.Max(peak[0], Target(match).Damage);
+        }
 
         private static float Duration(BrawlMatch match, int kit, bool super)
         {

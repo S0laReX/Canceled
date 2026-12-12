@@ -526,7 +526,9 @@ namespace CancelBrawl.Beta
                     $"Sesión fluida: {report.avgFps:0.0} FPS medios, 1 % bajo {report.low1Fps:0.0}, frame máx. {report.maxFrameMs:0} ms ({report.hitchesOver100ms} >100 ms, {report.hitchesOver250ms} >250 ms); CPU p95 {report.cpuMainMs.p95:0.00} ms, GPU p95 {report.gpuMs.p95:0.00} ms");
                 check(firstByArena.Count > 0 && report.maxGameObjectGrowth <= 5 && report.maxAllObjectGrowth <= 20,
                     $"Sin crecimiento de entidades entre revanchas: {report.maxGameObjectGrowth:+0;-0;0} GameObjects y {report.maxAllObjectGrowth:+0;-0;0} objetos de Unity como máximo en la misma arena");
-                check(report.managedGrowthMb < 16 && report.managedSlopeMbPer10Min < 4 && report.processGrowthMb < 128 && report.processSlopeMbPer10Min < 32,
+                // A short soak extrapolates GC noise into a slope: +1.3 MB over a few minutes read as +6 MB/10 min while the
+                // process shrank. The slope only counts once the managed heap actually grew a few megabytes.
+                check(report.managedGrowthMb < 16 && (report.managedSlopeMbPer10Min < 4 || report.managedGrowthMb < 3) && report.processGrowthMb < 128 && report.processSlopeMbPer10Min < 32,
                     $"Sin fugas de memoria: gestionada {report.managedGrowthMb:+0.0;-0.0;0} MB ({report.managedSlopeMbPer10Min:+0.00;-0.00;0} MB/10 min), proceso {report.processGrowthMb:+0;-0;0} MB ({report.processSlopeMbPer10Min:+0.0;-0.0;0} MB/10 min)");
                 foreach (var problem in report.problems) Debug.Log("FUNADOS_SOAK " + problem);
                 foreach (var hitch in report.hitches) Debug.Log("FUNADOS_SOAK tirón " + hitch);

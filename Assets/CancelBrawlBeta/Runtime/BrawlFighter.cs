@@ -854,7 +854,11 @@ namespace CancelBrawl.Beta
             float strength = Mathf.Clamp01(result.Push / Mathf.Max(1, settings.maxKnockback));
             flipRemaining = 0; brakeRemaining = 0;
             launchTumbles = match.IsSideView && strength >= TumbleStrength;
-            launchCarry = launchTumbles ? result.Push * LaunchCarryPerPush : 0;
+            // 0.9.4: the carry ramps in from the tumble threshold (full from strength .75, like a 21-push heavy at high
+            // percent) and shrinks with the D03 combo scale, so a two-hit super at 0 % no longer carries its target
+            // out of the stage, and repeated hits keep losing hitstun.
+            launchCarry = launchTumbles
+                ? result.Push * LaunchCarryPerPush * Mathf.Clamp01((strength - TumbleStrength) / .35f) * LastHitstunScale : 0;
             // No acting out of a strong launch before its carry ends: a recovery right after a short hitstun replaced the
             // launch velocity and saved the fighter at any percent (0.9.2 online test: bots past 650 % never lost a stock).
             stun = Mathf.Max(stun, launchCarry);

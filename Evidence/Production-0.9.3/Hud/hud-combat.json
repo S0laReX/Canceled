@@ -1,0 +1,79 @@
+{
+    "portraits": [
+        {
+            "look": "Don Promesio / Smirking Tycoon",
+            "coverage": 0.32193756103515627,
+            "mean": "382634"
+        },
+        {
+            "look": "Lola Viral / Pink Pop Princess",
+            "coverage": 0.3208274841308594,
+            "mean": "4E2D3E"
+        },
+        {
+            "look": "Coach Tóxico / Turbo Max",
+            "coverage": 0.2900962829589844,
+            "mean": "2E2A37"
+        },
+        {
+            "look": "Cripto King / Don Monopolio",
+            "coverage": 0.30312347412109377,
+            "mean": "2F2632"
+        },
+        {
+            "look": "Tío Antena / Tin Foil Fred",
+            "coverage": 0.208404541015625,
+            "mean": "27212D"
+        },
+        {
+            "look": "Vera Cláusula / Victoria Vexley",
+            "coverage": 0.18551254272460938,
+            "mean": "1F192A"
+        },
+        {
+            "look": "Rolo Directo / Rolo Directo",
+            "coverage": 0.23143768310546876,
+            "mean": "262135"
+        },
+        {
+            "look": "Gloria Bis / Ruby Starlight",
+            "coverage": 0.2877998352050781,
+            "mean": "3D2A37"
+        },
+        {
+            "look": "El Moderador / Commander Vex",
+            "coverage": 0.2318878173828125,
+            "mean": "251C2A"
+        },
+        {
+            "look": "Gala Causa / Neon Rebel",
+            "coverage": 0.26422882080078127,
+            "mean": "2A2036"
+        },
+        {
+            "look": "Don Íñigo del Ayer / The Regal Duelist",
+            "coverage": 0.3098945617675781,
+            "mean": "31222B"
+        },
+        {
+            "look": "Null / Neon Mischief",
+            "coverage": 0.29097747802734377,
+            "mean": "2D2034"
+        },
+        {
+            "look": "Don Monopolio / The Dapper Tycoon",
+            "coverage": 0.21427536010742188,
+            "mean": "2B2130"
+        }
+    ],
+    "heat": [
+        "normal: contraste mínimo 5.2:1",
+        "normal + daltonismo: contraste mínimo 6.3:1",
+        "alto contraste: contraste mínimo 8.3:1",
+        "alto contraste + daltonismo: contraste mínimo 8.4:1"
+    ],
+    "notes": [
+        "diferencia mínima entre retratos de personajes distintos: 0.062",
+        "combo P3: 2 golpes tras 3.4 s"
+    ]
+}

@@ -1,0 +1,97 @@
+{
+    "version": "0.9.4",
+    "startedUtc": "2026-12-12T06:07:21.2786763Z",
+    "targetSeconds": 120.0,
+    "realSeconds": 124.72127532958985,
+    "matches": 2,
+    "rematches": 1,
+    "menuReturns": 0,
+    "arenaChanges": 0,
+    "kos": 28,
+    "errors": 0,
+    "hitchesOver100ms": 0,
+    "hitchesOver250ms": 0,
+    "lockups": 0,
+    "avgFps": 59.881649017333987,
+    "low1Fps": 50.297550201416019,
+    "maxFrameMs": 63.33430099487305,
+    "longestMatchGameSeconds": 69.45035552978516,
+    "frameMs": {
+        "median": 16.66729736328125,
+        "p95": 16.70849609375,
+        "p99": 16.83675193786621,
+        "max": 63.33430099487305,
+        "mean": 16.700149536132814,
+        "samples": 7451
+    },
+    "cpuMainMs": {
+        "median": 4.78249979019165,
+        "p95": 6.502900123596191,
+        "p99": 7.940549850463867,
+        "max": 926.201416015625,
+        "mean": 5.082995414733887,
+        "samples": 7451
+    },
+    "gpuMs": {
+        "median": 2.1975040435791017,
+        "p95": 4.875110626220703,
+        "p99": 5.140480041503906,
+        "max": 152.4152374267578,
+        "mean": 2.5955851078033449,
+        "samples": 7444
+    },
+    "matchSeconds": 90.0,
+    "hitches": [],
+    "pauses": [],
+    "maxGameObjectGrowth": 0,
+    "maxAllObjectGrowth": 0,
+    "managedGrowthMb": 0.40625,
+    "processGrowthMb": -6.94921875,
+    "managedSlopeMbPer10Min": 4.72154426574707,
+    "processSlopeMbPer10Min": -80.76419067382813,
+    "problems": [],
+    "samples": [
+        {
+            "match": 1,
+            "arena": "Azotea Influencer",
+            "kind": "inicio",
+            "realSeconds": 73.08490753173828,
+            "matchGameSeconds": 69.45035552978516,
+            "finishedByStocks": true,
+            "kos": 14,
+            "memory": {
+                "managedMb": 4.859375,
+                "gcReservedMb": 7.53125,
+                "unityTotalUsedMb": 284.8458251953125,
+                "unityTotalReservedMb": 385.484375,
+                "systemUsedMb": 513.234375,
+                "processPrivateMb": 1302.6796875,
+                "processWorkingSetMb": 513.234375,
+                "gameObjects": 246,
+                "allObjects": 5820
+            },
+            "growth": ""
+        },
+        {
+            "match": 2,
+            "arena": "Azotea Influencer",
+            "kind": "revancha",
+            "realSeconds": 124.71002960205078,
+            "matchGameSeconds": 48.08277130126953,
+            "finishedByStocks": true,
+            "kos": 14,
+            "memory": {
+                "managedMb": 5.265625,
+                "gcReservedMb": 7.53125,
+                "unityTotalUsedMb": 285.4987487792969,
+                "unityTotalReservedMb": 385.484375,
+                "systemUsedMb": 506.50390625,
+                "processPrivateMb": 1295.73046875,
+                "processWorkingSetMb": 506.50390625,
+                "gameObjects": 246,
+                "allObjects": 5821
+            },
+            "growth": ""
+        }
+    ]
+}

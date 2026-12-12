@@ -1,0 +1,1705 @@
+{
+    "states": [
+        {
+            "character": "Don Decreto",
+            "state": "carrera",
+            "fromRest": 78.62229919433594
+        },
+        {
+            "character": "Don Decreto",
+            "state": "frenado",
+            "fromRest": 83.66244506835938
+        },
+        {
+            "character": "Don Decreto",
+            "state": "giro",
+            "fromRest": 101.94462585449219
+        },
+        {
+            "character": "Don Decreto",
+            "state": "salto",
+            "fromRest": 75.53192138671875
+        },
+        {
+            "character": "Don Decreto",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Don Decreto",
+            "state": "caída",
+            "fromRest": 105.67070770263672
+        },
+        {
+            "character": "Don Decreto",
+            "state": "golpe neutral",
+            "fromRest": 76.93517303466797
+        },
+        {
+            "character": "Don Decreto",
+            "state": "golpe ascendente",
+            "fromRest": 83.88587188720703
+        },
+        {
+            "character": "Don Decreto",
+            "state": "aéreo neutral",
+            "fromRest": 75.84268951416016
+        },
+        {
+            "character": "Don Decreto",
+            "state": "remate descendente",
+            "fromRest": 75.84268951416016
+        },
+        {
+            "character": "Don Decreto",
+            "state": "fuerte",
+            "fromRest": 40.03778839111328
+        },
+        {
+            "character": "Don Decreto",
+            "state": "especial",
+            "fromRest": 76.93517303466797
+        },
+        {
+            "character": "Don Decreto",
+            "state": "recuperación",
+            "fromRest": 75.53192138671875
+        },
+        {
+            "character": "Don Decreto",
+            "state": "esquiva",
+            "fromRest": 66.0618667602539
+        },
+        {
+            "character": "Don Decreto",
+            "state": "hitstun",
+            "fromRest": 84.60136413574219
+        },
+        {
+            "character": "Don Decreto",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Don Decreto",
+            "state": "reaparición",
+            "fromRest": 105.66449737548828
+        },
+        {
+            "character": "Don Decreto",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Don Decreto",
+            "state": "liberación del super",
+            "fromRest": 83.88587188720703
+        },
+        {
+            "character": "Lola Loop",
+            "state": "carrera",
+            "fromRest": 78.62232208251953
+        },
+        {
+            "character": "Lola Loop",
+            "state": "frenado",
+            "fromRest": 83.42765045166016
+        },
+        {
+            "character": "Lola Loop",
+            "state": "giro",
+            "fromRest": 90.0
+        },
+        {
+            "character": "Lola Loop",
+            "state": "salto",
+            "fromRest": 75.13286590576172
+        },
+        {
+            "character": "Lola Loop",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Lola Loop",
+            "state": "caída",
+            "fromRest": 90.04399108886719
+        },
+        {
+            "character": "Lola Loop",
+            "state": "golpe neutral",
+            "fromRest": 76.93612670898438
+        },
+        {
+            "character": "Lola Loop",
+            "state": "golpe ascendente",
+            "fromRest": 84.06088256835938
+        },
+        {
+            "character": "Lola Loop",
+            "state": "aéreo neutral",
+            "fromRest": 76.3283462524414
+        },
+        {
+            "character": "Lola Loop",
+            "state": "remate descendente",
+            "fromRest": 76.3283462524414
+        },
+        {
+            "character": "Lola Loop",
+            "state": "fuerte",
+            "fromRest": 39.877803802490237
+        },
+        {
+            "character": "Lola Loop",
+            "state": "especial",
+            "fromRest": 84.06088256835938
+        },
+        {
+            "character": "Lola Loop",
+            "state": "recuperación",
+            "fromRest": 75.13286590576172
+        },
+        {
+            "character": "Lola Loop",
+            "state": "esquiva",
+            "fromRest": 65.27851867675781
+        },
+        {
+            "character": "Lola Loop",
+            "state": "hitstun",
+            "fromRest": 84.52101135253906
+        },
+        {
+            "character": "Lola Loop",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Lola Loop",
+            "state": "reaparición",
+            "fromRest": 90.04399108886719
+        },
+        {
+            "character": "Lola Loop",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Lola Loop",
+            "state": "liberación del super",
+            "fromRest": 84.06088256835938
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "carrera",
+            "fromRest": 78.62234497070313
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "frenado",
+            "fromRest": 83.4275894165039
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "giro",
+            "fromRest": 90.0
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "salto",
+            "fromRest": 75.70867919921875
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "caída",
+            "fromRest": 93.91535186767578
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "golpe neutral",
+            "fromRest": 76.9370346069336
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "golpe ascendente",
+            "fromRest": 84.03089141845703
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "aéreo neutral",
+            "fromRest": 81.02243041992188
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "remate descendente",
+            "fromRest": 81.02243041992188
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "fuerte",
+            "fromRest": 44.6134147644043
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "especial",
+            "fromRest": 44.6134147644043
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "recuperación",
+            "fromRest": 75.70867919921875
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "esquiva",
+            "fromRest": 66.6693344116211
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "hitstun",
+            "fromRest": 84.46025848388672
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "reaparición",
+            "fromRest": 93.92973327636719
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Coach Tóxico",
+            "state": "liberación del super",
+            "fromRest": 84.03089141845703
+        },
+        {
+            "character": "Cripto King",
+            "state": "carrera",
+            "fromRest": 78.622314453125
+        },
+        {
+            "character": "Cripto King",
+            "state": "frenado",
+            "fromRest": 83.98516845703125
+        },
+        {
+            "character": "Cripto King",
+            "state": "giro",
+            "fromRest": 103.76277160644531
+        },
+        {
+            "character": "Cripto King",
+            "state": "salto",
+            "fromRest": 75.02180480957031
+        },
+        {
+            "character": "Cripto King",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Cripto King",
+            "state": "caída",
+            "fromRest": 109.63007354736328
+        },
+        {
+            "character": "Cripto King",
+            "state": "golpe neutral",
+            "fromRest": 76.93328094482422
+        },
+        {
+            "character": "Cripto King",
+            "state": "golpe ascendente",
+            "fromRest": 83.66436004638672
+        },
+        {
+            "character": "Cripto King",
+            "state": "aéreo neutral",
+            "fromRest": 76.88204956054688
+        },
+        {
+            "character": "Cripto King",
+            "state": "remate descendente",
+            "fromRest": 76.88204956054688
+        },
+        {
+            "character": "Cripto King",
+            "state": "fuerte",
+            "fromRest": 40.20030212402344
+        },
+        {
+            "character": "Cripto King",
+            "state": "especial",
+            "fromRest": 76.93328094482422
+        },
+        {
+            "character": "Cripto King",
+            "state": "recuperación",
+            "fromRest": 75.02180480957031
+        },
+        {
+            "character": "Cripto King",
+            "state": "esquiva",
+            "fromRest": 65.27851867675781
+        },
+        {
+            "character": "Cripto King",
+            "state": "hitstun",
+            "fromRest": 84.75184631347656
+        },
+        {
+            "character": "Cripto King",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Cripto King",
+            "state": "reaparición",
+            "fromRest": 109.64559173583985
+        },
+        {
+            "character": "Cripto King",
+            "state": "carga del super",
+            "fromRest": 68.0800552368164
+        },
+        {
+            "character": "Cripto King",
+            "state": "liberación del super",
+            "fromRest": 83.66436004638672
+        },
+        {
+            "character": "Tío Antena",
+            "state": "carrera",
+            "fromRest": 78.62232208251953
+        },
+        {
+            "character": "Tío Antena",
+            "state": "frenado",
+            "fromRest": 83.42906951904297
+        },
+        {
+            "character": "Tío Antena",
+            "state": "giro",
+            "fromRest": 91.64909362792969
+        },
+        {
+            "character": "Tío Antena",
+            "state": "salto",
+            "fromRest": 75.42865753173828
+        },
+        {
+            "character": "Tío Antena",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Tío Antena",
+            "state": "caída",
+            "fromRest": 91.08641815185547
+        },
+        {
+            "character": "Tío Antena",
+            "state": "golpe neutral",
+            "fromRest": 76.93775939941406
+        },
+        {
+            "character": "Tío Antena",
+            "state": "golpe ascendente",
+            "fromRest": 84.00407409667969
+        },
+        {
+            "character": "Tío Antena",
+            "state": "aéreo neutral",
+            "fromRest": 80.31034088134766
+        },
+        {
+            "character": "Tío Antena",
+            "state": "remate descendente",
+            "fromRest": 80.31034088134766
+        },
+        {
+            "character": "Tío Antena",
+            "state": "fuerte",
+            "fromRest": 44.70130920410156
+        },
+        {
+            "character": "Tío Antena",
+            "state": "especial",
+            "fromRest": 108.84627532958985
+        },
+        {
+            "character": "Tío Antena",
+            "state": "recuperación",
+            "fromRest": 75.42865753173828
+        },
+        {
+            "character": "Tío Antena",
+            "state": "esquiva",
+            "fromRest": 65.99237823486328
+        },
+        {
+            "character": "Tío Antena",
+            "state": "hitstun",
+            "fromRest": 84.40869140625
+        },
+        {
+            "character": "Tío Antena",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Tío Antena",
+            "state": "reaparición",
+            "fromRest": 91.08516693115235
+        },
+        {
+            "character": "Tío Antena",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Tío Antena",
+            "state": "liberación del super",
+            "fromRest": 84.00407409667969
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "carrera",
+            "fromRest": 78.622314453125
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "frenado",
+            "fromRest": 83.49881744384766
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "giro",
+            "fromRest": 90.0
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "salto",
+            "fromRest": 75.13555908203125
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "caída",
+            "fromRest": 97.98543548583985
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "golpe neutral",
+            "fromRest": 76.9378662109375
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "golpe ascendente",
+            "fromRest": 83.93962097167969
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "aéreo neutral",
+            "fromRest": 75.68746185302735
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "remate descendente",
+            "fromRest": 75.68746185302735
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "fuerte",
+            "fromRest": 38.10526657104492
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "especial",
+            "fromRest": 108.800048828125
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "recuperación",
+            "fromRest": 75.13555908203125
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "esquiva",
+            "fromRest": 65.5023422241211
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "hitstun",
+            "fromRest": 84.40718841552735
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "reaparición",
+            "fromRest": 97.97516632080078
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "carga del super",
+            "fromRest": 68.08003997802735
+        },
+        {
+            "character": "Vera Cláusula",
+            "state": "liberación del super",
+            "fromRest": 83.93962097167969
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "carrera",
+            "fromRest": 78.62232208251953
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "frenado",
+            "fromRest": 83.99053192138672
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "giro",
+            "fromRest": 91.86186218261719
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "salto",
+            "fromRest": 75.57633209228516
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "caída",
+            "fromRest": 109.10066223144531
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "golpe neutral",
+            "fromRest": 76.93328857421875
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "golpe ascendente",
+            "fromRest": 83.6585922241211
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "aéreo neutral",
+            "fromRest": 76.79995727539063
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "remate descendente",
+            "fromRest": 76.79995727539063
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "fuerte",
+            "fromRest": 40.93817901611328
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "especial",
+            "fromRest": 76.93328857421875
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "recuperación",
+            "fromRest": 75.57633209228516
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "esquiva",
+            "fromRest": 65.81038665771485
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "hitstun",
+            "fromRest": 84.75018310546875
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "reaparición",
+            "fromRest": 109.13890075683594
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Rolo Directo",
+            "state": "liberación del super",
+            "fromRest": 83.6585922241211
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "carrera",
+            "fromRest": 78.62229919433594
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "frenado",
+            "fromRest": 83.68580627441406
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "giro",
+            "fromRest": 99.33687591552735
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "salto",
+            "fromRest": 74.94149780273438
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "caída",
+            "fromRest": 100.47602081298828
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "golpe neutral",
+            "fromRest": 76.93478393554688
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "golpe ascendente",
+            "fromRest": 83.8783950805664
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "aéreo neutral",
+            "fromRest": 75.87434387207031
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "remate descendente",
+            "fromRest": 75.87434387207031
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "fuerte",
+            "fromRest": 38.27619934082031
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "especial",
+            "fromRest": 83.8783950805664
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "recuperación",
+            "fromRest": 74.94149780273438
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "esquiva",
+            "fromRest": 65.27849578857422
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "hitstun",
+            "fromRest": 84.62953186035156
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "reaparición",
+            "fromRest": 100.47945404052735
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "carga del super",
+            "fromRest": 68.08003997802735
+        },
+        {
+            "character": "Gloria Bis",
+            "state": "liberación del super",
+            "fromRest": 83.8783950805664
+        },
+        {
+            "character": "El Moderador",
+            "state": "carrera",
+            "fromRest": 78.622314453125
+        },
+        {
+            "character": "El Moderador",
+            "state": "frenado",
+            "fromRest": 83.68143463134766
+        },
+        {
+            "character": "El Moderador",
+            "state": "giro",
+            "fromRest": 104.37593078613281
+        },
+        {
+            "character": "El Moderador",
+            "state": "salto",
+            "fromRest": 75.15946960449219
+        },
+        {
+            "character": "El Moderador",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "El Moderador",
+            "state": "caída",
+            "fromRest": 105.67899322509766
+        },
+        {
+            "character": "El Moderador",
+            "state": "golpe neutral",
+            "fromRest": 76.93495178222656
+        },
+        {
+            "character": "El Moderador",
+            "state": "golpe ascendente",
+            "fromRest": 83.87718200683594
+        },
+        {
+            "character": "El Moderador",
+            "state": "aéreo neutral",
+            "fromRest": 76.35690307617188
+        },
+        {
+            "character": "El Moderador",
+            "state": "remate descendente",
+            "fromRest": 76.35690307617188
+        },
+        {
+            "character": "El Moderador",
+            "state": "fuerte",
+            "fromRest": 39.58715057373047
+        },
+        {
+            "character": "El Moderador",
+            "state": "especial",
+            "fromRest": 109.02307891845703
+        },
+        {
+            "character": "El Moderador",
+            "state": "recuperación",
+            "fromRest": 75.15946960449219
+        },
+        {
+            "character": "El Moderador",
+            "state": "esquiva",
+            "fromRest": 65.29080200195313
+        },
+        {
+            "character": "El Moderador",
+            "state": "hitstun",
+            "fromRest": 84.6189193725586
+        },
+        {
+            "character": "El Moderador",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "El Moderador",
+            "state": "reaparición",
+            "fromRest": 105.69204711914063
+        },
+        {
+            "character": "El Moderador",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "El Moderador",
+            "state": "liberación del super",
+            "fromRest": 83.87718200683594
+        },
+        {
+            "character": "Gala Causa",
+            "state": "carrera",
+            "fromRest": 78.622314453125
+        },
+        {
+            "character": "Gala Causa",
+            "state": "frenado",
+            "fromRest": 83.70512390136719
+        },
+        {
+            "character": "Gala Causa",
+            "state": "giro",
+            "fromRest": 102.63436126708985
+        },
+        {
+            "character": "Gala Causa",
+            "state": "salto",
+            "fromRest": 75.05818939208985
+        },
+        {
+            "character": "Gala Causa",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Gala Causa",
+            "state": "caída",
+            "fromRest": 105.76776885986328
+        },
+        {
+            "character": "Gala Causa",
+            "state": "golpe neutral",
+            "fromRest": 76.93457794189453
+        },
+        {
+            "character": "Gala Causa",
+            "state": "golpe ascendente",
+            "fromRest": 83.86795806884766
+        },
+        {
+            "character": "Gala Causa",
+            "state": "aéreo neutral",
+            "fromRest": 75.88518524169922
+        },
+        {
+            "character": "Gala Causa",
+            "state": "remate descendente",
+            "fromRest": 75.88518524169922
+        },
+        {
+            "character": "Gala Causa",
+            "state": "fuerte",
+            "fromRest": 39.10907745361328
+        },
+        {
+            "character": "Gala Causa",
+            "state": "especial",
+            "fromRest": 109.07650756835938
+        },
+        {
+            "character": "Gala Causa",
+            "state": "recuperación",
+            "fromRest": 75.05818939208985
+        },
+        {
+            "character": "Gala Causa",
+            "state": "esquiva",
+            "fromRest": 65.27851867675781
+        },
+        {
+            "character": "Gala Causa",
+            "state": "hitstun",
+            "fromRest": 84.64423370361328
+        },
+        {
+            "character": "Gala Causa",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Gala Causa",
+            "state": "reaparición",
+            "fromRest": 105.7788314819336
+        },
+        {
+            "character": "Gala Causa",
+            "state": "carga del super",
+            "fromRest": 68.08008575439453
+        },
+        {
+            "character": "Gala Causa",
+            "state": "liberación del super",
+            "fromRest": 83.86795806884766
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "carrera",
+            "fromRest": 78.622314453125
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "frenado",
+            "fromRest": 83.61497497558594
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "giro",
+            "fromRest": 97.90650177001953
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "salto",
+            "fromRest": 75.97319030761719
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "caída",
+            "fromRest": 105.15997314453125
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "golpe neutral",
+            "fromRest": 76.93573760986328
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "golpe ascendente",
+            "fromRest": 83.90951538085938
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "aéreo neutral",
+            "fromRest": 75.8050765991211
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "remate descendente",
+            "fromRest": 75.8050765991211
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "fuerte",
+            "fromRest": 41.00859451293945
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "especial",
+            "fromRest": 41.00859451293945
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "recuperación",
+            "fromRest": 75.97319030761719
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "esquiva",
+            "fromRest": 66.94068145751953
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "hitstun",
+            "fromRest": 84.56131744384766
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "reaparición",
+            "fromRest": 105.16283416748047
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "carga del super",
+            "fromRest": 68.080078125
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "state": "liberación del super",
+            "fromRest": 83.90951538085938
+        },
+        {
+            "character": "Null",
+            "state": "carrera",
+            "fromRest": 78.62229919433594
+        },
+        {
+            "character": "Null",
+            "state": "frenado",
+            "fromRest": 83.68196868896485
+        },
+        {
+            "character": "Null",
+            "state": "giro",
+            "fromRest": 101.67539978027344
+        },
+        {
+            "character": "Null",
+            "state": "salto",
+            "fromRest": 75.30843353271485
+        },
+        {
+            "character": "Null",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Null",
+            "state": "caída",
+            "fromRest": 106.641845703125
+        },
+        {
+            "character": "Null",
+            "state": "golpe neutral",
+            "fromRest": 76.9349594116211
+        },
+        {
+            "character": "Null",
+            "state": "golpe ascendente",
+            "fromRest": 83.87669372558594
+        },
+        {
+            "character": "Null",
+            "state": "aéreo neutral",
+            "fromRest": 75.86595916748047
+        },
+        {
+            "character": "Null",
+            "state": "remate descendente",
+            "fromRest": 75.86595916748047
+        },
+        {
+            "character": "Null",
+            "state": "fuerte",
+            "fromRest": 39.26810073852539
+        },
+        {
+            "character": "Null",
+            "state": "especial",
+            "fromRest": 100.92583465576172
+        },
+        {
+            "character": "Null",
+            "state": "recuperación",
+            "fromRest": 75.30843353271485
+        },
+        {
+            "character": "Null",
+            "state": "esquiva",
+            "fromRest": 65.5273208618164
+        },
+        {
+            "character": "Null",
+            "state": "hitstun",
+            "fromRest": 84.61885833740235
+        },
+        {
+            "character": "Null",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Null",
+            "state": "reaparición",
+            "fromRest": 106.62664794921875
+        },
+        {
+            "character": "Null",
+            "state": "carga del super",
+            "fromRest": 68.08007049560547
+        },
+        {
+            "character": "Null",
+            "state": "liberación del super",
+            "fromRest": 83.87669372558594
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "carrera",
+            "fromRest": 78.62229919433594
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "frenado",
+            "fromRest": 83.4303207397461
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "giro",
+            "fromRest": 90.0
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "salto",
+            "fromRest": 75.7097396850586
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "segundo salto",
+            "fromRest": 180.0
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "caída",
+            "fromRest": 96.74221801757813
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "golpe neutral",
+            "fromRest": 76.93743896484375
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "golpe ascendente",
+            "fromRest": 84.01473999023438
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "aéreo neutral",
+            "fromRest": 79.3730697631836
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "remate descendente",
+            "fromRest": 79.3730697631836
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "fuerte",
+            "fromRest": 43.2802848815918
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "especial",
+            "fromRest": 76.93743896484375
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "recuperación",
+            "fromRest": 75.7097396850586
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "esquiva",
+            "fromRest": 66.63832092285156
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "hitstun",
+            "fromRest": 84.43266296386719
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "lanzamiento",
+            "fromRest": 120.00000762939453
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "reaparición",
+            "fromRest": 96.7328109741211
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "carga del super",
+            "fromRest": 68.0800552368164
+        },
+        {
+            "character": "Don Monopolio",
+            "state": "liberación del super",
+            "fromRest": 84.01473999023438
+        }
+    ],
+    "attacks": [
+        {
+            "character": "Don Decreto",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8650894165039
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "aéreo neutral",
+            "anticipation": 87.0705795288086
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "remate descendente",
+            "anticipation": 87.0705795288086
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "fuerte",
+            "anticipation": 30.588613510131837
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "especial",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Don Decreto",
+            "attack": "super",
+            "anticipation": 98.8650894165039
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "aéreo neutral",
+            "anticipation": 81.21366119384766
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "remate descendente",
+            "anticipation": 81.21366119384766
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "fuerte",
+            "anticipation": 30.78579330444336
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "especial",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "Lola Loop",
+            "attack": "super",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "golpe neutral",
+            "anticipation": 67.73698425292969
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "aéreo neutral",
+            "anticipation": 89.45503997802735
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "remate descendente",
+            "anticipation": 89.45503997802735
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "fuerte",
+            "anticipation": 30.781190872192384
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "especial",
+            "anticipation": 30.781190872192384
+        },
+        {
+            "character": "Coach Tóxico",
+            "attack": "super",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Cripto King",
+            "attack": "golpe neutral",
+            "anticipation": 67.73698425292969
+        },
+        {
+            "character": "Cripto King",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Cripto King",
+            "attack": "aéreo neutral",
+            "anticipation": 87.54027557373047
+        },
+        {
+            "character": "Cripto King",
+            "attack": "remate descendente",
+            "anticipation": 87.54027557373047
+        },
+        {
+            "character": "Cripto King",
+            "attack": "fuerte",
+            "anticipation": 30.31206512451172
+        },
+        {
+            "character": "Cripto King",
+            "attack": "especial",
+            "anticipation": 67.73698425292969
+        },
+        {
+            "character": "Cripto King",
+            "attack": "super",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "golpe neutral",
+            "anticipation": 67.73700714111328
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "aéreo neutral",
+            "anticipation": 104.05626678466797
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "remate descendente",
+            "anticipation": 104.05626678466797
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "fuerte",
+            "anticipation": 30.79353904724121
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "especial",
+            "anticipation": 63.45594787597656
+        },
+        {
+            "character": "Tío Antena",
+            "attack": "super",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86510467529297
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "aéreo neutral",
+            "anticipation": 92.84225463867188
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "remate descendente",
+            "anticipation": 92.84225463867188
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "fuerte",
+            "anticipation": 30.746660232543947
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "especial",
+            "anticipation": 63.31055450439453
+        },
+        {
+            "character": "Vera Cláusula",
+            "attack": "super",
+            "anticipation": 98.86510467529297
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "aéreo neutral",
+            "anticipation": 112.36524963378906
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "remate descendente",
+            "anticipation": 112.36524963378906
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "fuerte",
+            "anticipation": 30.31483268737793
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "especial",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Rolo Directo",
+            "attack": "super",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "aéreo neutral",
+            "anticipation": 64.91981506347656
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "remate descendente",
+            "anticipation": 64.91981506347656
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "fuerte",
+            "anticipation": 30.562162399291993
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "especial",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "Gloria Bis",
+            "attack": "super",
+            "anticipation": 98.8651123046875
+        },
+        {
+            "character": "El Moderador",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "El Moderador",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "El Moderador",
+            "attack": "aéreo neutral",
+            "anticipation": 82.01091003417969
+        },
+        {
+            "character": "El Moderador",
+            "attack": "remate descendente",
+            "anticipation": 82.01091003417969
+        },
+        {
+            "character": "El Moderador",
+            "attack": "fuerte",
+            "anticipation": 30.566286087036134
+        },
+        {
+            "character": "El Moderador",
+            "attack": "especial",
+            "anticipation": 64.36698150634766
+        },
+        {
+            "character": "El Moderador",
+            "attack": "super",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "aéreo neutral",
+            "anticipation": 86.04146575927735
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "remate descendente",
+            "anticipation": 86.04146575927735
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "fuerte",
+            "anticipation": 30.54884147644043
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "especial",
+            "anticipation": 63.31916809082031
+        },
+        {
+            "character": "Gala Causa",
+            "attack": "super",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "golpe ascendente",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "aéreo neutral",
+            "anticipation": 97.41535186767578
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "remate descendente",
+            "anticipation": 97.41535186767578
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "fuerte",
+            "anticipation": 30.629758834838868
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "especial",
+            "anticipation": 30.629758834838868
+        },
+        {
+            "character": "Don Íñigo del Ayer",
+            "attack": "super",
+            "anticipation": 98.86511993408203
+        },
+        {
+            "character": "Null",
+            "attack": "golpe neutral",
+            "anticipation": 67.73699188232422
+        },
+        {
+            "character": "Null",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Null",
+            "attack": "aéreo neutral",
+            "anticipation": 88.02131652832031
+        },
+        {
+            "character": "Null",
+            "attack": "remate descendente",
+            "anticipation": 88.02131652832031
+        },
+        {
+            "character": "Null",
+            "attack": "fuerte",
+            "anticipation": 30.56473159790039
+        },
+        {
+            "character": "Null",
+            "attack": "especial",
+            "anticipation": 69.62095642089844
+        },
+        {
+            "character": "Null",
+            "attack": "super",
+            "anticipation": 98.8651351928711
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "golpe neutral",
+            "anticipation": 67.73698425292969
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "golpe ascendente",
+            "anticipation": 98.8650894165039
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "aéreo neutral",
+            "anticipation": 92.4931411743164
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "remate descendente",
+            "anticipation": 92.4931411743164
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "fuerte",
+            "anticipation": 30.78471565246582
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "especial",
+            "anticipation": 67.73698425292969
+        },
+        {
+            "character": "Don Monopolio",
+            "attack": "super",
+            "anticipation": 98.8650894165039
+        }
+    ],
+    "turnMinForwardZ": -0.9937218427658081,
+    "turnMaxYaw": 180.0,
+    "flipMaxPitch": 170.53033447265626,
+    "tumbleMax": 714.0000610351563,
+    "spawnMinScale": 0.6262222528457642,
+    "brakeSeen": true,
+    "flipCutByHit": true,
+    "turnCutByAttack": true,
+    "lightHitNoTumble": true
+}
