@@ -38,7 +38,8 @@ namespace CancelBrawl.Beta
         // The 30-minute session needs more than the usual 40-minute ceiling once startup and its last match are added.
         // arena-stress plays 20 matches in each of the eight arenas: twice the time of the other suites.
         private static readonly float TimeLimit = Array.IndexOf(Environment.GetCommandLineArgs(), "-soak-session") >= 0 ? BrawlPerfSuite.SoakSeconds + 1500
-            : Array.IndexOf(Environment.GetCommandLineArgs(), "-arena-stress") >= 0 ? 5400 : 2400;
+            : Array.IndexOf(Environment.GetCommandLineArgs(), "-arena-stress") >= 0 ? 5400
+            : Array.IndexOf(Environment.GetCommandLineArgs(), "-balance-study") >= 0 ? 4 * 3600 : 2400;
         private void Update() { if (!finished && Time.realtimeSinceStartup - started > TimeLimit) { Check(false, "Tiempo máximo agotado"); Finish(); } }
         private void Finish()
         {
@@ -63,6 +64,11 @@ namespace CancelBrawl.Beta
             {
                 Check(match.IsSideView, "Producción usa reglas laterales 2.5D");
                 yield return BrawlArenaStress.Run(match,Check,output); Finish(); yield break;
+            }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(),"-balance-study")>=0)
+            {
+                Check(match.IsSideView, "Producción usa reglas laterales 2.5D");
+                yield return BrawlBalanceStudy.Run(match,Check,output); Finish(); yield break;
             }
             if (Array.IndexOf(Environment.GetCommandLineArgs(),"-perf-smoke")>=0)
             {

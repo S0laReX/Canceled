@@ -1,0 +1,9 @@
+{
+    "version": "0.9.5",
+    "passed": true,
+    "checks": [
+        "Producción usa reglas laterales 2.5D",
+        "Estudio de equilibrio: 468 partidas 1 contra 1 entre bots, 0 por tiempo, media 142 s"
+    ],
+    "failures": []
+}

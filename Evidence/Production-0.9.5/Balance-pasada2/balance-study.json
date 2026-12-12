@@ -1,0 +1,4495 @@
+{
+    "version": "0.9.5",
+    "arena": "Azotea Influencer",
+    "avgMatchSeconds": 142.04684448242188,
+    "timeouts": 0,
+    "fighters": [
+        {
+            "name": "Don Promesio",
+            "matches": 72,
+            "wins": 50,
+            "losses": 22,
+            "draws": 0,
+            "kos": 189,
+            "falls": 152,
+            "selfDestructs": 0,
+            "winRate": 0.6944444179534912,
+            "damageDealt": 30659.0,
+            "damageTaken": 27405.0,
+            "secondsPlayed": 10095.671875,
+            "dealtPerMinute": 182.21075439453126,
+            "avgKoPercentSuffered": 149.89144897460938,
+            "avgKoPercentInflicted": 151.26983642578126,
+            "koPercentSufferedSum": 22783.5,
+            "koPercentInflictedSum": 28590.0,
+            "koSufferedCount": 152,
+            "koInflictedCount": 189
+        },
+        {
+            "name": "Lola Viral",
+            "matches": 72,
+            "wins": 21,
+            "losses": 51,
+            "draws": 0,
+            "kos": 154,
+            "falls": 192,
+            "selfDestructs": 0,
+            "winRate": 0.2916666567325592,
+            "damageDealt": 33225.5,
+            "damageTaken": 29477.0,
+            "secondsPlayed": 11529.1005859375,
+            "dealtPerMinute": 172.9128875732422,
+            "avgKoPercentSuffered": 144.1328125,
+            "avgKoPercentInflicted": 184.11038208007813,
+            "koPercentSufferedSum": 27673.5,
+            "koPercentInflictedSum": 28353.0,
+            "koSufferedCount": 192,
+            "koInflictedCount": 154
+        },
+        {
+            "name": "Coach Tóxico",
+            "matches": 72,
+            "wins": 39,
+            "losses": 33,
+            "draws": 0,
+            "kos": 175,
+            "falls": 166,
+            "selfDestructs": 1,
+            "winRate": 0.5416666865348816,
+            "damageDealt": 26501.0,
+            "damageTaken": 30092.5,
+            "secondsPlayed": 9967.5302734375,
+            "dealtPerMinute": 159.5239715576172,
+            "avgKoPercentSuffered": 157.06626892089845,
+            "avgKoPercentInflicted": 135.1199951171875,
+            "koPercentSufferedSum": 26073.0,
+            "koPercentInflictedSum": 23646.0,
+            "koSufferedCount": 166,
+            "koInflictedCount": 175
+        },
+        {
+            "name": "Cripto King",
+            "matches": 72,
+            "wins": 53,
+            "losses": 19,
+            "draws": 0,
+            "kos": 194,
+            "falls": 145,
+            "selfDestructs": 0,
+            "winRate": 0.7361111044883728,
+            "damageDealt": 30791.0,
+            "damageTaken": 25035.5,
+            "secondsPlayed": 9675.951171875,
+            "dealtPerMinute": 190.93316650390626,
+            "avgKoPercentSuffered": 141.4034423828125,
+            "avgKoPercentInflicted": 150.15463256835938,
+            "koPercentSufferedSum": 20503.5,
+            "koPercentInflictedSum": 29130.0,
+            "koSufferedCount": 145,
+            "koInflictedCount": 194
+        },
+        {
+            "name": "Tío Antena",
+            "matches": 72,
+            "wins": 24,
+            "losses": 48,
+            "draws": 0,
+            "kos": 153,
+            "falls": 190,
+            "selfDestructs": 0,
+            "winRate": 0.3333333432674408,
+            "damageDealt": 29989.5,
+            "damageTaken": 34232.0,
+            "secondsPlayed": 11881.4423828125,
+            "dealtPerMinute": 151.44374084472657,
+            "avgKoPercentSuffered": 167.25526428222657,
+            "avgKoPercentInflicted": 163.4346466064453,
+            "koPercentSufferedSum": 31778.5,
+            "koPercentInflictedSum": 25005.5,
+            "koSufferedCount": 190,
+            "koInflictedCount": 153
+        },
+        {
+            "name": "Vera Cláusula",
+            "matches": 72,
+            "wins": 37,
+            "losses": 35,
+            "draws": 0,
+            "kos": 176,
+            "falls": 170,
+            "selfDestructs": 0,
+            "winRate": 0.5138888955116272,
+            "damageDealt": 29275.0,
+            "damageTaken": 28959.0,
+            "secondsPlayed": 10128.6416015625,
+            "dealtPerMinute": 173.4191131591797,
+            "avgKoPercentSuffered": 151.07058715820313,
+            "avgKoPercentInflicted": 150.71591186523438,
+            "koPercentSufferedSum": 25682.0,
+            "koPercentInflictedSum": 26526.0,
+            "koSufferedCount": 170,
+            "koInflictedCount": 176
+        },
+        {
+            "name": "Rolo Directo",
+            "matches": 72,
+            "wins": 37,
+            "losses": 35,
+            "draws": 0,
+            "kos": 170,
+            "falls": 167,
+            "selfDestructs": 0,
+            "winRate": 0.5138888955116272,
+            "damageDealt": 29705.0,
+            "damageTaken": 25167.5,
+            "secondsPlayed": 9608.03125,
+            "dealtPerMinute": 185.50106811523438,
+            "avgKoPercentSuffered": 132.0419158935547,
+            "avgKoPercentInflicted": 151.48529052734376,
+            "koPercentSufferedSum": 22051.0,
+            "koPercentInflictedSum": 25752.5,
+            "koSufferedCount": 167,
+            "koInflictedCount": 170
+        },
+        {
+            "name": "Gloria Bis",
+            "matches": 72,
+            "wins": 40,
+            "losses": 32,
+            "draws": 0,
+            "kos": 173,
+            "falls": 170,
+            "selfDestructs": 0,
+            "winRate": 0.5555555820465088,
+            "damageDealt": 30313.0,
+            "damageTaken": 28497.0,
+            "secondsPlayed": 10431.64453125,
+            "dealtPerMinute": 174.35218811035157,
+            "avgKoPercentSuffered": 146.04705810546876,
+            "avgKoPercentInflicted": 156.37571716308595,
+            "koPercentSufferedSum": 24828.0,
+            "koPercentInflictedSum": 27053.0,
+            "koSufferedCount": 170,
+            "koInflictedCount": 173
+        },
+        {
+            "name": "El Moderador",
+            "matches": 72,
+            "wins": 37,
+            "losses": 35,
+            "draws": 0,
+            "kos": 173,
+            "falls": 167,
+            "selfDestructs": 0,
+            "winRate": 0.5138888955116272,
+            "damageDealt": 26496.0,
+            "damageTaken": 28714.5,
+            "secondsPlayed": 9370.361328125,
+            "dealtPerMinute": 169.65834045410157,
+            "avgKoPercentSuffered": 150.91616821289063,
+            "avgKoPercentInflicted": 134.017333984375,
+            "koPercentSufferedSum": 25203.0,
+            "koPercentInflictedSum": 23185.0,
+            "koSufferedCount": 167,
+            "koInflictedCount": 173
+        },
+        {
+            "name": "Gala Causa",
+            "matches": 72,
+            "wins": 25,
+            "losses": 47,
+            "draws": 0,
+            "kos": 155,
+            "falls": 188,
+            "selfDestructs": 0,
+            "winRate": 0.3472222089767456,
+            "damageDealt": 29550.0,
+            "damageTaken": 28897.5,
+            "secondsPlayed": 10692.525390625,
+            "dealtPerMinute": 165.8167724609375,
+            "avgKoPercentSuffered": 140.1835174560547,
+            "avgKoPercentInflicted": 162.71612548828126,
+            "koPercentSufferedSum": 26354.5,
+            "koPercentInflictedSum": 25221.0,
+            "koSufferedCount": 188,
+            "koInflictedCount": 155
+        },
+        {
+            "name": "Don Íñigo del Ayer",
+            "matches": 72,
+            "wins": 33,
+            "losses": 39,
+            "draws": 0,
+            "kos": 164,
+            "falls": 178,
+            "selfDestructs": 3,
+            "winRate": 0.4583333432674408,
+            "damageDealt": 24714.0,
+            "damageTaken": 23803.5,
+            "secondsPlayed": 8591.462890625,
+            "dealtPerMinute": 172.59458923339845,
+            "avgKoPercentSuffered": 119.57584381103516,
+            "avgKoPercentInflicted": 131.51219177246095,
+            "koPercentSufferedSum": 21284.5,
+            "koPercentInflictedSum": 21568.0,
+            "koSufferedCount": 178,
+            "koInflictedCount": 164
+        },
+        {
+            "name": "Null",
+            "matches": 72,
+            "wins": 31,
+            "losses": 41,
+            "draws": 0,
+            "kos": 166,
+            "falls": 178,
+            "selfDestructs": 0,
+            "winRate": 0.4305555522441864,
+            "damageDealt": 26579.5,
+            "damageTaken": 29139.5,
+            "secondsPlayed": 10053.8994140625,
+            "dealtPerMinute": 158.62203979492188,
+            "avgKoPercentSuffered": 145.80618286132813,
+            "avgKoPercentInflicted": 139.39157104492188,
+            "koPercentSufferedSum": 25953.5,
+            "koPercentInflictedSum": 23139.0,
+            "koSufferedCount": 178,
+            "koInflictedCount": 166
+        },
+        {
+            "name": "Don Monopolio",
+            "matches": 72,
+            "wins": 41,
+            "losses": 31,
+            "draws": 0,
+            "kos": 175,
+            "falls": 158,
+            "selfDestructs": 0,
+            "winRate": 0.5694444179534912,
+            "damageDealt": 25484.5,
+            "damageTaken": 33862.5,
+            "secondsPlayed": 10929.5869140625,
+            "dealtPerMinute": 139.9019012451172,
+            "avgKoPercentSuffered": 186.92088317871095,
+            "avgKoPercentInflicted": 127.2057113647461,
+            "koPercentSufferedSum": 29533.5,
+            "koPercentInflictedSum": 22261.0,
+            "koSufferedCount": 158,
+            "koInflictedCount": 175
+        }
+    ],
+    "matches": [
+        {
+            "p1": "Don Promesio",
+            "p2": "Lola Viral",
+            "winner": "Don Promesio",
+            "seconds": 119.89446258544922,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 170.9023895263672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 115.59354400634766,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Tío Antena",
+            "winner": "Don Promesio",
+            "seconds": 165.1704559326172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Vera Cláusula",
+            "winner": "Don Promesio",
+            "seconds": 146.62498474121095,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 141.9427947998047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gloria Bis",
+            "winner": "Don Promesio",
+            "seconds": 128.8459930419922,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "El Moderador",
+            "winner": "Don Promesio",
+            "seconds": 143.79234313964845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 169.08616638183595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Promesio",
+            "seconds": 96.57281494140625,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Null",
+            "winner": "Don Promesio",
+            "seconds": 115.17678833007813,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Monopolio",
+            "winner": "Don Promesio",
+            "seconds": 172.5686492919922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 188.4980926513672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 119.9944839477539,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 140.6764373779297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 198.3290252685547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 171.41893005371095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 142.35935974121095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gloria Bis",
+            "winner": "Lola Viral",
+            "seconds": 161.1714324951172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 133.02830505371095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gala Causa",
+            "winner": "Lola Viral",
+            "seconds": 171.8354949951172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Lola Viral",
+            "seconds": 190.5642547607422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 152.2736053466797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 188.0648651123047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 137.32725524902345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 144.79209899902345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 144.22557067871095,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 195.5630340576172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 124.04534912109375,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 110.80918884277344,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 108.04193115234375,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "El Moderador",
+            "winner": "Coach Tóxico",
+            "seconds": 134.6445770263672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 153.45664978027345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Coach Tóxico",
+            "seconds": 100.15691375732422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Null",
+            "winner": "Coach Tóxico",
+            "seconds": 156.55589294433595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Monopolio",
+            "winner": "Coach Tóxico",
+            "seconds": 160.7048797607422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 131.3120574951172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Lola Viral",
+            "winner": "Cripto King",
+            "seconds": 133.2782440185547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Coach Tóxico",
+            "winner": "Cripto King",
+            "seconds": 135.6110076904297,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Tío Antena",
+            "winner": "Cripto King",
+            "seconds": 117.21055603027344,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Vera Cláusula",
+            "winner": "Cripto King",
+            "seconds": 137.8104705810547,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 110.29241180419922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gloria Bis",
+            "winner": "Cripto King",
+            "seconds": 76.31848907470703,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "El Moderador",
+            "winner": "Cripto King",
+            "seconds": 144.7754364013672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gala Causa",
+            "winner": "Cripto King",
+            "seconds": 122.99512481689453,
+            "p1Stocks": 3,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Cripto King",
+            "seconds": 78.88570404052735,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Null",
+            "winner": "Cripto King",
+            "seconds": 147.32481384277345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 112.44287109375,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 160.75486755371095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 183.84922790527345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 146.9415740966797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 147.05821228027345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 174.7681121826172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Rolo Directo",
+            "winner": "Tío Antena",
+            "seconds": 133.5448455810547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gloria Bis",
+            "winner": "Tío Antena",
+            "seconds": 155.0062713623047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 128.2128143310547,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gala Causa",
+            "winner": "Tío Antena",
+            "seconds": 163.2375946044922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 160.0050506591797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Null",
+            "winner": "Tío Antena",
+            "seconds": 193.21360778808595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 145.42527770996095,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 131.3453826904297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 175.9678192138672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Coach Tóxico",
+            "winner": "Vera Cláusula",
+            "seconds": 120.1778564453125,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 140.3765106201172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Tío Antena",
+            "winner": "Vera Cláusula",
+            "seconds": 150.35740661621095,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 152.79014587402345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gloria Bis",
+            "winner": "Vera Cláusula",
+            "seconds": 172.7686004638672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 124.27873229980469,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gala Causa",
+            "winner": "Vera Cláusula",
+            "seconds": 114.07655334472656,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Vera Cláusula",
+            "seconds": 98.98999786376953,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Null",
+            "winner": "Vera Cláusula",
+            "seconds": 147.75804138183595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 154.4730682373047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 148.05796813964845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Lola Viral",
+            "winner": "Rolo Directo",
+            "seconds": 141.2762908935547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 118.56084442138672,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Cripto King",
+            "winner": "Rolo Directo",
+            "seconds": 126.77926635742188,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 165.62034606933595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Vera Cláusula",
+            "winner": "Rolo Directo",
+            "seconds": 120.82799530029297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 154.1064910888672,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 99.49010467529297,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gala Causa",
+            "winner": "Rolo Directo",
+            "seconds": 94.6557388305664,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Rolo Directo",
+            "seconds": 69.83377075195313,
+            "p1Stocks": 3,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Null",
+            "winner": "Rolo Directo",
+            "seconds": 138.4103240966797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 141.9761199951172,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 107.95858001708985,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Lola Viral",
+            "winner": "Gloria Bis",
+            "seconds": 161.28807067871095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 147.7747039794922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Cripto King",
+            "winner": "Gloria Bis",
+            "seconds": 134.3113250732422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Tío Antena",
+            "winner": "Gloria Bis",
+            "seconds": 218.37413024902345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Vera Cláusula",
+            "winner": "Gloria Bis",
+            "seconds": 169.7360076904297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 97.60636901855469,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 97.9564437866211,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Gala Causa",
+            "winner": "Gloria Bis",
+            "seconds": 108.94212341308594,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 129.7124481201172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Null",
+            "winner": "Gloria Bis",
+            "seconds": 121.29476165771485,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Monopolio",
+            "winner": "Gloria Bis",
+            "seconds": 172.9685516357422,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 133.3782196044922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Lola Viral",
+            "winner": "El Moderador",
+            "seconds": 99.64013671875,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 123.76195526123047,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 137.66050720214845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Tío Antena",
+            "winner": "El Moderador",
+            "seconds": 155.05625915527345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Vera Cláusula",
+            "winner": "El Moderador",
+            "seconds": 153.19004821777345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Rolo Directo",
+            "winner": "El Moderador",
+            "seconds": 140.25987243652345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 132.72837829589845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gala Causa",
+            "winner": "El Moderador",
+            "seconds": 128.36277770996095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "El Moderador",
+            "seconds": 88.7878189086914,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 119.0276107788086,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 151.92369079589845,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 152.1736297607422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Lola Viral",
+            "winner": "Gala Causa",
+            "seconds": 190.9974822998047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 134.26133728027345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 140.12657165527345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Tío Antena",
+            "winner": "Gala Causa",
+            "seconds": 211.90904235839845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 60.64924621582031,
+            "p1Stocks": 0,
+            "p2Stocks": 3,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 131.5120086669922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Gloria Bis",
+            "winner": "Gala Causa",
+            "seconds": 195.1298065185547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 91.77178955078125,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 128.3127899169922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 143.29246520996095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 164.1707000732422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 88.3543930053711,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 160.9714813232422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 134.8112030029297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 98.68993377685547,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Tío Antena",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 162.28782653808595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 118.19409942626953,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Rolo Directo",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 108.3586654663086,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gloria Bis",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 139.9432830810547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 106.3915786743164,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 68.30010986328125,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Null",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 122.01158142089844,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 153.25669860839845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 148.25791931152345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Lola Viral",
+            "winner": "Null",
+            "seconds": 152.5402069091797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Coach Tóxico",
+            "winner": "Null",
+            "seconds": 144.02561950683595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 119.92780303955078,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Tío Antena",
+            "winner": "Null",
+            "seconds": 157.92222595214845,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Vera Cláusula",
+            "winner": "Null",
+            "seconds": 119.69441986083985,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 139.9099578857422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 167.18663024902345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 105.04129028320313,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gala Causa",
+            "winner": "Null",
+            "seconds": 140.3765106201172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Null",
+            "seconds": 112.85962677001953,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 142.9092254638672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 125.19559478759766,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Lola Viral",
+            "winner": "Don Monopolio",
+            "seconds": 95.73930358886719,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 167.9364471435547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 164.3040008544922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 189.5644989013672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 142.3760223388672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Rolo Directo",
+            "winner": "Don Monopolio",
+            "seconds": 168.68626403808595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 155.2395477294922,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 162.35447692871095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gala Causa",
+            "winner": "Don Monopolio",
+            "seconds": 127.69612884521485,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 156.08934020996095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 141.05967712402345,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Lola Viral",
+            "winner": "Don Promesio",
+            "seconds": 119.54438781738281,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Coach Tóxico",
+            "winner": "Don Promesio",
+            "seconds": 126.74592590332031,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Cripto King",
+            "winner": "Don Promesio",
+            "seconds": 130.6455535888672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 125.56233978271485,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Vera Cláusula",
+            "winner": "Don Promesio",
+            "seconds": 160.18833923339845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 128.36277770996095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 182.5995330810547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 111.40931701660156,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gala Causa",
+            "winner": "Don Promesio",
+            "seconds": 179.61692810058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Promesio",
+            "seconds": 107.60850524902344,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Null",
+            "winner": "Don Promesio",
+            "seconds": 161.82127380371095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Monopolio",
+            "winner": "Don Promesio",
+            "seconds": 145.49192810058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 173.01853942871095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 156.4392547607422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Cripto King",
+            "winner": "Lola Viral",
+            "seconds": 189.58116149902345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Tío Antena",
+            "winner": "Lola Viral",
+            "seconds": 199.11216735839845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Vera Cláusula",
+            "winner": "Lola Viral",
+            "seconds": 161.55467224121095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 150.89060974121095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 149.39097595214845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "El Moderador",
+            "winner": "Lola Viral",
+            "seconds": 160.7382049560547,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 143.9423065185547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 143.52574157714845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Null",
+            "winner": "Lola Viral",
+            "seconds": 176.2010955810547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 155.12290954589845,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 135.8109588623047,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Lola Viral",
+            "winner": "Coach Tóxico",
+            "seconds": 130.39561462402345,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 148.75779724121095,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Tío Antena",
+            "winner": "Coach Tóxico",
+            "seconds": 159.18858337402345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 146.9082489013672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Rolo Directo",
+            "winner": "Coach Tóxico",
+            "seconds": 185.7321014404297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 116.67710876464844,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "El Moderador",
+            "winner": "Coach Tóxico",
+            "seconds": 124.11203002929688,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gala Causa",
+            "winner": "Coach Tóxico",
+            "seconds": 133.7781219482422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 118.82756805419922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Null",
+            "winner": "Coach Tóxico",
+            "seconds": 142.19273376464845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 132.22850036621095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Promesio",
+            "winner": "Cripto King",
+            "seconds": 129.3125457763672,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Lola Viral",
+            "winner": "Cripto King",
+            "seconds": 153.8732147216797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Coach Tóxico",
+            "winner": "Cripto King",
+            "seconds": 135.2444305419922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Tío Antena",
+            "winner": "Cripto King",
+            "seconds": 180.68333435058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 137.59385681152345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Rolo Directo",
+            "winner": "Cripto King",
+            "seconds": 150.3074188232422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 161.3047332763672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 115.87693786621094,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gala Causa",
+            "winner": "Cripto King",
+            "seconds": 178.65049743652345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Cripto King",
+            "seconds": 123.47856140136719,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Null",
+            "winner": "Cripto King",
+            "seconds": 125.57901000976563,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Monopolio",
+            "winner": "Cripto King",
+            "seconds": 155.5061492919922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 164.1373748779297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Lola Viral",
+            "winner": "Tío Antena",
+            "seconds": 243.13475036621095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Coach Tóxico",
+            "winner": "Tío Antena",
+            "seconds": 195.0631561279297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 148.5078582763672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Vera Cláusula",
+            "winner": "Tío Antena",
+            "seconds": 153.42332458496095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Rolo Directo",
+            "winner": "Tío Antena",
+            "seconds": 173.48509216308595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 166.1035614013672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 136.49412536621095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gala Causa",
+            "winner": "Tío Antena",
+            "seconds": 169.61936950683595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 104.24111938476563,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 159.58848571777345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Monopolio",
+            "winner": "Tío Antena",
+            "seconds": 257.24798583984377,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 139.5433807373047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 168.48631286621095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 137.7438201904297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 127.2960433959961,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 162.18785095214845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 165.32041931152345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 140.82640075683595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "El Moderador",
+            "winner": "Vera Cláusula",
+            "seconds": 145.95848083496095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gala Causa",
+            "winner": "Vera Cláusula",
+            "seconds": 150.52403259277345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 118.34413146972656,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Null",
+            "winner": "Vera Cláusula",
+            "seconds": 127.14601135253906,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Monopolio",
+            "winner": "Vera Cláusula",
+            "seconds": 204.01097106933595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 125.5956802368164,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 145.1086883544922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 123.06180572509766,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 103.374267578125,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Tío Antena",
+            "winner": "Rolo Directo",
+            "seconds": 155.5394744873047,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Vera Cláusula",
+            "winner": "Rolo Directo",
+            "seconds": 129.8457489013672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gloria Bis",
+            "winner": "Rolo Directo",
+            "seconds": 142.3426971435547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 107.67518615722656,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gala Causa",
+            "winner": "Rolo Directo",
+            "seconds": 129.76243591308595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 108.85877227783203,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 138.26036071777345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 107.1917495727539,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Promesio",
+            "winner": "Gloria Bis",
+            "seconds": 170.2358856201172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 168.5363006591797,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Coach Tóxico",
+            "winner": "Gloria Bis",
+            "seconds": 148.3079071044922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 148.95774841308595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Tío Antena",
+            "winner": "Gloria Bis",
+            "seconds": 162.12120056152345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 134.0447235107422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 114.89339447021485,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 132.66172790527345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Gala Causa",
+            "winner": "Gloria Bis",
+            "seconds": 135.42771911621095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Gloria Bis",
+            "seconds": 124.16204071044922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Null",
+            "winner": "Gloria Bis",
+            "seconds": 155.6061248779297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 137.9770965576172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Promesio",
+            "winner": "El Moderador",
+            "seconds": 131.1454315185547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Lola Viral",
+            "winner": "El Moderador",
+            "seconds": 198.81224060058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 115.12677764892578,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 153.4066619873047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Tío Antena",
+            "winner": "El Moderador",
+            "seconds": 154.25645446777345,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Vera Cláusula",
+            "winner": "El Moderador",
+            "seconds": 130.42893981933595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 120.59461212158203,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 159.0386199951172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 152.5735321044922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 119.26099395751953,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 139.4434051513672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 89.08788299560547,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 149.1077117919922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Lola Viral",
+            "winner": "Gala Causa",
+            "seconds": 163.6374969482422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 134.82786560058595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 135.9109344482422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 204.1942596435547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 143.3091278076172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 156.2726287841797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Gloria Bis",
+            "winner": "Gala Causa",
+            "seconds": 201.54490661621095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "El Moderador",
+            "winner": "Gala Causa",
+            "seconds": 132.02854919433595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 133.4115447998047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 163.15428161621095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 176.7676239013672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 100.19025421142578,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Lola Viral",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 139.3434295654297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Coach Tóxico",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 114.05988311767578,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 118.16075897216797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Tío Antena",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 124.31207275390625,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Vera Cláusula",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 127.42940521240235,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Rolo Directo",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 151.49046325683595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gloria Bis",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 121.8615493774414,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 81.80299377441406,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 130.1456756591797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Null",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 105.508056640625,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 138.7102508544922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 162.0712127685547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Lola Viral",
+            "winner": "Null",
+            "seconds": 148.3412322998047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 124.21205139160156,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 133.19493103027345,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Tío Antena",
+            "winner": "Null",
+            "seconds": 150.9739227294922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Vera Cláusula",
+            "winner": "Null",
+            "seconds": 130.9121551513672,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 148.15794372558595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gloria Bis",
+            "winner": "Null",
+            "seconds": 128.76268005371095,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 156.68919372558595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 161.55467224121095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 71.06736755371094,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 113.80982971191406,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 146.2084197998047,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Lola Viral",
+            "winner": "Don Monopolio",
+            "seconds": 215.1249237060547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 183.0994110107422,
+            "p1Stocks": 0,
+            "p2Stocks": 3,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 159.6717987060547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Tío Antena",
+            "winner": "Don Monopolio",
+            "seconds": 174.2015838623047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Vera Cláusula",
+            "winner": "Don Monopolio",
+            "seconds": 145.69187927246095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Rolo Directo",
+            "winner": "Don Monopolio",
+            "seconds": 108.00859069824219,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gloria Bis",
+            "winner": "Don Monopolio",
+            "seconds": 132.19517517089845,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 138.2770233154297,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gala Causa",
+            "winner": "Don Monopolio",
+            "seconds": 154.65635681152345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 126.74592590332031,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Null",
+            "winner": "Don Monopolio",
+            "seconds": 157.48899841308595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Lola Viral",
+            "winner": "Don Promesio",
+            "seconds": 140.9763641357422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Coach Tóxico",
+            "winner": "Don Promesio",
+            "seconds": 124.11203002929688,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Cripto King",
+            "winner": "Don Promesio",
+            "seconds": 123.9953384399414,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Tío Antena",
+            "winner": "Don Promesio",
+            "seconds": 196.8960418701172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 140.09324645996095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Rolo Directo",
+            "winner": "Don Promesio",
+            "seconds": 112.84295654296875,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gloria Bis",
+            "winner": "Don Promesio",
+            "seconds": 216.37461853027345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 99.9902114868164,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Gala Causa",
+            "winner": "Don Promesio",
+            "seconds": 135.96092224121095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 76.13511657714844,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 119.81111145019531,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Promesio",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 139.75999450683595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 145.0753631591797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 131.5120086669922,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 136.8773651123047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Tío Antena",
+            "winner": "Lola Viral",
+            "seconds": 193.1969451904297,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 190.2310028076172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 105.74143981933594,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 179.4669647216797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "El Moderador",
+            "winner": "Lola Viral",
+            "seconds": 160.62156677246095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 175.95115661621095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Lola Viral",
+            "seconds": 143.59239196777345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 187.84825134277345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Lola Viral",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 183.4326629638672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Promesio",
+            "winner": "Coach Tóxico",
+            "seconds": 93.97225952148438,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 175.75120544433595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Cripto King",
+            "winner": "Coach Tóxico",
+            "seconds": 97.27296447753906,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Tío Antena",
+            "winner": "Coach Tóxico",
+            "seconds": 158.2388153076172,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 165.4370574951172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 124.16204071044922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gloria Bis",
+            "winner": "Coach Tóxico",
+            "seconds": 147.1748504638672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 148.15794372558595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 175.85118103027345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Coach Tóxico",
+            "seconds": 68.90023803710938,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 129.2125701904297,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Coach Tóxico",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 107.1917495727539,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Promesio",
+            "winner": "Cripto King",
+            "seconds": 131.7452850341797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Lola Viral",
+            "winner": "Cripto King",
+            "seconds": 141.3429412841797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 143.89231872558595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 134.79454040527345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Vera Cláusula",
+            "winner": "Cripto King",
+            "seconds": 150.0408172607422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Rolo Directo",
+            "winner": "Cripto King",
+            "seconds": 144.5754852294922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gloria Bis",
+            "winner": "Cripto King",
+            "seconds": 170.2025604248047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "El Moderador",
+            "winner": "Cripto King",
+            "seconds": 132.96165466308595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Gala Causa",
+            "winner": "Cripto King",
+            "seconds": 122.19495391845703,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 104.19110870361328,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Null",
+            "winner": "Cripto King",
+            "seconds": 124.57879638671875,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Cripto King",
+            "p2": "Don Monopolio",
+            "winner": "Cripto King",
+            "seconds": 163.6708221435547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 152.75682067871095,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 168.85289001464845,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 181.4998016357422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Cripto King",
+            "winner": "Tío Antena",
+            "seconds": 167.7364959716797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 158.65538024902345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 153.4066619873047,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 187.6982879638672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 143.42576599121095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Gala Causa",
+            "winner": "Tío Antena",
+            "seconds": 179.78355407714845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Tío Antena",
+            "seconds": 136.9106903076172,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Null",
+            "winner": "Tío Antena",
+            "seconds": 155.0729217529297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Tío Antena",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 94.0389404296875,
+            "p1Stocks": 0,
+            "p2Stocks": 3,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 156.2393035888672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Lola Viral",
+            "winner": "Vera Cláusula",
+            "seconds": 137.49388122558595,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 111.04257202148438,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 121.01136779785156,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 212.5255584716797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Rolo Directo",
+            "winner": "Vera Cláusula",
+            "seconds": 148.3079071044922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gloria Bis",
+            "winner": "Vera Cláusula",
+            "seconds": 153.75657653808595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "El Moderador",
+            "winner": "Vera Cláusula",
+            "seconds": 138.4103240966797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Gala Causa",
+            "winner": "Vera Cláusula",
+            "seconds": 106.89168548583985,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 108.40867614746094,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Null",
+            "winner": "Vera Cláusula",
+            "seconds": 124.0953598022461,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Vera Cláusula",
+            "p2": "Don Monopolio",
+            "winner": "Vera Cláusula",
+            "seconds": 164.32066345214845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 134.9445037841797,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Lola Viral",
+            "winner": "Rolo Directo",
+            "seconds": 159.8050994873047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Coach Tóxico",
+            "winner": "Rolo Directo",
+            "seconds": 168.0364227294922,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 142.15940856933595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Tío Antena",
+            "winner": "Rolo Directo",
+            "seconds": 145.45860290527345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 144.75877380371095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 144.8420867919922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 131.6786346435547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Gala Causa",
+            "winner": "Rolo Directo",
+            "seconds": 98.039794921875,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Rolo Directo",
+            "seconds": 113.79315948486328,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 117.21055603027344,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Rolo Directo",
+            "p2": "Don Monopolio",
+            "winner": "Rolo Directo",
+            "seconds": 162.35447692871095,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Promesio",
+            "winner": "Gloria Bis",
+            "seconds": 175.88450622558595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Lola Viral",
+            "winner": "Gloria Bis",
+            "seconds": 158.65538024902345,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 117.87736511230469,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Cripto King",
+            "winner": "Gloria Bis",
+            "seconds": 131.76194763183595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Tío Antena",
+            "winner": "Gloria Bis",
+            "seconds": 129.2125701904297,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 107.95858001708985,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Rolo Directo",
+            "winner": "Gloria Bis",
+            "seconds": 95.67262268066406,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "El Moderador",
+            "winner": "Gloria Bis",
+            "seconds": 107.75853729248047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 157.1724090576172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Gloria Bis",
+            "seconds": 120.34455871582031,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Null",
+            "winner": "Gloria Bis",
+            "seconds": 162.3711395263672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gloria Bis",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 110.72583770751953,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 122.02825164794922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Lola Viral",
+            "winner": "El Moderador",
+            "seconds": 167.95310974121095,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 113.3263931274414,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Cripto King",
+            "winner": "El Moderador",
+            "seconds": 116.01029968261719,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Tío Antena",
+            "winner": "El Moderador",
+            "seconds": 144.4755096435547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 127.5627670288086,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Rolo Directo",
+            "winner": "El Moderador",
+            "seconds": 129.1459197998047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 139.0768280029297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 100.99042510986328,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 101.6905746459961,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 115.36016082763672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "El Moderador",
+            "p2": "Don Monopolio",
+            "winner": "El Moderador",
+            "seconds": 161.48802185058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Promesio",
+            "winner": "Gala Causa",
+            "seconds": 193.4635467529297,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Lola Viral",
+            "winner": "Lola Viral",
+            "seconds": 228.0884246826172,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Coach Tóxico",
+            "winner": "Gala Causa",
+            "seconds": 155.8060760498047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 107.9085693359375,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Tío Antena",
+            "winner": "Gala Causa",
+            "seconds": 190.28099060058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 122.29497528076172,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Rolo Directo",
+            "winner": "Gala Causa",
+            "seconds": 166.95335388183595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Gloria Bis",
+            "winner": "Gala Causa",
+            "seconds": 154.28977966308595,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "El Moderador",
+            "winner": "El Moderador",
+            "seconds": 138.3769989013672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Gala Causa",
+            "seconds": 144.7754364013672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 164.4706268310547,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Gala Causa",
+            "p2": "Don Monopolio",
+            "winner": "Gala Causa",
+            "seconds": 204.17759704589845,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Promesio",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 108.94212341308594,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Lola Viral",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 160.9714813232422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 131.86192321777345,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 99.69014739990235,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Tío Antena",
+            "winner": "Tío Antena",
+            "seconds": 126.9292984008789,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 120.8946762084961,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 103.39093780517578,
+            "p1Stocks": 0,
+            "p2Stocks": 3,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 117.77734375,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "El Moderador",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 97.55635833740235,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Gala Causa",
+            "winner": "Gala Causa",
+            "seconds": 156.55589294433595,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Null",
+            "winner": "Null",
+            "seconds": 125.17892456054688,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Íñigo del Ayer",
+            "p2": "Don Monopolio",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 133.5448455810547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Promesio",
+            "winner": "Don Promesio",
+            "seconds": 131.0787811279297,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Lola Viral",
+            "winner": "Null",
+            "seconds": 100.99042510986328,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Coach Tóxico",
+            "winner": "Null",
+            "seconds": 139.6766815185547,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Cripto King",
+            "winner": "Cripto King",
+            "seconds": 134.9778289794922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Tío Antena",
+            "winner": "Null",
+            "seconds": 164.0707244873047,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Vera Cláusula",
+            "winner": "Vera Cláusula",
+            "seconds": 126.0457763671875,
+            "p1Stocks": 0,
+            "p2Stocks": 2,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 133.3115692138672,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 128.3127899169922,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "El Moderador",
+            "winner": "Null",
+            "seconds": 155.48948669433595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Gala Causa",
+            "winner": "Null",
+            "seconds": 138.1103973388672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Null",
+            "seconds": 129.5124969482422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Null",
+            "p2": "Don Monopolio",
+            "winner": "Don Monopolio",
+            "seconds": 171.28562927246095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Promesio",
+            "winner": "Don Monopolio",
+            "seconds": 177.8340301513672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Lola Viral",
+            "winner": "Don Monopolio",
+            "seconds": 182.3662567138672,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Coach Tóxico",
+            "winner": "Coach Tóxico",
+            "seconds": 153.9398651123047,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Cripto King",
+            "winner": "Don Monopolio",
+            "seconds": 129.49583435058595,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Tío Antena",
+            "winner": "Don Monopolio",
+            "seconds": 202.7612762451172,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Vera Cláusula",
+            "winner": "Don Monopolio",
+            "seconds": 80.75276947021485,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Rolo Directo",
+            "winner": "Rolo Directo",
+            "seconds": 159.6384735107422,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gloria Bis",
+            "winner": "Gloria Bis",
+            "seconds": 167.28660583496095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "El Moderador",
+            "winner": "Don Monopolio",
+            "seconds": 134.4113006591797,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Gala Causa",
+            "winner": "Don Monopolio",
+            "seconds": 152.39024353027345,
+            "p1Stocks": 2,
+            "p2Stocks": 0,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Don Íñigo del Ayer",
+            "winner": "Don Íñigo del Ayer",
+            "seconds": 135.02781677246095,
+            "p1Stocks": 0,
+            "p2Stocks": 1,
+            "byTime": false
+        },
+        {
+            "p1": "Don Monopolio",
+            "p2": "Null",
+            "winner": "Don Monopolio",
+            "seconds": 146.0417938232422,
+            "p1Stocks": 1,
+            "p2Stocks": 0,
+            "byTime": false
+        }
+    ]
+}
