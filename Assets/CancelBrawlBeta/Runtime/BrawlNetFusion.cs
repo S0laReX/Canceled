@@ -74,7 +74,9 @@ namespace CancelBrawl.Beta
         internal void OnInput(NetworkRunner r, NetworkInput input)
         {
             BrawlCommand command = match ? match.TakeLocalOnlineCommand() : default;
-            input.Set(NetCommand.Encode(command, ref toggles));
+            var packed = NetCommand.Encode(command, ref toggles);
+            packed.Seq = match ? match.PredictSeq : 0;
+            input.Set(packed);
         }
 
         internal void OnShutdown(NetworkRunner r, ShutdownReason reason)

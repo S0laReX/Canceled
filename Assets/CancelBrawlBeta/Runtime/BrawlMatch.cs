@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
         public bool ShowCombatVolumes { get; set; } = true;
         public float TrainingDamage { get; private set; }
         public string Title => IsProduction ? "FUNADOS" : "CANCEL BRAWL";
-        public const string ProductionVersion = "0.9.1";
+        public const string ProductionVersion = "0.9.2";
         public string DisplayVersion => IsProduction ? ProductionVersion : Version;
         public string CharacterName(int character) => !IsProduction ? BrawlRoster.Get(character).Name :
             character == 0 ? "Don Promesio" : character == 1 ? "Lola Viral" : BrawlRoster.Get(character).Name;
@@ -621,6 +621,7 @@ namespace CancelBrawl.Beta
             announcementTime -= dt;
             OpenHitWindow();
             foreach (var fighter in Fighters) fighter.Tick(dt);
+            AfterHostTick();
             ResolveRingOuts();
             if (!IsTraining && Phase == MatchPhase.Playing && RemainingTime <= 0) FinishByTime();
         }
@@ -644,7 +645,7 @@ namespace CancelBrawl.Beta
 
         internal bool QueueHit(PendingHit hit)
         {
-            if (!hittableAtStepStart.Contains(hit.Target)) return false;
+            if (!hittableAtStepStart.Contains(hit.Target) || HostDecidesHitsOn(hit.Target)) return false;
             pendingHits.Add(hit);
             return true;
         }

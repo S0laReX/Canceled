@@ -790,7 +790,7 @@ namespace CancelBrawl.Beta
         /// </summary>
         public bool ReceiveHit(AttackSpec spec, Vector3 direction, BrawlFighter source)
         {
-            if (!Hittable) return false;
+            if (!Hittable || match.HostDecidesHitsOn(this)) return false;
             ApplyHits(new List<PendingHit> { new PendingHit(this, source, spec, direction) });
             return true;
         }
@@ -984,6 +984,9 @@ namespace CancelBrawl.Beta
         }
 
         // ───────────────────────── Practice AI ─────────────────────────
+        /// <summary>Test option (-online-autopilot): the practice AI's command, fed through the online input path.</summary>
+        internal BrawlCommand AutopilotCommand(float dt) => BotCommand(dt);
+
         private BrawlCommand BotCommand(float dt)
         {
             var result = new BrawlCommand();

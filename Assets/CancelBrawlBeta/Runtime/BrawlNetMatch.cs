@@ -163,7 +163,7 @@ namespace CancelBrawl.Beta
                     var player = roundPlayers[slot];
                     if (player == PlayerRef.None || !Runner.TryGetInputForPlayer(player, out NetCommand input)) continue;
                     if (!toggleSeen[slot]) { lastToggles[slot] = input.Toggles; toggleSeen[slot] = true; }
-                    match.PushRemoteInput(slot, input.Decode(ref lastToggles[slot]));
+                    match.PushRemoteInput(slot, input.Decode(ref lastToggles[slot]), input.Seq);
                 }
                 FighterCount = match.CaptureHostStep(states, commands);
                 for (int i = 0; i < BrawlMatch.MaxPlayers; i++) { States.Set(i, states[i]); Commands.Set(i, commands[i]); }

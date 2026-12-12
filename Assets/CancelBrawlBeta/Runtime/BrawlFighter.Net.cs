@@ -35,7 +35,7 @@ namespace CancelBrawl.Beta
         /// Client mirror: snap to the host's step. Hits, swings and projectiles keep coming from the local copy of the
         /// simulation (so effects play once); only what the local copy could not know is replayed here as a cue.
         /// </summary>
-        internal void ApplyNet(in NetFighterState s)
+        internal void ApplyNet(in NetFighterState s, bool local = false)
         {
             if (Eliminated) return;
             bool hostRespawning = s.Has(NetFighterState.Respawning);
@@ -49,11 +49,15 @@ namespace CancelBrawl.Beta
 
             // Cues the mirror missed: a jump, a dodge, a recovery, a ledge grab, a hit nobody local saw.
             bool grounded = s.Has(NetFighterState.Grounded), hostHanging = s.Has(NetFighterState.Hanging);
-            if (s.Jumps > jumps && !grounded && !hostHanging)
-            { OwnSound(s.Jumps == 2 ? "jump-air" : "jump"); if (s.Jumps == 2) flipRemaining = BrawlFighterVisual.FlipSeconds; }
-            if (s.Dodge > dodgeRemaining + .05f) { BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 4); OwnSound("dodge"); }
-            if (s.RecoveryTimer > recoveryTimer + .05f) { BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 9); OwnSound("recovery"); }
-            if (hostHanging && !hanging) OwnSound("dodge");
+            // The predicted fighter already played its own jumps, dodges and recoveries when the player pressed them.
+            if (!local)
+            {
+                if (s.Jumps > jumps && !grounded && !hostHanging)
+                { OwnSound(s.Jumps == 2 ? "jump-air" : "jump"); if (s.Jumps == 2) flipRemaining = BrawlFighterVisual.FlipSeconds; }
+                if (s.Dodge > dodgeRemaining + .05f) { BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 4); OwnSound("dodge"); }
+                if (s.RecoveryTimer > recoveryTimer + .05f) { BrawlFeedback.Burst(transform.position + Vector3.up * .5f, PlayerColor, 9); OwnSound("recovery"); }
+                if (hostHanging && !hanging) OwnSound("dodge");
+            }
             if (s.Damage > Damage + .5f)
             {
                 BrawlAudio.PlayHit(ImpactTier.Light, 0, false);
@@ -74,20 +78,97 @@ namespace CancelBrawl.Beta
             launchTumbles = s.Has(NetFighterState.Tumbles);
             LastAttacker = s.LastAttacker >= 0 && s.LastAttacker < match.Fighters.Length ? match.Fighters[s.LastAttacker] : null;
 
+            bool hostHit = s.Stun > 0 || s.HitPause > 0;
             if (s.Has(NetFighterState.Attacking))
             {
-                if (!attacking || AttackSerial != s.AttackSerial) ForceAttack(s);
+                // The predicted fighter may already be in this same attack (it started it locally): keep it, take the timing.
+                bool same = attacking && (AttackSerial == s.AttackSerial || (local && attack.Kind == (AttackKind)s.AttackKind));
+                if (!same) ForceAttack(s);
                 else attackTime = s.AttackTime;
                 attackConnected = s.Has(NetFighterState.Connected);
             }
-            else if (attacking)
+            else if (attacking && (!local || hostHit))
             {
                 // The host's attack ended early: only a hit interrupts a super, and that also cancels its announced area.
                 if (attack.Kind == AttackKind.Super && s.Stun > 0 && attackToken != null) { BrawlZone.CancelFor(attackToken); BrawlWaves.CancelFor(attackToken); }
                 attacking = false;
             }
-            AttackSerial = s.AttackSerial;
-            combo = s.Combo;
+            if (!local) { AttackSerial = s.AttackSerial; combo = s.Combo; }
+        }
+
+        // ───── Client prediction (0.9.2) ─────
+        // Positions this machine predicted for its own fighter, by input number. Slot = seq & (HistorySize - 1); seq 0 = empty.
+        private const int HistorySize = 128, AckWindow = 4;
+        private const float DeadZone = .15f, SnapDistance = 1.5f, BlendPerStep = .25f;
+        private readonly int[] predictedSeq = new int[HistorySize];
+        private readonly Vector3[] predictedAt = new Vector3[HistorySize];
+        /// <summary>Correction still to blend in; the predicted (logical) position is the transform plus this.</summary>
+        private Vector3 pendingCorrection;
+        /// <summary>Counters for the online test log: blended corrections, snaps, and the largest blended error (m).</summary>
+        public static int SoftCorrections, HardCorrections;
+        public static float LargestSoftError;
+
+        internal void ResetPrediction()
+        {
+            System.Array.Clear(predictedSeq, 0, HistorySize);
+            pendingCorrection = Vector3.zero;
+        }
+
+        /// <summary>After the local fighter's simulation step: blend part of the pending correction, then record the step.</summary>
+        internal void StepPrediction(int seq)
+        {
+            if (pendingCorrection.sqrMagnitude > 1e-8f)
+            {
+                Vector3 step = pendingCorrection.sqrMagnitude < .0004f ? pendingCorrection : pendingCorrection * BlendPerStep;
+                Teleport(transform.position + step);
+                pendingCorrection -= step;
+            }
+            int slot = seq & (HistorySize - 1);
+            predictedSeq[slot] = seq; predictedAt[slot] = transform.position + pendingCorrection;
+        }
+
+        /// <summary>
+        /// Client, own fighter: take what only the host knows (damage, meter, score) and reconcile the position against the
+        /// prediction for the same input. A hit, a KO or a respawn hands the fighter to the host's state until control returns.
+        /// </summary>
+        internal void ApplyNetPredicted(in NetFighterState s)
+        {
+            if (Eliminated) return;
+            bool hit = s.Stun > 0 || s.HitPause > 0 || s.Damage > Damage + .5f;
+            if (hit || IsRespawning || s.Has(NetFighterState.Respawning) || !s.Has(NetFighterState.Active))
+            { ApplyNet(s, true); ResetPrediction(); return; }
+
+            Damage = s.Damage; Meter = s.Meter; protection = s.Protection; TotalDamageDealt = s.Dealt;
+            Place = s.Place; KOs = s.KOs; SelfDestructs = s.SelfDestructs;
+            LastAttacker = s.LastAttacker >= 0 && s.LastAttacker < match.Fighters.Length ? match.Fighters[s.LastAttacker] : null;
+
+            // The host's state reflects inputs up to AckSeq; the network shifts that by a step or two, so take the closest
+            // of the nearby predictions (a time shift alone is not an error).
+            Vector3 host = new Vector3(s.PX, s.PY, s.PZ);
+            float best = float.MaxValue; Vector3 predicted = host;
+            for (int d = -AckWindow; d <= AckWindow; d++)
+            {
+                int seq = s.AckSeq + d;
+                if (seq <= 0 || predictedSeq[seq & (HistorySize - 1)] != seq) continue;
+                Vector3 at = predictedAt[seq & (HistorySize - 1)];
+                float distance = (host - at).sqrMagnitude;
+                if (distance < best) { best = distance; predicted = at; }
+            }
+            if (best == float.MaxValue) return; // nothing predicted for that input yet (round start, just after a hit)
+            Vector3 error = host - predicted;
+            if (Grounded && s.Has(NetFighterState.Grounded)) error.y = 0; // both on the floor: heights differ only by contact offset
+            float size = error.magnitude;
+            if (size <= DeadZone) return;
+            if (size > SnapDistance)
+            {
+                ApplyNet(s, true); ResetPrediction(); HardCorrections++;
+                return;
+            }
+            // Blend: the fighter slides there over a few steps, and every recorded prediction moves with it so the same
+            // difference is never corrected twice.
+            pendingCorrection += error;
+            for (int i = 0; i < HistorySize; i++) if (predictedSeq[i] != 0) predictedAt[i] += error;
+            SoftCorrections++; LargestSoftError = Mathf.Max(LargestSoftError, size);
         }
 
         /// <summary>Starts the host's attack on the mirror, with the host's move data and timing.</summary>

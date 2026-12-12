@@ -31,11 +31,27 @@ namespace CancelBrawl.Beta
         private MatchPhase hostPhase;
         private float hostRemaining, hostCountdown;
 
+        // Client prediction (0.9.2). The client runs its own fighter on its own input at once and numbers every simulation
+        // step (PredictSeq); each input carries that number. The host reports, per fighter, the number of the newest input
+        // it has simulated (AckSeq), and the client compares the host's position with the one it predicted for that same
+        // input: small differences are blended in, large ones snap. Hits, KOs and the result stay with the host.
+        private readonly int[] remoteSeq = new int[MaxPlayers], submittedSeq = new int[MaxPlayers], ackSeq = new int[MaxPlayers];
+        private bool hasLocalFighter;
+        /// <summary>Client: number of the latest simulation step of the local fighter (sent with every input).</summary>
+        public int PredictSeq { get; private set; }
+        /// <summary>Test option (-online-autopilot): the practice AI plays the client's own fighter through the network path.</summary>
+        public static bool OnlineAutopilot;
+        /// <summary>Client: the fighter this machine predicts (its own, while the round is being played).</summary>
+        public BrawlFighter PredictedFighter =>
+            Role == NetRole.Client && hasLocalFighter && Phase == MatchPhase.Playing && LocalSlot < Fighters.Length ? Fighters[LocalSlot] : null;
+
         /// <summary>Starts a round of an online room with the room's slots. Slots are contiguous: humans, then bots.</summary>
         public void BeginOnlineRound(NetRole role, int localSlot, int count, int arena, int[] characters, int[] skins, NetSlotKind[] kinds)
         {
-            Role = role; LocalSlot = Mathf.Clamp(localSlot, 0, MaxPlayers - 1);
+            Role = role; LocalSlot = Mathf.Clamp(localSlot, 0, MaxPlayers - 1); hasLocalFighter = localSlot >= 0;
             count = Mathf.Clamp(count, 2, MaxPlayers);
+            PredictSeq = 0;
+            Array.Clear(remoteSeq, 0, MaxPlayers); Array.Clear(submittedSeq, 0, MaxPlayers); Array.Clear(ackSeq, 0, MaxPlayers);
             for (int i = 0; i < MaxPlayers; i++)
             {
                 SlotCharacters[i] = ((characters[i] % BrawlRoster.Count) + BrawlRoster.Count) % BrawlRoster.Count; SlotSkins[i] = skins[i];
@@ -47,6 +63,7 @@ namespace CancelBrawl.Beta
             localOnline = default; hostStep = appliedStep = -1;
             IsTraining = false;
             BeginRound();
+            foreach (var fighter in Fighters) if (fighter) fighter.ResetPrediction();
             Debug.Log("FUNADOS_ONLINE ronda rol=" + role + " slot=" + LocalSlot + " luchadores=" + count + " arena=" + arena);
         }
 
@@ -69,9 +86,10 @@ namespace CancelBrawl.Beta
         private bool SlotIsBot(int i) => Role == NetRole.Host ? onlineBots[i] : Role == NetRole.Client ? false : !IsTraining && !Devices.IsHuman(i);
 
         /// <summary>Host: a remote player's decoded command. Presses add up until the next simulation step consumes them.</summary>
-        public void PushRemoteInput(int slot, BrawlCommand command)
+        public void PushRemoteInput(int slot, BrawlCommand command, int seq = 0)
         {
             if (slot <= 0 || slot >= MaxPlayers) return;
+            remoteSeq[slot] = seq;
             var held = remoteInput[slot];
             command.Jump |= held.Jump; command.Basic |= held.Basic; command.Heavy |= held.Heavy; command.Special |= held.Special;
             command.Recovery |= held.Recovery; command.Dodge |= held.Dodge; command.Super |= held.Super;
@@ -102,6 +120,7 @@ namespace CancelBrawl.Beta
             {
                 if (!Fighters[i]) continue;
                 states[i] = Fighters[i].CaptureNet();
+                states[i].AckSeq = ackSeq[i];
                 commands[i] = NetCommand.Encode(Fighters[i].HeldCommand, ref none);
             }
             return Fighters.Length;
@@ -138,9 +157,13 @@ namespace CancelBrawl.Beta
                 input = ReadKeyboard(fighter);
                 var pad = Devices.Pad(0);
                 if (BrawlDeviceSlots.Available(pad)) input = Combine(input, ReadGamepad(pad, IsSideView), IsSideView);
+                if (OnlineAutopilot && Role == NetRole.Client && hasLocalFighter && Phase == MatchPhase.Playing) input = fighter.AutopilotCommand(Time.deltaTime);
             }
             if (Role == NetRole.Client)
             {
+                // Prediction: the local fighter takes the input now; the host gets the same input through the network.
+                var own = PredictedFighter;
+                if (own && !own.Eliminated && !own.IsRespawning) own.Submit(input);
                 bool jump = localOnline.Jump | input.Jump, basic = localOnline.Basic | input.Basic, heavy = localOnline.Heavy | input.Heavy,
                      special = localOnline.Special | input.Special, recovery = localOnline.Recovery | input.Recovery,
                      dodge = localOnline.Dodge | input.Dodge, super = localOnline.Super | input.Super;
@@ -158,7 +181,7 @@ namespace CancelBrawl.Beta
                 if (i == 0) f.Submit(input);
                 else if (remoteSlots[i])
                 {
-                    f.Submit(remoteInput[i]);
+                    f.Submit(remoteInput[i]); submittedSeq[i] = remoteSeq[i];
                     remoteInput[i].Jump = remoteInput[i].Basic = remoteInput[i].Heavy = remoteInput[i].Special =
                         remoteInput[i].Recovery = remoteInput[i].Dodge = remoteInput[i].Super = false;
                 }
@@ -178,8 +201,19 @@ namespace CancelBrawl.Beta
             announcementTime -= dt;
             OpenHitWindow();
             foreach (var fighter in Fighters) fighter.Tick(dt);
+            var own = PredictedFighter;
+            if (own && !own.Eliminated) own.StepPrediction(++PredictSeq);
             // Ring-outs and the result come from the host (ApplyHostStep).
         }
+
+        /// <summary>Host, after a simulation step: the remote inputs just simulated are the ones each state now reflects.</summary>
+        private void AfterHostTick()
+        {
+            if (Role == NetRole.Host) Array.Copy(submittedSeq, ackSeq, MaxPlayers);
+        }
+
+        /// <summary>Client: a hit from the local copy of the match never lands on the predicted fighter; the host decides.</summary>
+        internal bool HostDecidesHitsOn(BrawlFighter target) => Role == NetRole.Client && target != null && target == PredictedFighter;
 
         private void ApplyHostStep()
         {
@@ -197,9 +231,11 @@ namespace CancelBrawl.Beta
                 AnnounceKo(fighter, credited);
                 Shake(.45f);
             }
+            var own = PredictedFighter;
             for (int i = 0; i < Fighters.Length; i++)
             {
                 if (!Fighters[i]) continue;
+                if (Fighters[i] == own) { own.ApplyNetPredicted(hostStates[i]); own.Place = hostStates[i].Place; continue; }
                 Fighters[i].ApplyNet(hostStates[i]);
                 Fighters[i].Place = hostStates[i].Place;
                 if (Phase == MatchPhase.Playing && !Fighters[i].Eliminated && !Fighters[i].IsRespawning)

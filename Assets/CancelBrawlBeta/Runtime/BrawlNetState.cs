@@ -11,6 +11,8 @@ namespace CancelBrawl.Beta
     {
         public sbyte MoveX, MoveY, AimX, AimY;
         public byte Toggles, Held;
+        /// <summary>Client prediction (0.9.2): the client's simulation step this input was sent at.</summary>
+        public int Seq;
 
         private const int JumpBit = 1, BasicBit = 2, HeavyBit = 4, SpecialBit = 8, RecoveryBit = 16, DodgeBit = 32, SuperBit = 64;
 
@@ -61,6 +63,8 @@ namespace CancelBrawl.Beta
         public float PX, PY, PZ, VX, VY, VZ, FX, FZ;
         public float Damage, Meter, Stun, Protection, HitPause, Dodge, LandLag, RecoveryTimer, HoverTimer, AttackTime, Respawn, Dealt, LedgeX, LedgeSign;
         public int Stocks, Place, KOs, SelfDestructs, Jumps, Combo, AttackSerial, AttackKind, AttackVertical, SideMove, Flags, LastAttacker;
+        /// <summary>Client prediction (0.9.2): <see cref="NetCommand.Seq"/> of the newest input of this fighter's owner the host has simulated.</summary>
+        public int AckSeq;
 
         public const int Grounded = 1, Hanging = 2, Helpless = 4, RecoveryUsed = 8, AirDodgeUsed = 16, Attacking = 32,
             Respawning = 64, AirAttack = 128, Connected = 256, Tumbles = 512, Active = 1024;
