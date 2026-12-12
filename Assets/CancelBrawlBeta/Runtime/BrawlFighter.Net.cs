@@ -21,7 +21,7 @@ namespace CancelBrawl.Beta
             return new NetFighterState
             {
                 PX = p.x, PY = p.y, PZ = p.z, VX = velocity.x, VY = velocity.y, VZ = velocity.z, FX = Facing.x, FZ = Facing.z,
-                Damage = Damage, Meter = Meter, Stun = stun, Protection = protection, HitPause = hitPause, Dodge = dodgeRemaining,
+                Damage = Damage, Meter = Meter, Stun = stun, LaunchCarry = launchCarry, Protection = protection, HitPause = hitPause, Dodge = dodgeRemaining,
                 LandLag = landLag, RecoveryTimer = recoveryTimer, HoverTimer = hoverTimer, AttackTime = attackTime,
                 Respawn = RespawnRemaining, Dealt = TotalDamageDealt, LedgeX = ledgeX, LedgeSign = ledgeSign,
                 Stocks = Stocks, Place = Place, KOs = KOs, SelfDestructs = SelfDestructs, Jumps = jumps, Combo = combo,
@@ -69,7 +69,7 @@ namespace CancelBrawl.Beta
             velocity = new Vector3(s.VX, s.VY, s.VZ);
             Vector3 facing = new Vector3(s.FX, 0, s.FZ);
             if (facing.sqrMagnitude > .01f) Facing = facing.normalized;
-            Damage = s.Damage; Meter = s.Meter; stun = s.Stun; protection = s.Protection; hitPause = s.HitPause; dodgeRemaining = s.Dodge;
+            Damage = s.Damage; Meter = s.Meter; stun = s.Stun; launchCarry = s.LaunchCarry; protection = s.Protection; hitPause = s.HitPause; dodgeRemaining = s.Dodge;
             landLag = s.LandLag; recoveryTimer = s.RecoveryTimer; hoverTimer = s.HoverTimer; RespawnRemaining = s.Respawn;
             TotalDamageDealt = s.Dealt; ledgeX = s.LedgeX; ledgeSign = s.LedgeSign;
             Place = s.Place; KOs = s.KOs; SelfDestructs = s.SelfDestructs; jumps = s.Jumps;

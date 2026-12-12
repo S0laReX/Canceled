@@ -65,6 +65,8 @@ namespace CancelBrawl.Beta
         public int Stocks, Place, KOs, SelfDestructs, Jumps, Combo, AttackSerial, AttackKind, AttackVertical, SideMove, Flags, LastAttacker;
         /// <summary>Client prediction (0.9.2): <see cref="NetCommand.Seq"/> of the newest input of this fighter's owner the host has simulated.</summary>
         public int AckSeq;
+        /// <summary>Seconds of low-drag launch carry left (0.9.3).</summary>
+        public float LaunchCarry;
 
         public const int Grounded = 1, Hanging = 2, Helpless = 4, RecoveryUsed = 8, AirDodgeUsed = 16, Attacking = 32,
             Respawning = 64, AirAttack = 128, Connected = 256, Tumbles = 512, Active = 1024;

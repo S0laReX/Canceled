@@ -52,6 +52,14 @@ namespace CancelBrawl.Beta
         private bool launchTumbles;
         /// <summary>Knockback share (of the maximum) from which a hit tumbles instead of flinching.</summary>
         internal const float TumbleStrength = .4f;
+        /// <summary>
+        /// Launch carry (0.9.3): after a strong side-view launch the fighter keeps flying with little air drag, and stays
+        /// in hitstun, for push × this many seconds. Before, the 1.9/s air drag capped any launch at about 14 m (the side
+        /// blast zone is at 22 m) and a recovery right after the short hitstun cancelled the flight, so a fighter that
+        /// recovers could not be KO'd at any percent.
+        /// </summary>
+        internal const float LaunchCarryPerPush = .04f, LaunchCarryDrag = .5f;
+        private float launchCarry;
         private const float TumbleDegreesPerSecond = 720;
         private bool coyoteEligible;
         /// <summary>The last jump used the coyote window (for the measurement study).</summary>
@@ -176,7 +184,7 @@ namespace CancelBrawl.Beta
                 command = default; return;
             }
             if (IsBot && !match.AutomatedTest) command = BotCommand(dt);
-            protection = Mathf.Max(0, protection - dt); stun = Mathf.Max(0, stun - dt);
+            protection = Mathf.Max(0, protection - dt); stun = Mathf.Max(0, stun - dt); launchCarry = Mathf.Max(0, launchCarry - dt);
             dodgeCooldown = Mathf.Max(0, dodgeCooldown - dt); dodgeRemaining = Mathf.Max(0, dodgeRemaining - dt);
             recoveryTimer = Mathf.Max(0, recoveryTimer - dt); hoverTimer = Mathf.Max(0, hoverTimer - dt);
             comboWindow -= dt; ledgeCooldown -= dt; landLag = Mathf.Max(0, landLag - dt);
@@ -262,7 +270,7 @@ namespace CancelBrawl.Beta
                 if (jumps == 0) { jumps = 1; coyoteEligible = stun <= 0 && dropRemaining <= 0; }
             }
             if (Grounded) { airborneTime = 0; coyoteEligible = false; }
-            float drag = Mathf.Exp(-(Grounded ? 4.3f : 1.9f) * dt);
+            float drag = Mathf.Exp(-(Grounded ? 4.3f : launchCarry > 0 ? LaunchCarryDrag : 1.9f) * dt);
             velocity.x *= drag; velocity.z *= drag;
             transform.rotation = Quaternion.LookRotation(Facing);
             UpdatePresentationClocks(dt, controlled);
@@ -403,7 +411,7 @@ namespace CancelBrawl.Beta
         /// <summary>One air recovery per airborne phase; its shape comes from the kit and needs a direction.</summary>
         private void Recover(Vector3 move)
         {
-            recoveryUsed = true; helpless = match.IsSideView;
+            recoveryUsed = true; helpless = match.IsSideView; launchCarry = 0;
             Vector3 direction = move.sqrMagnitude > .04f ? move.normalized : Facing;
             velocity = direction * Kit.RecoveryHorizontal + Vector3.up * settings.recoverySpeed * Kit.RecoveryVertical;
             recoveryTimer = .6f; hoverTimer = Kit.RecoveryHover;
@@ -846,6 +854,10 @@ namespace CancelBrawl.Beta
             float strength = Mathf.Clamp01(result.Push / Mathf.Max(1, settings.maxKnockback));
             flipRemaining = 0; brakeRemaining = 0;
             launchTumbles = match.IsSideView && strength >= TumbleStrength;
+            launchCarry = launchTumbles ? result.Push * LaunchCarryPerPush : 0;
+            // No acting out of a strong launch before its carry ends: a recovery right after a short hitstun replaced the
+            // launch velocity and saved the fighter at any percent (0.9.2 online test: bots past 650 % never lost a stock).
+            stun = Mathf.Max(stun, launchCarry);
             if (match.IsSideView && strength > .6f) match.Shake(.12f + .25f * strength);
             ImpactTier tier = ImpactTierFor(hits, result, strength);
             // GDD §10: one layer per kind of hit, one semitone higher per combo hit, and a whoosh when it launches.
@@ -922,7 +934,7 @@ namespace CancelBrawl.Beta
             if (credited != null) credited.KOs++; else SelfDestructs++;
             LastAttacker = null;
             Stocks--; Damage = 0; Meter = 0; command = default; velocity = Vector3.zero;
-            attacking = false; protection = 0; stun = 0; chainCharged = false; comboWindow = 0; hoverTimer = 0; recoveryTimer = 0;
+            attacking = false; protection = 0; stun = 0; launchCarry = 0; chainCharged = false; comboWindow = 0; hoverTimer = 0; recoveryTimer = 0;
             hanging = false; helpless = false; landLag = 0;
             if (activeTrap) Destroy(activeTrap.gameObject);
             ClearRestorePoint();
@@ -940,7 +952,7 @@ namespace CancelBrawl.Beta
             if (match.IsSideView) position.z = 0;
             controller.enabled = false; transform.position = position; controller.enabled = true;
             IsRespawning = false; velocity = Vector3.zero; jumps = 0; recoveryUsed = false; airDodgeUsed = false;
-            dodgeRemaining = 0; dodgeCooldown = 0; stun = 0; Grounded = false; hoverTimer = 0; recoveryTimer = 0;
+            dodgeRemaining = 0; dodgeCooldown = 0; stun = 0; launchCarry = 0; Grounded = false; hoverTimer = 0; recoveryTimer = 0;
             hanging = false; helpless = false; landLag = 0; ledgeCooldown = 0;
             protection = grantProtection ? settings.protectionSeconds : 0;
             // Appearing in the air is not walking off a ledge: no coyote window (airborne time already "expired").
