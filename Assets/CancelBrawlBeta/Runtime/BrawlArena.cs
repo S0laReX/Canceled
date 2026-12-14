@@ -174,9 +174,11 @@ namespace CancelBrawl.Beta
         public void Build() => Build(Layout);
 
         /// <param name="stage">Production stage prefab for this slot; null builds the beta greybox.</param>
-        public void Build(int layout, GameObject stage = null, bool sideView = false)
+        /// <param name="props">Meshy background pieces of the catalogue courts (see BrawlSettings.sceneryProps); null keeps the grey blocks.</param>
+        public void Build(int layout, GameObject stage = null, bool sideView = false, GameObject[] props = null)
         {
             IsSideView = sideView;
+            sceneryProps = props;
             Layout = Mathf.Clamp(layout, 0, (sideView ? Count : BetaCount) - 1);
             UsesStageArt = stage != null;
             Backdrop = DefaultBackdrop;
@@ -275,12 +277,23 @@ namespace CancelBrawl.Beta
             switch (Layout)
             {
                 case 4: // Mall del Ego: storefronts with dimmed signs; the kiosk stands on a slim column.
-                    for (int i = 0; i < 9; i++)
+                    if (HasProps(4))
                     {
-                        float x = -24f + i * 6f;
-                        Box(root, "Storefront", new Vector3(x, 2.5f, 9f), new Vector3(5.2f, 9f, 1.5f), dark, false);
-                        Box(root, "Store sign", new Vector3(x, 6.2f, 8.2f), new Vector3(3.2f, .45f, .05f), i % 2 == 0 ? cyan : pink, false);
+                        for (int i = 0; i < 5; i++) Prop(root, 4, 0, "Storefront", new Vector3(-24f + i * 12f, -1f, 11f), 9f);
+                        foreach (int side in new[] { -1, 1 })
+                        {
+                            Prop(root, 4, 1, "Escalator", new Vector3(side * 19f, -.4f, 8f), 3.4f, side * 90f);
+                            Prop(root, 4, 2, "Mannequin", new Vector3(side * 23f, -.4f, 7.5f), 2.8f, side * -25f); // at the edges: a human figure behind the fighters would read as one more
+                            Prop(root, 4, 3, "Shopping bags", new Vector3(side * 12.5f, -.4f, 6.5f), 1.8f, side * 30f);
+                        }
                     }
+                    else
+                        for (int i = 0; i < 9; i++)
+                        {
+                            float x = -24f + i * 6f;
+                            Box(root, "Storefront", new Vector3(x, 2.5f, 9f), new Vector3(5.2f, 9f, 1.5f), dark, false);
+                            Box(root, "Store sign", new Vector3(x, 6.2f, 8.2f), new Vector3(3.2f, .45f, .05f), i % 2 == 0 ? cyan : pink, false);
+                        }
                     Box(root, "Kiosk column", new Vector3(0, .6f, .9f), new Vector3(.35f, 1.2f, .35f), dark, false);
                     break;
                 case 5: // Cumbre de la Liquidez: cheap auditorium, chart bars and a cardboard rocket screen, all far back.
@@ -289,31 +302,108 @@ namespace CancelBrawl.Beta
                         float x = -22f + i * 4f, height = 2f + (i * 5) % 7;
                         Box(root, "Chart bar", new Vector3(x, height * .5f - 1f, 10f), new Vector3(2.4f, height, .6f), i % 3 == 0 ? bridge : dark, false);
                     }
-                    Box(root, "Rocket screen", new Vector3(0, 8.5f, 11f), new Vector3(9f, 5f, .2f), dark, false);
-                    Box(root, "Rocket", new Vector3(0, 8.5f, 10.8f), new Vector3(1.2f, 3.4f, .1f), cyan, false);
+                    if (HasProps(5))
+                    {
+                        Prop(root, 5, 0, "Cardboard rocket", new Vector3(-12.5f, -.4f, 13f), 9f);
+                        foreach (int side in new[] { -1, 1 })
+                        {
+                            Prop(root, 5, 1, "Coin tower", new Vector3(side * 9f, -.4f, 7.5f), 5.5f, side * 20f);
+                            Prop(root, 5, 2, "Lectern", new Vector3(side * 15.5f, -.4f, 5.5f), 2.6f, side * -20f);
+                        }
+                        Prop(root, 5, 3, "Moon balloon", new Vector3(12.5f, 3.5f, 14f), 5f);
+                        Prop(root, 5, 1, "Coin tower", new Vector3(-19f, -.4f, 10f), 7f, 140f);
+                    }
+                    else
+                    {
+                        Box(root, "Rocket screen", new Vector3(0, 8.5f, 11f), new Vector3(9f, 5f, .2f), dark, false);
+                        Box(root, "Rocket", new Vector3(0, 8.5f, 10.8f), new Vector3(1.2f, 3.4f, .1f), cyan, false);
+                    }
                     foreach (int side in new[] { -1, 1 })
                         Box(root, "Bridge cable", new Vector3(side * 1.95f, layout.CenterTop + 2.6f, .9f), new Vector3(.06f, 5f, .06f), dark, false);
                     break;
                 case 6: // Palacio del Privilegio Perpetuo: tapestries and a stopped clock behind the single high dais.
-                    for (int i = 0; i < 6; i++)
-                        Box(root, "Tapestry", new Vector3(-17.5f + i * 7f, 4f, 9f), new Vector3(3.6f, 7f, .2f), i % 2 == 0 ? Material("Tapestry", new Color(.2f, .26f, .28f)) : dark, false); // cool slate: away from skin, hair and pink outfits
-                    Box(root, "Clock face", new Vector3(0, 9.5f, 10f), new Vector3(4.2f, 4.2f, .2f), dark, false);
-                    Box(root, "Clock hand hour", new Vector3(0, 10.1f, 9.85f), new Vector3(.18f, 1.3f, .05f), cyan, false);
-                    Box(root, "Clock hand minute", new Vector3(.6f, 9.5f, 9.85f), new Vector3(1.4f, .14f, .05f), cyan, false);
+                    if (HasProps(6))
+                    {
+                        foreach (int side in new[] { -1, 1 })
+                        {
+                            Prop(root, 6, 2, "Tapestry", new Vector3(side * 10.5f, .5f, 9f), 7f);
+                            Prop(root, 6, 2, "Tapestry", new Vector3(side * 17.5f, .5f, 9f), 7f);
+                            Prop(root, 6, 3, "Bust", new Vector3(side * 6.5f, -.4f, 6f), 2.4f, side * -20f);
+                        }
+                        Prop(root, 6, 0, "Stopped clock", new Vector3(0, -.4f, 10f), 10f);
+                        Prop(root, 6, 1, "Throne", new Vector3(0, -.4f, 5.5f), 2.2f);
+                    }
+                    else
+                    {
+                        for (int i = 0; i < 6; i++)
+                            Box(root, "Tapestry", new Vector3(-17.5f + i * 7f, 4f, 9f), new Vector3(3.6f, 7f, .2f), i % 2 == 0 ? Material("Tapestry", new Color(.2f, .26f, .28f)) : dark, false); // cool slate: away from skin, hair and pink outfits
+                        Box(root, "Clock face", new Vector3(0, 9.5f, 10f), new Vector3(4.2f, 4.2f, .2f), dark, false);
+                        Box(root, "Clock hand hour", new Vector3(0, 10.1f, 9.85f), new Vector3(.18f, 1.3f, .05f), cyan, false);
+                        Box(root, "Clock hand minute", new Vector3(.6f, 9.5f, 9.85f), new Vector3(1.4f, .14f, .05f), cyan, false);
+                    }
                     foreach (int side in new[] { -1, 1 })
                         Box(root, "Dais pillar", new Vector3(side * (layout.CenterHalf - .4f), layout.CenterTop * .5f - .15f, 1.2f), new Vector3(.45f, layout.CenterTop - .3f, .45f), Material("Dais stone", new Color(.42f, .4f, .36f)), false); // mid stone: dark outlines stay visible in front of it
                     break;
                 case 7: // Centro de Cumplimiento: service windows, giant folders and a tall archive cabinet.
+                    bool props = HasProps(7);
                     for (int i = 0; i < 8; i++)
                     {
                         float x = -21f + i * 6f;
-                        Box(root, "Service window", new Vector3(x, 3f, 9f), new Vector3(4.6f, 3.4f, .4f), dark, false);
-                        Box(root, "Window number", new Vector3(x, 5.1f, 8.75f), new Vector3(1.2f, .45f, .05f), i % 2 == 0 ? cyan : pink, false);
+                        if (props) Prop(root, 7, 0, "Service window", new Vector3(x, -1.8f, 13f), 5f, 0f, .55f); // counter at floor height, darker: it must not read as a ledge
+                        else Box(root, "Service window", new Vector3(x, 3f, 9f), new Vector3(4.6f, 3.4f, .4f), dark, false);
+                        Box(root, "Window number", new Vector3(x, props ? 4f : 5.1f, props ? 10.6f : 8.75f), new Vector3(1.2f, .45f, .05f), i % 2 == 0 ? cyan : pink, false);
                     }
                     Box(root, "Archive cabinet", new Vector3(0, layout.CenterTop * .5f - .2f, 1.4f), new Vector3(layout.CenterHalf * 1.6f, layout.CenterTop - .4f, .6f), Material("Cabinet", new Color(.56f, .58f, .6f)), false); // light enough that its shaded face stays apart from dark coats
                     foreach (int side in new[] { -1, 1 })
-                        Box(root, "Giant folder", new Vector3(side * 13f, 2.5f, 7f), new Vector3(2.4f, 5f, .6f), pink, false);
+                        if (props)
+                        {
+                            Prop(root, 7, 1, "Giant folders", new Vector3(side * 13f, -.4f, 7f), 5.5f, side * 15f);
+                            Prop(root, 7, 2, "Ticket machine", new Vector3(side * 7.5f, -.4f, 7f), 2.4f, side * -20f);
+                            Prop(root, 7, 3, "Giant stamp", new Vector3(side * 18.5f, -.4f, 6.5f), 2.8f, side * 25f);
+                        }
+                        else Box(root, "Giant folder", new Vector3(side * 13f, 2.5f, 7f), new Vector3(2.4f, 5f, .6f), pink, false);
                     break;
+            }
+        }
+
+        private GameObject[] sceneryProps;
+        private MaterialPropertyBlock propTint;
+        /// <summary>Background pieces per catalogue court (BrawlSettings.sceneryProps).</summary>
+        public const int PropsPerCourt = 4;
+
+        private GameObject PropPrefab(int layout, int slot)
+        {
+            int index = (layout - 4) * PropsPerCourt + slot;
+            return sceneryProps != null && index >= 0 && index < sceneryProps.Length ? sceneryProps[index] : null;
+        }
+
+        /// <summary>True when the court has all its Meshy pieces; otherwise it keeps the grey blocks whole.</summary>
+        private bool HasProps(int layout)
+        {
+            for (int slot = 0; slot < PropsPerCourt; slot++) if (!PropPrefab(layout, slot)) return false;
+            return true;
+        }
+
+        /// <summary>Background piece without collider or shadows, scaled from its 1 m prefab to <paramref name="height"/>.</summary>
+        private void Prop(Transform root, int layout, int slot, string name, Vector3 basePoint, float height, float yaw = 0f, float shade = .78f)
+        {
+            GameObject prop = Instantiate(PropPrefab(layout, slot), root, false);
+            prop.name = name;
+            prop.transform.localPosition = basePoint;
+            prop.transform.localRotation = Quaternion.Euler(0f, yaw, 0f); // Meshy pieces already face the camera (-z), as on the production stages
+            prop.transform.localScale = Vector3.one * height;
+            foreach (var collider in prop.GetComponentsInChildren<Collider>())
+                if (Application.isPlaying) Destroy(collider); else DestroyImmediate(collider);
+            // GDD §9: the painted pieces are dimmed so the fighters keep the most contrast.
+            propTint ??= new MaterialPropertyBlock();
+            foreach (var renderer in prop.GetComponentsInChildren<Renderer>())
+            {
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                renderer.GetPropertyBlock(propTint);
+                propTint.SetColor("_BaseColor", new Color(shade, shade, shade * 1.02f));
+                propTint.SetColor("_EmissionColor", Color.white * .08f);
+                renderer.SetPropertyBlock(propTint);
             }
         }
 

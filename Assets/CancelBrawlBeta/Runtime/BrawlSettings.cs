@@ -38,6 +38,8 @@ namespace CancelBrawl.Beta
         public BrawlCharacterArt characterArt;
         [Tooltip("Escenarios de producción, uno por cancha (mismo orden). Solo los usan las escenas de producción; un hueco vacío deja la cancha gris de la beta.")]
         public GameObject[] stagePrefabs;
+        [Tooltip("Objetos de fondo (Meshy) de las canchas 5 a 8, cuatro por cancha en orden: Mall, Cumbre, Palacio, Centro. Prefabs de 1 m de alto con la base en el origen; un hueco vacío deja el bloque gris.")]
+        public GameObject[] sceneryProps;
 
         [Header("Golpes y kits (SYS-011) · datos editables con validación")]
         [Tooltip("Golpes direccionales 2.5D: tiempos, daño, empuje y caja de golpe local (X hacia donde mira, Y desde los pies).")]

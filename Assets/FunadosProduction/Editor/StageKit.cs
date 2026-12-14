@@ -112,6 +112,29 @@ namespace Funados.Production.Environments
             return group;
         }
 
+        /// <summary>
+        /// Saves one piece as a standalone prefab 1 m tall with its base centred on the origin, for courts that
+        /// place their scenery at runtime (BrawlArena catalogue courts). Returns the saved prefab.
+        /// </summary>
+        public GameObject PropPrefab(string key, float glow = 0.15f)
+        {
+            if (!AssetDatabase.IsValidFolder(root + "/Props")) AssetDatabase.CreateFolder(root, "Props");
+            string path = root + "/Props/" + prefix + "_" + key + ".prefab";
+            Scene scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                GameObject holder = new GameObject(prefix + "_" + key);
+                SceneManager.MoveGameObjectToScene(holder, scene);
+                Piece(holder.transform, key, "Model", Vector3.zero, new Vector3(0f, 1f, 0f), false, 0f, false, glow);
+                PrefabUtility.SaveAsPrefabAsset(holder, path);
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+            return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        }
+
         /// <summary>Solid combat surface stretched to an exact box, with a flat box collider.</summary>
         public void Platform(Transform parent, string key, string name, Vector3 basePoint, Vector3 size, float yaw = 0f)
         {

@@ -22,6 +22,9 @@ namespace Funados.Production.Environments
             StageCatalog.Assign();
         }
 
+        /// <summary>Background pieces of courts 5-8 (Meshy), registered in the game.</summary>
+        public static void CatalogueProps() => SceneryProps.Assign();
+
         public static void ColonialPlaza()
         {
             AssetDatabase.Refresh();

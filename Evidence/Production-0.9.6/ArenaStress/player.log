@@ -1,0 +1,308 @@
+Mono path[0] = 'D:/Funados/.claude/worktrees/funados-implementation-continue-db5f40/Builds/Funados/0.9.6/Windows/FUNADOS_Data/Managed'
+Mono config path = 'D:/Funados/.claude/worktrees/funados-implementation-continue-db5f40/Builds/Funados/0.9.6/Windows/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.5.7f1 (017862109af0)
+[Subsystems] Discovering subsystems at path D:/Funados/.claude/worktrees/funados-implementation-continue-db5f40/Builds/Funados/0.9.6/Windows/FUNADOS_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28e1)
+    Vendor:   NVIDIA
+    VRAM:     5920 MB
+    Driver:   32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.038 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.334000 ms
+FUNADOS_OPTIONS cargadas estado=Defaults ruta=D:\Funados\.claude\worktrees\funados-implementation-continue-db5f40\Evidence\Production-0.9.6\ArenaStress\player-options.json
+SIDE_CHECK_PASS Producción usa reglas laterales 2.5D
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 1: fase=Results juego=32.6 s KO acumulados=13 real=6 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 2: fase=Results juego=64.3 s KO acumulados=26 real=10 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 3: fase=Results juego=41.2 s KO acumulados=38 real=13 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 4: fase=Results juego=63.3 s KO acumulados=51 real=17 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 5: fase=Results juego=48.2 s KO acumulados=63 real=20 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 6: fase=Results juego=16.8 s KO acumulados=73 real=22 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 7: fase=Results juego=104.6 s KO acumulados=86 real=29 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 8: fase=Results juego=31.1 s KO acumulados=99 real=31 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 9: fase=Results juego=47.2 s KO acumulados=111 real=34 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 10: fase=Results juego=31.4 s KO acumulados=124 real=36 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 11: fase=Results juego=36.7 s KO acumulados=136 real=39 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 12: fase=Results juego=41.8 s KO acumulados=147 real=41 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 13: fase=Results juego=33.0 s KO acumulados=160 real=44 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 14: fase=Results juego=37.5 s KO acumulados=171 real=46 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 15: fase=Results juego=20.2 s KO acumulados=184 real=48 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 16: fase=Results juego=45.5 s KO acumulados=197 real=51 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 17: fase=Results juego=36.5 s KO acumulados=209 real=53 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 18: fase=Results juego=62.4 s KO acumulados=222 real=57 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 19: fase=Results juego=33.5 s KO acumulados=234 real=60 s
+FUNADOS_STRESS_PROGRESO Azotea Influencer partida 20: fase=Results juego=47.8 s KO acumulados=246 real=63 s
+SIDE_CHECK_PASS Azotea Influencer: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Azotea Influencer: 246 KO reales (≥100); cada uno descuenta una vida y se atribuye (267 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Azotea Influencer: 186 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Azotea Influencer: tras reaparecer se aterriza en suelo real (máx. 3.85 s en el aire; 1 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Azotea Influencer: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Azotea Influencer: sin fugas entre partidas (0 objetos, +3.5 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 1: fase=Results juego=40.1 s KO acumulados=12 real=66 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 2: fase=Results juego=45.0 s KO acumulados=25 real=69 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 3: fase=Results juego=68.1 s KO acumulados=37 real=73 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 4: fase=Results juego=49.7 s KO acumulados=50 real=76 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 5: fase=Results juego=36.8 s KO acumulados=63 real=79 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 6: fase=Results juego=49.6 s KO acumulados=75 real=82 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 7: fase=Results juego=73.1 s KO acumulados=86 real=87 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 8: fase=Results juego=52.0 s KO acumulados=99 real=90 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 9: fase=Results juego=31.4 s KO acumulados=112 real=93 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 10: fase=Results juego=46.6 s KO acumulados=125 real=96 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 11: fase=Results juego=126.3 s KO acumulados=138 real=104 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 12: fase=Results juego=48.8 s KO acumulados=151 real=107 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 13: fase=Results juego=45.9 s KO acumulados=163 real=110 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 14: fase=Results juego=36.1 s KO acumulados=176 real=113 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 15: fase=Results juego=26.7 s KO acumulados=189 real=115 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 16: fase=Results juego=79.0 s KO acumulados=202 real=120 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 17: fase=Results juego=48.1 s KO acumulados=214 real=123 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 18: fase=Results juego=52.4 s KO acumulados=226 real=126 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 19: fase=Results juego=32.0 s KO acumulados=238 real=129 s
+FUNADOS_STRESS_PROGRESO Torre Corporativa partida 20: fase=Results juego=78.5 s KO acumulados=251 real=134 s
+SIDE_CHECK_PASS Torre Corporativa: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Torre Corporativa: 251 KO reales (≥100); cada uno descuenta una vida y se atribuye (269 KO, 2 autodestrucciones)
+SIDE_CHECK_PASS Torre Corporativa: 190 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Torre Corporativa: tras reaparecer se aterriza en suelo real (máx. 0.87 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Torre Corporativa: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Torre Corporativa: sin fugas entre partidas (0 objetos, +0.9 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 1: fase=Results juego=36.3 s KO acumulados=13 real=136 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 2: fase=Results juego=57.1 s KO acumulados=26 real=140 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 3: fase=Results juego=94.0 s KO acumulados=38 real=146 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 4: fase=Results juego=43.5 s KO acumulados=50 real=149 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 5: fase=Results juego=38.7 s KO acumulados=62 real=152 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 6: fase=Results juego=36.8 s KO acumulados=74 real=154 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 7: fase=Results juego=59.3 s KO acumulados=87 real=158 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 8: fase=Results juego=51.6 s KO acumulados=100 real=162 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 9: fase=Results juego=38.6 s KO acumulados=111 real=164 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 10: fase=Results juego=41.6 s KO acumulados=123 real=167 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 11: fase=Results juego=31.4 s KO acumulados=136 real=169 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 12: fase=Results juego=61.4 s KO acumulados=147 real=173 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 13: fase=Results juego=35.7 s KO acumulados=160 real=176 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 14: fase=Results juego=47.9 s KO acumulados=173 real=179 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 15: fase=Results juego=36.0 s KO acumulados=184 real=181 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 16: fase=Results juego=38.7 s KO acumulados=196 real=184 s
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.12 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.10 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.08 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.07 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.05 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.03 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.02 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.00 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.98 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.97 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.95 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.93 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.92 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.90 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.88 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=0.87 sim=0.0
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 17: fase=Results juego=32.0 s KO acumulados=209 real=186 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 18: fase=Results juego=36.1 s KO acumulados=222 real=189 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 19: fase=Results juego=63.8 s KO acumulados=235 real=193 s
+FUNADOS_STRESS_PROGRESO Estudio de Debate partida 20: fase=Results juego=53.3 s KO acumulados=248 real=196 s
+SIDE_CHECK_PASS Estudio de Debate: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Estudio de Debate: 248 KO reales (≥100); cada uno descuenta una vida y se atribuye (268 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Estudio de Debate: 188 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Estudio de Debate: tras reaparecer se aterriza en suelo real (máx. 0.57 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Estudio de Debate: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Estudio de Debate: sin fugas entre partidas (0 objetos, +0.8 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 1: fase=Results juego=57.3 s KO acumulados=13 real=200 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 2: fase=Results juego=27.9 s KO acumulados=26 real=202 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 3: fase=Results juego=27.1 s KO acumulados=39 real=204 s
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.45 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.43 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.42 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.40 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.38 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.37 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.35 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.33 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.32 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.30 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.28 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.27 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.25 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.23 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.22 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.20 sim=0.0
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 4: fase=Results juego=42.7 s KO acumulados=51 real=207 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 5: fase=Results juego=67.5 s KO acumulados=64 real=211 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 6: fase=Results juego=45.3 s KO acumulados=76 real=215 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 7: fase=Results juego=25.3 s KO acumulados=88 real=216 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 8: fase=Results juego=73.0 s KO acumulados=100 real=221 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 9: fase=Results juego=58.8 s KO acumulados=111 real=225 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 10: fase=Results juego=33.7 s KO acumulados=122 real=227 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 11: fase=Results juego=30.3 s KO acumulados=134 real=229 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 12: fase=Results juego=33.1 s KO acumulados=146 real=232 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 13: fase=Results juego=54.2 s KO acumulados=159 real=235 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 14: fase=Results juego=36.9 s KO acumulados=171 real=238 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 15: fase=Results juego=70.9 s KO acumulados=184 real=242 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 16: fase=Results juego=50.0 s KO acumulados=197 real=246 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 17: fase=Results juego=69.1 s KO acumulados=210 real=250 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 18: fase=Results juego=46.7 s KO acumulados=222 real=253 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 19: fase=Results juego=57.7 s KO acumulados=235 real=257 s
+FUNADOS_STRESS_PROGRESO Plaza Colonial partida 20: fase=Results juego=28.0 s KO acumulados=248 real=259 s
+SIDE_CHECK_PASS Plaza Colonial: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Plaza Colonial: 248 KO reales (≥100); cada uno descuenta una vida y se atribuye (268 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Plaza Colonial: 188 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Plaza Colonial: tras reaparecer se aterriza en suelo real (máx. 1.32 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Plaza Colonial: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Plaza Colonial: sin fugas entre partidas (0 objetos, +1.8 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 1: fase=Results juego=48.0 s KO acumulados=13 real=262 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 2: fase=Results juego=29.1 s KO acumulados=25 real=264 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 3: fase=Results juego=46.9 s KO acumulados=37 real=268 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 4: fase=Results juego=32.5 s KO acumulados=48 real=270 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 5: fase=Results juego=64.2 s KO acumulados=60 real=274 s
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.65 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.63 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.62 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.60 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.58 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.57 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.55 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.53 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.52 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.50 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.48 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.47 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.45 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.43 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.42 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.40 sim=0.0
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 6: fase=Results juego=47.3 s KO acumulados=72 real=277 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 7: fase=Results juego=40.3 s KO acumulados=83 real=280 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 8: fase=Results juego=59.1 s KO acumulados=95 real=284 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 9: fase=Results juego=28.3 s KO acumulados=108 real=286 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 10: fase=Results juego=45.5 s KO acumulados=121 real=289 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 11: fase=Results juego=42.1 s KO acumulados=134 real=292 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 12: fase=Results juego=30.4 s KO acumulados=146 real=294 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 13: fase=Results juego=37.7 s KO acumulados=159 real=296 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 14: fase=Results juego=35.7 s KO acumulados=172 real=299 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 15: fase=Results juego=36.7 s KO acumulados=185 real=301 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 16: fase=Results juego=44.2 s KO acumulados=198 real=304 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 17: fase=Results juego=49.9 s KO acumulados=211 real=308 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 18: fase=Results juego=59.1 s KO acumulados=223 real=312 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 19: fase=Results juego=47.6 s KO acumulados=236 real=315 s
+FUNADOS_STRESS_PROGRESO Mall del Ego partida 20: fase=Results juego=62.2 s KO acumulados=249 real=319 s
+SIDE_CHECK_PASS Mall del Ego: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Mall del Ego: 249 KO reales (≥100); cada uno descuenta una vida y se atribuye (269 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Mall del Ego: 189 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Mall del Ego: tras reaparecer se aterriza en suelo real (máx. 0.87 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Mall del Ego: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Mall del Ego: sin fugas entre partidas (0 objetos, +1.7 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 1: fase=Results juego=300.0 s KO acumulados=11 real=338 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 2: fase=Results juego=39.3 s KO acumulados=22 real=341 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 3: fase=Results juego=300.0 s KO acumulados=34 real=360 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 4: fase=Results juego=296.3 s KO acumulados=47 real=378 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 5: fase=Results juego=300.0 s KO acumulados=58 real=397 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 6: fase=Results juego=60.7 s KO acumulados=69 real=401 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 7: fase=Results juego=88.1 s KO acumulados=82 real=407 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 8: fase=Results juego=88.9 s KO acumulados=95 real=413 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 9: fase=Results juego=52.9 s KO acumulados=106 real=416 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 10: fase=Results juego=73.3 s KO acumulados=119 real=421 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 11: fase=Results juego=51.1 s KO acumulados=132 real=425 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 12: fase=Results juego=57.2 s KO acumulados=144 real=428 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 13: fase=Results juego=50.9 s KO acumulados=156 real=432 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 14: fase=Results juego=300.0 s KO acumulados=167 real=451 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 15: fase=Results juego=55.7 s KO acumulados=179 real=454 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 16: fase=Results juego=57.2 s KO acumulados=190 real=458 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 17: fase=Results juego=140.9 s KO acumulados=202 real=467 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 18: fase=Results juego=43.8 s KO acumulados=214 real=470 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 19: fase=Results juego=58.8 s KO acumulados=227 real=474 s
+FUNADOS_STRESS_PROGRESO Cumbre de la Liquidez partida 20: fase=Results juego=39.0 s KO acumulados=239 real=477 s
+SIDE_CHECK_PASS Cumbre de la Liquidez: 20 partidas completas de cinco luchadores con resultados válidos (16 por vidas, 4 por tiempo)
+SIDE_CHECK_PASS Cumbre de la Liquidez: 239 KO reales (≥100); cada uno descuenta una vida y se atribuye (255 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Cumbre de la Liquidez: 179 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Cumbre de la Liquidez: tras reaparecer se aterriza en suelo real (máx. 2.07 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Cumbre de la Liquidez: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Cumbre de la Liquidez: sin fugas entre partidas (0 objetos, +1.9 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 1: fase=Results juego=34.1 s KO acumulados=13 real=479 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 2: fase=Results juego=114.6 s KO acumulados=25 real=486 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 3: fase=Results juego=49.8 s KO acumulados=37 real=490 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 4: fase=Results juego=30.5 s KO acumulados=50 real=492 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 5: fase=Results juego=56.3 s KO acumulados=63 real=496 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 6: fase=Results juego=53.6 s KO acumulados=76 real=499 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 7: fase=Results juego=22.7 s KO acumulados=89 real=501 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 8: fase=Results juego=51.8 s KO acumulados=102 real=504 s
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.18 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.17 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.15 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.13 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.12 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.10 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.08 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.07 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.05 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.03 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.02 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=2.00 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.98 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.97 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.95 sim=0.0
+FUNADOS_STRESS_PROGRESO fase=Countdown cuenta=1.93 sim=0.0
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 9: fase=Results juego=24.1 s KO acumulados=113 real=506 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 10: fase=Results juego=50.3 s KO acumulados=126 real=509 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 11: fase=Results juego=31.8 s KO acumulados=139 real=512 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 12: fase=Results juego=32.7 s KO acumulados=152 real=514 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 13: fase=Results juego=43.8 s KO acumulados=165 real=517 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 14: fase=Results juego=41.1 s KO acumulados=178 real=520 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 15: fase=Results juego=31.0 s KO acumulados=189 real=522 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 16: fase=Results juego=29.2 s KO acumulados=201 real=524 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 17: fase=Results juego=29.1 s KO acumulados=214 real=526 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 18: fase=Results juego=20.1 s KO acumulados=226 real=527 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 19: fase=Results juego=37.2 s KO acumulados=238 real=530 s
+FUNADOS_STRESS_PROGRESO Palacio del Privilegio partida 20: fase=Results juego=37.2 s KO acumulados=251 real=532 s
+SIDE_CHECK_PASS Palacio del Privilegio: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Palacio del Privilegio: 251 KO reales (≥100); cada uno descuenta una vida y se atribuye (270 KO, 1 autodestrucciones)
+SIDE_CHECK_PASS Palacio del Privilegio: 191 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Palacio del Privilegio: tras reaparecer se aterriza en suelo real (máx. 0.73 s en el aire; 1 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Palacio del Privilegio: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Palacio del Privilegio: sin fugas entre partidas (0 objetos, +1.5 MB tras 19 partidas)
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 1: fase=Results juego=48.9 s KO acumulados=13 real=536 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 2: fase=Results juego=37.8 s KO acumulados=24 real=538 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 3: fase=Results juego=46.4 s KO acumulados=37 real=541 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 4: fase=Results juego=52.6 s KO acumulados=49 real=545 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 5: fase=Results juego=42.7 s KO acumulados=62 real=548 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 6: fase=Results juego=32.0 s KO acumulados=75 real=550 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 7: fase=Results juego=43.6 s KO acumulados=87 real=553 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 8: fase=Results juego=34.3 s KO acumulados=98 real=555 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 9: fase=Results juego=35.8 s KO acumulados=110 real=558 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 10: fase=Results juego=62.8 s KO acumulados=123 real=562 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 11: fase=Results juego=53.1 s KO acumulados=136 real=565 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 12: fase=Results juego=38.7 s KO acumulados=147 real=568 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 13: fase=Results juego=29.6 s KO acumulados=160 real=570 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 14: fase=Results juego=48.0 s KO acumulados=173 real=573 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 15: fase=Results juego=45.2 s KO acumulados=186 real=576 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 16: fase=Results juego=24.9 s KO acumulados=199 real=578 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 17: fase=Results juego=47.5 s KO acumulados=211 real=581 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 18: fase=Results juego=32.5 s KO acumulados=223 real=583 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 19: fase=Results juego=32.6 s KO acumulados=236 real=586 s
+FUNADOS_STRESS_PROGRESO Centro de Cumplimiento partida 20: fase=Results juego=53.6 s KO acumulados=249 real=589 s
+SIDE_CHECK_PASS Centro de Cumplimiento: 20 partidas completas de cinco luchadores con resultados válidos (20 por vidas, 0 por tiempo)
+SIDE_CHECK_PASS Centro de Cumplimiento: 249 KO reales (≥100); cada uno descuenta una vida y se atribuye (269 KO, 0 autodestrucciones)
+SIDE_CHECK_PASS Centro de Cumplimiento: 189 reapariciones a tiempo (2 s, error máx. 0.017 s), dentro de los límites, en el plano y protegidas
+SIDE_CHECK_PASS Centro de Cumplimiento: tras reaparecer se aterriza en suelo real (máx. 1.38 s en el aire; 0 más de 3 s por su propio movimiento; nadie quieto en el aire ni más de 6 s; 0 golpeados al acabar la protección antes de aterrizar) y nadie cae de nuevo protegido
+SIDE_CHECK_PASS Centro de Cumplimiento: ninguna posición inválida ni fuera del plano lateral en 20 partidas
+SIDE_CHECK_PASS Centro de Cumplimiento: sin fugas entre partidas (0 objetos, +1.2 MB tras 19 partidas)
+SIDE_RESULT True checks=49 failures=0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
